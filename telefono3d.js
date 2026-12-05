@@ -73,7 +73,17 @@ async function iniciar(caja) {
   const pista = escenario.querySelector('.movil-pista');
   const reiniciar = escenario.querySelector('.movil-reiniciar');
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
+  const cajaMovil = canvas.closest('.movil');
+  const caer3d = () => { if (cajaMovil) { cajaMovil.classList.remove('con-3d'); cajaMovil.classList.add('sin-3d'); } };
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); caer3d(); }, false);
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    let perdido = false;
+    try { perdido = renderer.getContext().isContextLost(); } catch (err) { perdido = true; }
+    if (perdido && !sessionStorage.getItem('orby-3d-recargado')) { sessionStorage.setItem('orby-3d-recargado', '1'); location.reload(); }
+  });
+  addEventListener('pagehide', () => { try { sessionStorage.removeItem('orby-3d-recargado'); } catch (err) {} });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -226,7 +236,6 @@ async function iniciar(caja) {
     addEventListener('wheel', frenar, { passive: false });
     addEventListener('keydown', teclas);
     document.documentElement.style.overscrollBehavior = 'none';
-    caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(desbloquear, 4500);
   };
   if (!introListo) new IntersectionObserver(([en], ob) => {

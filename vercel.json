@@ -26,6 +26,11 @@
       "source": "/cookies",
       "destination": "/privacidad#cookies",
       "permanent": true
+    },
+    {
+      "source": "/como-funciona",
+      "destination": "/funciones",
+      "permanent": false
     }
   ],
   "headers": [

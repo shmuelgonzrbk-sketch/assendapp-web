@@ -8,7 +8,6 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 
 - [Orby: app gratis para tu predicación — revisitas, horas e informe](https://orbyday.vercel.app): App gratis para Android para publicadores y precursores: anota revisitas y cursos bíblicos, cuenta tus horas y prepara tu informe. Funciona sin internet y tus datos se quedan en tu teléfono.
 - [Funciones de Orby: revisitas, cursos, horas, mapa e informe](https://orbyday.vercel.app/funciones): Todo lo que hace Orby para organizar tu ministerio: personas y revisitas, cursos bíblicos, horas de precursor, asignaciones, mapa, avisos e informe.
-- [Cómo usar Orby, la app para organizar tu predicación](https://orbyday.vercel.app/como-funciona): Instala Orby, anota tu primera revisita y deja que la app cuente tus horas. Empiezas en dos minutos y no necesitas crear una cuenta.
 - [Preguntas frecuentes sobre Orby, la app para el ministerio](https://orbyday.vercel.app/preguntas): ¿Es gratis? ¿Necesita internet? ¿Dónde se guardan mis datos? Respuestas claras sobre Orby, la agenda de predicación para Android.
 - [Novedades de Orby: todas las versiones de la app](https://orbyday.vercel.app/novedades): Lo nuevo de cada versión de Orby, de la primera a la más reciente: horas, avisos, informe, mapa y más.
 - [Contacto y soporte de Orby](https://orbyday.vercel.app/preguntas#contacto): ¿Dudas o algo no funciona? Escríbenos y te respondemos personalmente.
@@ -44,8 +43,6 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 
 
 ### Cómo usar Orby, la app para organizar tu predicación
-- [Tu primer día con Orby](https://orbyday.vercel.app/como-funciona#tu-primer-dia-con-orby)
-- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app/como-funciona#una-forma-mas-sencilla-de-organizarte)
 
 ### Preguntas frecuentes sobre Orby, la app para el ministerio
 - [Sobre la app](https://orbyday.vercel.app/preguntas#sobre-la-app)
@@ -64,7 +61,6 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [¿Necesito internet?](https://orbyday.vercel.app/preguntas#necesito-internet)
 - [¿Cómo comparto una persona con otro hermano?](https://orbyday.vercel.app/preguntas#como-comparto-una-persona-con-otro-hermano)
 - [¿Cómo paso mis datos a un teléfono nuevo?](https://orbyday.vercel.app/preguntas#como-paso-mis-datos-a-un-telefono-nuevo)
-- [¿Cómo funciona el escáner de asignaciones?](https://orbyday.vercel.app/preguntas#como-funciona-el-escaner-de-asignaciones)
 - [¿Los avisos funcionan si reinicio el teléfono?](https://orbyday.vercel.app/preguntas#los-avisos-funcionan-si-reinicio-el-telefono)
 - [¿Puedo proteger la app con huella?](https://orbyday.vercel.app/preguntas#puedo-proteger-la-app-con-huella)
 - [¿Y si Orby se equivoca?](https://orbyday.vercel.app/preguntas#y-si-orby-se-equivoca)
