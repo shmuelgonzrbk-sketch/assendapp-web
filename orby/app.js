@@ -306,7 +306,7 @@
     }
     var semana = '<div><div class="ob-sec-cab"><div><h2 class="ob-h2">' + (esActual ? 'Esta semana' : 'Semana') + '</h2><div class="ob-rango"><button type="button" data-acc="semAnt" aria-label="Semana anterior">' + ic('izq') + '</button>'
       + st.semana.getDate() + ' ' + MC[st.semana.getMonth()] + ' — ' + fin.getDate() + ' ' + MC[fin.getMonth()] + '<button type="button" data-acc="semSig" aria-label="Semana siguiente">' + ic('der') + '</button>'
-      + (esActual ? '' : '<button type="button" class="hoy" data-acc="semHoy">Hoy</button>') + '</div></div><button type="button" class="ob-vertodo" data-ir="calendario">Ver todo' + ic('der') + '</button></div><div class="ob-tira">' + tira + '</div></div>';
+      + (esActual ? '' : '<button type="button" class="hoy" data-acc="semHoy">Hoy</button>') + '</div></div><button type="button" class="ob-vertodo" data-ir="calendario-semana">Ver todo' + ic('der') + '</button></div><div class="ob-tira">' + tira + '</div></div>';
     var prox = '';
     if (mismo(st.sel, hoy)) {
       var am = ahoraMin(), px = evs.filter(function (e) { return mismo(e.fecha, hoy) && !e.hecho && e.hora && minDe(e.hora) >= am; })[0];
@@ -718,6 +718,305 @@
     pintarTipo(); pintarEstado(); pintarUbic(); pintarFecha(); pintarNoti(); pintarNota();
   }
 
+  var IS = {
+    anio: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    base: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    planif: '<circle cx="4.5" cy="6.5" r=".9" fill="currentColor"/><path d="M9 6.5h11"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><path d="M9 12h11"/><circle cx="4.5" cy="17.5" r=".9" fill="currentColor"/><path d="M9 17.5h11"/>',
+    ant: '<path d="M15 5l-7 7 7 7"/>', sig: '<path d="M9 5l7 7-7 7"/>', mas: '<path d="M12 5v14M5 12h14"/>',
+    filtro: '<path d="M4 7h16M7 12h10M10 17h4"/>', check: '<path d="M5 12.5l5 4.5 9-10"/>', abajo: '<path d="M7 10l5 5 5-5"/>', cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', tarea: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'
+  };
+  IS.mes = IS.base + '<circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/><circle cx="8" cy="17.5" r=".9" fill="currentColor"/><circle cx="12" cy="17.5" r=".9" fill="currentColor"/>';
+  IS.semana = IS.base + '<path d="M9 10v11M15 10v11"/>';
+  IS.dia = IS.base + '<rect x="9" y="13" width="6" height="5" rx="1.5"/>';
+  function is(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IS[n] + '</svg>'; }
+
+  var VISTAS = [['anio', 'Año'], ['mes', 'Mes'], ['semana', 'Semana'], ['dia', 'Día'], ['planif', 'Planificación']];
+  var FILTROS_CAL = [['todo', 'Todo', 'var(--o-sec)'], ['revisitas', 'Revisitas', COLORES.mandarina], ['cursos', 'Cursos', COLORES.uva], ['asignaciones', 'Asignaciones', COLORES.platano]];
+  var DURACION = { discurso10: 10, perlas: 10, lectura: 5, conversacion: 5, revisitas: 5, discipulos: 5, discurso: 5, que_diria: 5, estudio_congregacion: 30, lector_atalaya: 60, discurso_publico: 30, presidente_fs: 105, oracion: 5, evento: 60 };
+  var DOMINGO = '#E53935', AHORA = '#F97316';
+  st.cal = { vista: 'mes', fecha: new Date(hoy), filtro: 'todo', pleno: false, celda: null, menu: null, planVisible: null };
+
+  function sumarDias(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function sumarMeses(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, 1), ult = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), ult)); return x; }
+  function eventosEntre(ini, fin) {
+    var lista = [];
+    st.personas.forEach(function (p) {
+      if (!p.fecha) return;
+      var f = deIso(p.fecha), proy = false;
+      for (var k = 0; k < 400 && f < fin; k++) {
+        if (f >= ini) lista.push({ id: 'p' + p.id + '-' + iso(f), tipo: p.tipo === 'estudio' ? 'curso' : 'revisita', fecha: new Date(f), hora: p.hora, titulo: p.nombre, sub: p.tipo === 'estudio' ? 'Curso bíblico' : 'Revisita', estado: p.estado, persona: p, color: colorTipo(p), proyectado: proy, dur: 60 });
+        if (p.rep !== 'semanal') break;
+        f.setDate(f.getDate() + 7); proy = true;
+      }
+    });
+    st.asignaciones.forEach(function (a) {
+      var f = deIso(a.fecha);
+      if (f >= ini && f < fin) lista.push({ id: 'a' + a.id, tipo: 'asig', fecha: f, hora: a.hora, titulo: a.titulo || PARTES[a.seccion], sub: 'Asignación', estado: '', asig: a, color: COLORES[a.color] || COLORES.platano, proyectado: false, dur: DURACION[a.seccion] || 15 });
+    });
+    var fl = st.cal.filtro;
+    lista = lista.filter(function (e) { return fl === 'todo' || (fl === 'revisitas' && e.tipo === 'revisita') || (fl === 'cursos' && e.tipo === 'curso') || (fl === 'asignaciones' && e.tipo === 'asig'); });
+    lista.forEach(function (e) { e.hecho = !!(e.persona && st.hechas[e.persona.id + '|' + iso(e.fecha)]); e.vencido = !!e.persona && !e.hecho && !e.proyectado && e.fecha < hoy; });
+    return lista.sort(function (a, b) { return a.fecha - b.fecha || (a.hora ? 1 : 0) - (b.hora ? 1 : 0) || (a.hora || '').localeCompare(b.hora || '') || a.titulo.localeCompare(b.titulo); });
+  }
+  function porDia(lista) { var m = {}; lista.forEach(function (e) { (m[iso(e.fecha)] = m[iso(e.fecha)] || []).push(e); }); return m; }
+  function fmtLargo(d) { return may(DL[d.getDay()]) + ' ' + d.getDate() + ' de ' + ML[d.getMonth()]; }
+  function etiquetaDiaCal(d) { var n = diasA(d); return (n === 0 ? 'Hoy · ' : n === 1 ? 'Mañana · ' : n === -1 ? 'Ayer · ' : '') + fmtLargo(d); }
+  function estadoTxt(e) { return { pendiente: 'Pendiente', interesado: 'Interesado/a', regular: 'Estudio regular' }[e] || ''; }
+
+  function tituloCal() {
+    var d = st.cal.vista === 'planif' && st.cal.planVisible ? st.cal.planVisible : st.cal.fecha, v = st.cal.vista;
+    if (v === 'anio') return '' + d.getFullYear();
+    if (v === 'mes' || v === 'planif') return may(ML[d.getMonth()]) + ' ' + d.getFullYear();
+    if (v === 'dia') return may(DL[d.getDay()]) + ', ' + d.getDate() + ' de ' + ML[d.getMonth()];
+    var i = inicioSemana(d), f = sumarDias(i, 6);
+    return i.getMonth() === f.getMonth() ? i.getDate() + ' – ' + f.getDate() + ' ' + may(ML[f.getMonth()]) + ' ' + f.getFullYear() : i.getDate() + ' ' + MC[i.getMonth()] + ' – ' + f.getDate() + ' ' + MC[f.getMonth()] + ' ' + f.getFullYear();
+  }
+  function moverCal(n) {
+    var c = st.cal, v = c.vista;
+    c.fecha = v === 'anio' ? sumarMeses(c.fecha, 12 * n) : v === 'mes' || v === 'planif' ? sumarMeses(c.fecha, n) : sumarDias(c.fecha, v === 'semana' ? 7 * n : n);
+    if (v === 'planif') c.planVisible = null;
+    c.celda = null;
+  }
+
+  function tarjetaEvento(e) {
+    var ico;
+    if (e.asig) { var sec = SECCION[e.asig.seccion] || 'cristiana'; ico = '<span class="ob-sic" style="--c:' + COLOR_SEC[sec] + ';width:44px;height:44px;border-radius:13px">' + ic(ICONO_SEC[sec]) + '</span>'; }
+    else ico = avatar(e.persona, 44);
+    var extra = [e.sub, estadoTxt(e.estado), e.proyectado ? 'se repite' : '', e.hora].filter(Boolean).join(' · ');
+    return '<button type="button" class="ob-c-ev' + (e.proyectado ? ' proy' : '') + '" data-ev="' + e.id + '">' + ico + '<i style="background:' + e.color + '"></i><span class="tx"><b>' + esc(e.titulo) + '</b><small>' + esc(extra) + '</small></span>' + (e.vencido ? '<em>Vencida</em>' : '') + '</button>';
+  }
+  function listaEventos(evs, vacio) { return evs.length ? '<div class="ob-c-lista">' + evs.map(tarjetaEvento).join('') + '</div>' : '<p class="ob-c-nada">' + vacio + '</p>'; }
+
+  function vistaMes() {
+    var c = st.cal, m0 = new Date(c.fecha.getFullYear(), c.fecha.getMonth(), 1), off = m0.getDay(), ini = sumarDias(m0, -off);
+    var ult = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate(), total = Math.ceil((off + ult) / 7) * 7, fin = sumarDias(ini, total);
+    var ev = porDia(eventosEntre(ini, fin)), filas = '';
+    for (var i = 0; i < total; i += 7) {
+      filas += '<div class="ob-c-fila">';
+      for (var j = 0; j < 7; j++) {
+        var d = sumarDias(ini, i + j), k = iso(d), del = d.getMonth() === m0.getMonth(), es = ev[k] || [], cl = 'ob-c-celda' + (del ? '' : ' fuera') + (mismo(d, c.fecha) && del ? ' sel' : '') + (mismo(d, hoy) && del ? ' hoy' : '') + (j === 0 ? ' dom' : '');
+        var marcas = c.pleno ? es.slice(0, 3).map(function (e) { return '<u style="--c:' + (e.vencido ? '#E11D48' : e.color) + '">' + esc(e.titulo) + '</u>'; }).join('') : es.slice(0, 2).map(function (e) { return '<i style="background:' + (e.vencido ? '#E11D48' : e.color) + (e.proyectado ? ';opacity:.45' : '') + '"></i>'; }).join('');
+        filas += '<button type="button" class="' + cl + '"' + (del ? ' data-cdia="' + k + '"' : ' tabindex="-1"') + '><b>' + d.getDate() + '</b>' + marcas + '</button>';
+      }
+      filas += '</div>';
+    }
+    var sem = ['D', 'L', 'M', 'M', 'J', 'V', 'S'].map(function (x, i) { return '<span' + (i === 0 ? ' class="dom"' : '') + '>' + x + '</span>'; }).join('');
+    var h = '<div class="ob-c-mes' + (c.pleno ? ' pleno' : '') + '"><div class="ob-c-sem">' + sem + '</div><div class="ob-c-grid" data-desliza="1">' + filas + '</div><button type="button" class="ob-c-asa" data-acc="calPleno" aria-label="' + (c.pleno ? 'Achicar calendario' : 'Agrandar calendario') + '"><i></i></button>';
+    if (!c.pleno) h += '<div class="ob-c-dia"><b>' + etiquetaDiaCal(c.fecha) + '</b>' + listaEventos(eventosEntre(c.fecha, sumarDias(c.fecha, 1)), 'Nada programado este dia') + '</div>';
+    return '<div class="ob-scroll tf-scroll" id="obScroll">' + h + '</div></div>';
+  }
+
+  function minutos(h) { var p = h.split(':'); return +p[0] * 60 + +p[1]; }
+  function distribuir(evs) {
+    var res = [], grupo = [], fines = [], finG = -1;
+    function cerrar() { var cols = grupo.reduce(function (a, g) { return Math.max(a, g[1]); }, -1) + 1; grupo.forEach(function (g) { res.push({ e: g[0], col: g[1], cols: cols }); }); grupo = []; fines = []; finG = -1; }
+    evs.slice().sort(function (a, b) { return a.hora.localeCompare(b.hora); }).forEach(function (e) {
+      var i = minutos(e.hora), f = i + e.dur;
+      if (grupo.length && i >= finG) cerrar();
+      var col = -1; for (var k = 0; k < fines.length; k++) if (fines[k] <= i) { col = k; break; }
+      if (col < 0) { fines.push(f); col = fines.length - 1; } else fines[col] = f;
+      grupo.push([e, col]); finG = Math.max(finG, f);
+    });
+    if (grupo.length) cerrar();
+    return res;
+  }
+  function ahoraMinCal() { var a = new Date(); return a.getHours() * 60 + a.getMinutes(); }
+  function hh(n) { return ('0' + n).slice(-2); }
+
+  function vistaSemana() {
+    var c = st.cal, ini = inicioSemana(c.fecha), ev = porDia(eventosEntre(ini, sumarDias(ini, 7))), H = 50, idxHoy = -1;
+    var cab = '', cuerpo = '', am = ahoraMinCal();
+    for (var i = 0; i < 7; i++) {
+      var d = sumarDias(ini, i), es = ev[iso(d)] || [], td = es.filter(function (e) { return !e.hora; });
+      if (mismo(d, hoy)) idxHoy = i;
+      cab += '<button type="button" class="ob-cs-dia' + (mismo(d, hoy) ? ' hoy' : '') + (mismo(d, c.fecha) ? ' sel' : '') + (d.getDay() === 0 ? ' dom' : '') + '" data-csem="' + iso(d) + '"><small>' + DC[d.getDay()].toUpperCase() + '</small><b>' + d.getDate() + '</b>'
+        + td.slice(0, 2).map(function (e) { return '<u style="--c:' + e.color + '">' + esc(e.titulo) + '</u>'; }).join('') + (td.length > 2 ? '<small>+' + (td.length - 2) + '</small>' : '') + '</button>';
+      distribuir(es.filter(function (e) { return e.hora; })).forEach(function (b) {
+        var top = minutos(b.e.hora) / 60 * H, alto = Math.max(b.e.dur / 60 * H, 20), w = 100 / 7 / b.cols, left = i * 100 / 7 + b.col * w;
+        cuerpo += '<button type="button" class="ob-cs-ev' + (b.e.proyectado ? ' proy' : '') + '" data-ev="' + b.e.id + '" style="--c:' + b.e.color + ';top:' + top + 'px;height:' + alto + 'px;left:' + left + '%;width:' + w + '%"><b>' + esc(b.e.titulo) + '</b>' + (alto > 34 ? '<small>' + b.e.hora + '</small>' : '') + '</button>';
+      });
+    }
+    var horas = '';
+    for (var hh_ = 1; hh_ < 24; hh_++) if (!(idxHoy >= 0 && Math.abs(hh_ * 60 - am) < 20)) horas += '<span style="top:' + (hh_ * H - 7) + 'px">' + hh(hh_) + '</span>';
+    if (idxHoy >= 0) horas += '<span class="ahora" style="top:' + (am / 60 * H - 7) + 'px">' + hh(Math.floor(am / 60)) + ':' + hh(am % 60) + '</span>';
+    var lineas = '';
+    for (var k = 0; k <= 24; k++) lineas += '<i class="hl" style="top:' + k * H + 'px"></i>';
+    for (var k2 = 1; k2 < 7; k2++) lineas += '<i class="vl" style="left:' + k2 * 100 / 7 + '%"></i>';
+    if (idxHoy >= 0) lineas += '<i class="hoycol" style="left:' + idxHoy * 100 / 7 + '%"></i>';
+    var celda = c.celda && c.celda.v === 'semana' ? '<span class="ob-cs-celda" style="left:' + c.celda.d * 100 / 7 + '%;top:' + c.celda.h * H + 'px;height:' + H + 'px">' + is('mas') + '</span>' : '';
+    var ahoraL = idxHoy >= 0 ? '<i class="ob-c-ahora" style="top:' + (am / 60 * H) + 'px"></i>' : '';
+    return '<div class="ob-cs"><div class="ob-cs-cab">' + cab + '</div><div class="ob-scroll tf-scroll ob-cs-scroll" id="obScroll" data-alinicio="' + Math.max(0, (idxHoy >= 0 ? Math.floor(am / 60) - 2 : 6)) * H + '"><div class="ob-cs-cuerpo" style="height:' + 24 * H + 'px"><div class="ob-cs-horas">' + horas + '</div><div class="ob-cs-grid" data-cgrid="semana" data-h="' + H + '">' + lineas + celda + cuerpo + ahoraL + '</div></div></div></div>';
+  }
+
+  function vistaDia() {
+    var c = st.cal, d = c.fecha, esHoy = mismo(d, hoy), evs = eventosEntre(d, sumarDias(d, 1)), td = evs.filter(function (e) { return !e.hora; }), H = 64, am = ahoraMinCal();
+    var h = '<div class="ob-cd-ins"><span class="' + (esHoy ? 'hoy' : '') + '">' + d.getDate() + '</span><div><b>' + DL[d.getDay()] + '</b><small>' + (evs.length ? evs.length + ' evento' + (evs.length === 1 ? '' : 's') : 'Día libre') + '</small></div></div>';
+    if (td.length) h += '<div class="ob-cd-td"><small>TODO EL DÍA</small>' + td.map(tarjetaEvento).join('') + '</div>';
+    var horas = '', lineas = '', cuerpo = '';
+    for (var x = 1; x < 24; x++) if (!(esHoy && Math.abs(x * 60 - am) < 20)) horas += '<span style="top:' + (x * H - 7) + 'px">' + hh(x) + ':00</span>';
+    if (esHoy) horas += '<span class="ahora" style="top:' + (am / 60 * H - 7) + 'px">' + hh(Math.floor(am / 60)) + ':' + hh(am % 60) + '</span>';
+    for (var k = 0; k <= 24; k++) lineas += '<i class="hl" style="top:' + k * H + 'px"></i>' + (k < 24 ? '<i class="hl media" style="top:' + (k * H + H / 2) + 'px"></i>' : '');
+    distribuir(evs.filter(function (e) { return e.hora; })).forEach(function (b) {
+      var top = minutos(b.e.hora) / 60 * H, alto = Math.max(b.e.dur / 60 * H, 28), w = 100 / b.cols, fm = minutos(b.e.hora) + b.e.dur;
+      var est = estadoTxt(b.e.estado);
+      cuerpo += '<button type="button" class="ob-cd-ev' + (b.e.proyectado ? ' proy' : '') + '" data-ev="' + b.e.id + '" style="--c:' + b.e.color + ';top:' + top + 'px;height:' + alto + 'px;left:' + b.col * w + '%;width:' + w + '%"><b>' + esc(b.e.titulo) + '</b>'
+        + (alto > 40 ? '<small>' + b.e.hora + ' – ' + hh(Math.floor(fm / 60) % 24) + ':' + hh(fm % 60) + ' · ' + b.e.sub + '</small>' : '') + (alto > 60 && est ? '<small' + (b.e.vencido ? ' class="rojo"' : '') + '>' + est + (b.e.proyectado ? ' · se repite' : '') + '</small>' : '') + '</button>';
+    });
+    var celda = c.celda && c.celda.v === 'dia' ? '<span class="ob-cd-celda" style="top:' + c.celda.h * H + 'px;height:' + H + 'px">' + is('mas') + 'Evento nuevo<em>' + hh(c.celda.h) + ':00</em></span>' : '';
+    var ahoraL = '<i class="ob-c-ahora' + (esHoy ? '' : ' tenue') + '" style="top:' + (am / 60 * H) + 'px"></i>';
+    var ini = (esHoy ? Math.floor(am / 60) : (evs.filter(function (e) { return e.hora; }).map(function (e) { return +e.hora.split(':')[0]; }).sort(function (a, b) { return a - b; })[0] || 7)) - 1;
+    return '<div class="ob-cd">' + h + '<div class="ob-scroll tf-scroll ob-cs-scroll" id="obScroll" data-alinicio="' + Math.max(0, ini) * H + '"><div class="ob-cs-cuerpo" style="height:' + 24 * H + 'px"><div class="ob-cs-horas ancha">' + horas + '</div><div class="ob-cs-grid" data-cgrid="dia" data-h="' + H + '">' + lineas + celda + cuerpo + ahoraL + '</div></div></div></div>';
+  }
+
+  function vistaAnio() {
+    var y = st.cal.fecha.getFullYear(), evs = eventosEntre(new Date(y, 0, 1), new Date(y + 1, 0, 1)), cols = {};
+    evs.forEach(function (e) { var k = iso(e.fecha); cols[k] = cols[k] || []; if (cols[k].indexOf(e.color) < 0 && cols[k].length < 2) cols[k].push(e.color); });
+    var h = '';
+    for (var m = 0; m < 12; m++) {
+      var p0 = new Date(y, m, 1), off = (p0.getDay() + 6) % 7, ult = new Date(y, m + 1, 0).getDate(), actual = y === hoy.getFullYear() && m === hoy.getMonth(), celdas = '';
+      for (var i = 0; i < off; i++) celdas += '<span></span>';
+      for (var d = 1; d <= ult; d++) {
+        var f = new Date(y, m, d), k = iso(f), c = cols[k] || [], dom = f.getDay() === 0, es = mismo(f, hoy), bg = '';
+        if (!es && c.length === 1) bg = 'background:color-mix(in srgb,' + c[0] + ' var(--a),transparent)';
+        else if (!es && c.length > 1) bg = 'background:linear-gradient(135deg,color-mix(in srgb,' + c[0] + ' var(--a),transparent) 50%,color-mix(in srgb,' + c[1] + ' var(--a),transparent) 50%)';
+        celdas += '<button type="button" class="' + (es ? 'hoy' : dom ? 'dom' : '') + '" data-cmini="' + k + '" style="' + bg + '">' + d + '</button>';
+      }
+      h += '<div class="ob-ca-mes"><button type="button" class="ob-ca-tit' + (actual ? ' act' : '') + '" data-cmini="' + iso(new Date(y, m, 1)) + '">' + may(MC[m]) + '</button><div class="ob-ca-sem">' + ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(function (x, i) { return '<span' + (i === 6 ? ' class="dom"' : '') + '>' + x + '</span>'; }).join('') + '</div><div class="ob-ca-dias">' + celdas + '</div></div>';
+    }
+    return '<div class="ob-scroll tf-scroll" id="obScroll"><div class="ob-ca" data-desliza="1">' + h + '</div></div>';
+  }
+
+  function vistaPlanif() {
+    var f = st.cal.fecha, ini = new Date(f.getFullYear(), f.getMonth(), 1), fin = new Date(f.getFullYear(), f.getMonth() + 4, 1), ev = porDia(eventosEntre(ini, fin)), h = '';
+    for (var d = new Date(ini); d < fin; d.setDate(d.getDate() + 1)) {
+      var k = iso(d), es = ev[k] || [], esHoy = mismo(d, hoy), et = DC[d.getDay()] + ', ' + d.getDate() + ' ' + MC[d.getMonth()];
+      if (d.getDate() === 1) h += '<h3 class="ob-cp-mes" data-cpmes="' + k + '">' + may(ML[d.getMonth()]) + ' ' + d.getFullYear() + '</h3>';
+      if (!es.length) h += '<button type="button" class="ob-cp-libre' + (esHoy ? ' hoy' : '') + '" data-cagregar="' + k + '" data-cpdia="' + k + '"><span>' + et + '</span>' + (esHoy ? '<em>Hoy</em>' : '') + '<i>Libre</i></button>';
+      else h += '<div class="ob-cp-dia" data-cpdia="' + k + '"><b' + (esHoy ? ' class="hoy"' : '') + '>' + et + (esHoy ? '<em>Hoy</em>' : '') + '</b><div class="ob-c-lista">' + es.map(tarjetaEvento).join('') + '</div></div>';
+    }
+    var pv = st.cal.planVisible || (f.getMonth() === hoy.getMonth() && f.getFullYear() === hoy.getFullYear() ? hoy : ini);
+    return '<div class="ob-scroll tf-scroll" id="obScroll" data-plan="1"><div class="ob-cp">' + h + '</div></div><button type="button" class="ob-cp-pildora" data-cagregar="' + iso(pv) + '"><span>Añadir el ' + pv.getDate() + ' ' + MC[pv.getMonth()] + '</span>' + is('mas') + '</button>';
+  }
+
+  function vistaCalendario() {
+    var c = st.cal, enHoy = mismo(c.fecha, hoy), v = VISTAS.filter(function (x) { return x[0] === c.vista; })[0];
+    var h = '<div class="ob-c-cab"><div class="ob-c-tit"><button type="button" class="ob-c-bi" data-acc="calAnt" aria-label="Anterior">' + is('ant') + '</button><b id="obCalTit">' + tituloCal() + '</b><button type="button" class="ob-c-bi" data-acc="calSig" aria-label="Siguiente">' + is('sig') + '</button></div>'
+      + '<div class="ob-c-bar"><button type="button" class="ob-c-vista" data-acc="calMenuVistas">' + is(c.vista) + v[1] + is('abajo') + '</button><span></span><button type="button" class="ob-c-hoy' + (enHoy ? '' : ' on') + '" data-acc="calHoy">Hoy</button>'
+      + '<button type="button" class="ob-c-bi' + (c.filtro !== 'todo' ? ' marcado' : '') + '" data-acc="calMenuFiltros" aria-label="Filtros">' + is('filtro') + '</button></div>';
+    if (c.filtro !== 'todo') { var fl = FILTROS_CAL.filter(function (x) { return x[0] === c.filtro; })[0]; h += '<button type="button" class="ob-c-mostrando" data-acc="calSinFiltro" style="--c:' + fl[2] + '"><i></i>Mostrando: ' + fl[1] + is('cerrar') + '</button>'; }
+    h += '</div>';
+    var menuV = '<div class="ob-pop ob-c-menu" id="obMenuVistas" style="left:16px;top:142px;--org:top left">' + VISTAS.map(function (x) { return (x[0] === 'planif' ? '<hr>' : '') + '<button type="button" class="ob-c-it' + (x[0] === c.vista ? ' on' : '') + '" data-cvista="' + x[0] + '">' + is(x[0]) + '<span>' + x[1] + '</span>' + (x[0] === c.vista ? is('check') : '') + '</button>'; }).join('') + '</div>';
+    var menuF = '<div class="ob-pop ob-c-menu" id="obMenuFiltros" style="right:16px;top:142px;--org:top right">' + FILTROS_CAL.map(function (x) { return '<button type="button" class="ob-c-it' + (x[0] === c.filtro ? ' on' : '') + '" data-cfiltro="' + x[0] + '"><i style="background:' + x[2] + '"></i><span>' + x[1] + '</span>' + (x[0] === c.filtro ? is('check') : '') + '</button>'; }).join('') + '</div>';
+    var cuerpo = c.vista === 'mes' ? vistaMes() : c.vista === 'semana' ? vistaSemana() : c.vista === 'dia' ? vistaDia() : c.vista === 'anio' ? vistaAnio() : vistaPlanif();
+    var fab = c.vista === 'planif' ? '' : '<button type="button" class="ob-c-fab" data-acc="calFab" aria-label="Agregar">' + is('mas') + '</button><div class="ob-pop ob-c-menu" id="obMenuAgregar" style="right:20px;bottom:90px"><small>Para el ' + c.fecha.getDate() + ' de ' + ML[c.fecha.getMonth()] + '</small>'
+      + '<button type="button" class="ob-c-it" data-cnueva="' + iso(c.fecha) + '" style="--c:' + COLORES.mandarina + '">' + is('persona') + '<span>Nueva visita / persona</span></button><button type="button" class="ob-c-it" data-ir="asignaciones" style="--c:' + COLORES.platano + '">' + is('tarea') + '<span>Asignación</span></button></div>';
+    return '<div class="ob-c ob-pantalla">' + h + '<div class="ob-c-cuerpo">' + cuerpo + '</div>' + fab + menuV + menuF + '<div class="ob-capa" id="obCalDlg"></div></div>';
+  }
+
+  function dlgAgregar(d, hora) {
+    var t = fmtLargo(d) + (hora != null ? ' · ' + hh(hora) + ':00' : '');
+    var cont = '<div class="ob-dlg"><h3 class="ob-c-dlgt">' + t + '</h3><button type="button" class="ob-c-it" data-cnueva="' + iso(d) + '"' + (hora != null ? ' data-chora="' + hh(hora) + ':00"' : '') + ' style="--c:' + COLORES.mandarina + '">' + is('persona') + '<span>Nueva visita / persona</span></button><button type="button" class="ob-c-it" data-ir="asignaciones" style="--c:' + COLORES.platano + '">' + is('tarea') + '<span>Asignación</span></button><div class="ob-dlg-bt"><button type="button" data-acc="cerrarCapa">Cancelar</button></div></div>';
+    var c = raiz.querySelector('#obCalDlg'); c.innerHTML = cont; c.classList.add('ver');
+  }
+
+  function dlgAsignacion(a) {
+    var f = deIso(a.fecha), clave = a.color || 'platano';
+    var cont = '<div class="ob-dlg ob-c-asig"><span class="ob-dlg-ic" style="color:' + COLORES.platano + '">' + is('tarea') + '</span><h3>' + esc(a.titulo || PARTES[a.seccion]) + '</h3>'
+      + '<p>Sección: ' + (SECCION[a.seccion] ? { tesoros: 'Tesoros de la Biblia', maestros: 'Seamos Mejores Maestros', cristiana: 'Nuestra Vida Cristiana', finsemana: 'Reunión del fin de semana', personal: 'Personal' }[SECCION[a.seccion]] : a.seccion) + '</p><p>Fecha: ' + fmtLargo(f) + (a.hora ? ' · ' + a.hora : '') + '</p><p>Estado: Pendiente</p>' + (a.notas ? '<p>Notas: ' + esc(a.notas) + '</p>' : '')
+      + '<small>Color en el calendario</small><div class="ob-c-cols">' + LISTA_COL.map(function (k) { return '<button type="button" class="' + (k === clave ? 'on' : '') + '" data-casigcol="' + k + '" data-a="' + a.id + '" style="--c:' + COLORES[k] + '" aria-label="' + NOMBRES_COL[k] + '"><span>' + (k === clave ? is('check') : '') + '</span></button>'; }).join('') + '</div>'
+      + '<p class="ob-c-seguro" hidden>¿Seguro? Esta acción no se puede deshacer.</p><div class="ob-dlg-bt"><button type="button" class="rojo" data-casigborrar="' + a.id + '">Eliminar</button><button type="button" data-acc="cerrarCapa">Cerrar</button></div></div>';
+    var c = raiz.querySelector('#obCalDlg'); c.innerHTML = cont; c.classList.add('ver');
+  }
+
+  function eventoPorId(id) {
+    var c = st.cal, ini, fin;
+    if (c.vista === 'anio') { ini = new Date(c.fecha.getFullYear(), 0, 1); fin = new Date(c.fecha.getFullYear() + 1, 0, 1); }
+    else { ini = sumarDias(new Date(c.fecha.getFullYear(), c.fecha.getMonth(), 1), -14); fin = new Date(c.fecha.getFullYear(), c.fecha.getMonth() + 5, 1); }
+    return eventosEntre(ini, fin).filter(function (e) { return e.id === id; })[0];
+  }
+
+  function montarCal() {
+    var sc = raiz.querySelector('#obScroll');
+    if (sc && sc.dataset.alinicio && !st.cal.mantenerScroll) sc.scrollTop = +sc.dataset.alinicio;
+    st.cal.mantenerScroll = false;
+    if (sc && sc.dataset.plan) {
+      var hoyEl = raiz.querySelector('[data-cpdia="' + iso(st.cal.planVisible || (mismo(new Date(st.cal.fecha.getFullYear(), st.cal.fecha.getMonth(), 1), new Date(hoy.getFullYear(), hoy.getMonth(), 1)) ? hoy : new Date(st.cal.fecha.getFullYear(), st.cal.fecha.getMonth(), 1))) + '"]');
+      if (hoyEl) sc.scrollTop = hoyEl.offsetTop;
+      var t;
+      sc.addEventListener('scroll', function () {
+        var pil = raiz.querySelector('.ob-cp-pildora'); if (pil) pil.classList.add('rapido');
+        clearTimeout(t);
+        t = setTimeout(function () {
+          var dias = sc.querySelectorAll('[data-cpdia]'), y = sc.scrollTop + 10, vis = null;
+          for (var i = 0; i < dias.length; i++) { if (dias[i].offsetTop + dias[i].offsetHeight > y) { vis = dias[i].dataset.cpdia; break; } }
+          if (!vis) return;
+          var d = deIso(vis); st.cal.planVisible = d;
+          raiz.querySelector('#obCalTit').textContent = tituloCal();
+          if (pil) { pil.dataset.cagregar = vis; pil.querySelector('span').textContent = 'Añadir el ' + d.getDate() + ' ' + MC[d.getMonth()]; pil.classList.remove('rapido'); }
+        }, 140);
+      }, { passive: true });
+    }
+    var zona = raiz.querySelector('[data-desliza]');
+    if (zona) {
+      var x0 = null, y0 = 0, movio = false;
+      zona.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; movio = false; });
+      zona.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { movio = true; moverCal(dx < 0 ? 1 : -1); pintar(false); }
+      });
+      zona.addEventListener('click', function (e) { if (movio) { e.stopPropagation(); e.preventDefault(); movio = false; } }, true);
+    }
+    var nav = raiz.querySelector('.ob-nav'); if (nav) nav.classList.toggle('oculta', st.cal.vista === 'mes' && st.cal.pleno);
+  }
+
+  function clicCal(e, b) {
+    var c = st.cal, d = b.dataset;
+    if (d.cdia) { var f = deIso(d.cdia); if (b.dataset.ultimo && Date.now() - +b.dataset.ultimo < 350) { dlgAgregar(f); return true; } c.fecha = f; pintar(true); var nb = raiz.querySelector('[data-cdia="' + d.cdia + '"]'); if (nb) nb.dataset.ultimo = Date.now(); return true; }
+    if (d.csem) { c.fecha = deIso(d.csem); c.vista = 'dia'; c.celda = null; pintar(false); return true; }
+    if (d.cmini) { c.fecha = deIso(d.cmini); c.vista = 'mes'; pintar(false); return true; }
+    if (d.cvista) { c.vista = d.cvista; c.celda = null; c.planVisible = null; c.pleno = false; pintar(false); return true; }
+    if (d.cfiltro) { c.filtro = d.cfiltro; pintar(false); return true; }
+    if (d.cagregar) { dlgAgregar(deIso(d.cagregar)); return true; }
+    if (d.cnueva) { var p = JSON.parse(JSON.stringify(VACIA)); p.fecha = d.cnueva; if (d.chora) p.hora = d.chora; abrirSobre({ t: 'form', p: p, volver: null }); return true; }
+    if (d.ev) {
+      var ev = eventoPorId(d.ev); if (!ev) return true;
+      if (ev.persona) abrirSobre({ t: 'ficha', id: ev.persona.id }); else if (ev.asig) dlgAsignacion(ev.asig);
+      return true;
+    }
+    if (d.casigcol) { var a = st.asignaciones.filter(function (x) { return x.id === +d.a; })[0]; a.color = d.casigcol; st.cal.mantenerScroll = true; pintar(true); dlgAsignacion(a); return true; }
+    if (d.casigborrar) {
+      var seg = raiz.querySelector('.ob-c-seguro');
+      if (seg.hidden) { seg.hidden = false; b.textContent = 'Sí, eliminar'; }
+      else { st.asignaciones = st.asignaciones.filter(function (x) { return x.id !== +d.casigborrar; }); cerrarCapas(); st.cal.mantenerScroll = true; pintar(true); toast('Asignación eliminada'); }
+      return true;
+    }
+    var a2 = d.acc;
+    if (a2 === 'calAnt' || a2 === 'calSig') { moverCal(a2 === 'calAnt' ? -1 : 1); pintar(false); return true; }
+    if (a2 === 'calHoy') { c.fecha = new Date(hoy); c.planVisible = null; c.celda = null; pintar(false); return true; }
+    if (a2 === 'calMenuVistas') { abrirPop('#obMenuVistas'); return true; }
+    if (a2 === 'calMenuFiltros') { abrirPop('#obMenuFiltros'); return true; }
+    if (a2 === 'calSinFiltro') { c.filtro = 'todo'; pintar(false); return true; }
+    if (a2 === 'calPleno') { c.pleno = !c.pleno; pintar(false); return true; }
+    if (a2 === 'calFab') { abrirPop('#obMenuAgregar'); return true; }
+    return false;
+  }
+
+  function clicGrid(e) {
+    var g = e.target.closest('[data-cgrid]'); if (!g || e.target.closest('[data-ev]')) return false;
+    var r = g.getBoundingClientRect(), H = +g.dataset.h, h = Math.max(0, Math.min(23, Math.floor((e.clientY - r.top) / H))), c = st.cal;
+    if (g.dataset.cgrid === 'semana') {
+      var dd = Math.max(0, Math.min(6, Math.floor((e.clientX - r.left) / (r.width / 7))));
+      if (c.celda && c.celda.v === 'semana' && c.celda.d === dd && c.celda.h === h) { c.celda = null; c.mantenerScroll = true; pintar(true); dlgAgregar(sumarDias(inicioSemana(c.fecha), dd), h); }
+      else { c.celda = { v: 'semana', d: dd, h: h }; c.mantenerScroll = true; pintar(true); }
+    } else {
+      if (c.celda && c.celda.v === 'dia' && c.celda.h === h) { c.celda = null; c.mantenerScroll = true; pintar(true); dlgAgregar(c.fecha, h); }
+      else { c.celda = { v: 'dia', h: h }; c.mantenerScroll = true; pintar(true); }
+    }
+    return true;
+  }
+
   var INFO = {
     personas: ['Personas', 'people', '#3B82F6', '', '', ''],
     calendario: ['Calendario', 'cal', '#EC4899', 'Tu mes completo con visitas, asignaciones y horas, en vista de mes, semana o día.', '', ''],
@@ -741,7 +1040,7 @@
   function cuerpo() {
     var s = st.sobre;
     if (s) { var p = s.id ? persona(s.id) : null; if (s.id && !p) { st.sobre = null; return cuerpo(); } return s.t === 'ficha' ? vistaFicha(p) : s.t === 'libreta' ? vistaLibreta(p) : vistaForm(s.p); }
-    return st.seccion === 'inicio' ? vistaInicio() : st.seccion === 'personas' ? vistaPersonas() : vistaPronto(st.seccion);
+    return st.seccion === 'inicio' ? vistaInicio() : st.seccion === 'personas' ? vistaPersonas() : st.seccion === 'calendario' ? vistaCalendario() : vistaPronto(st.seccion);
   }
 
   function pintar(mantener) {
@@ -761,6 +1060,7 @@
       var cr = raiz.querySelector('#obCarr'); if (cr) cr.scrollLeft = cx;
     }
     if (st.sobre && st.sobre.t === 'form') montarForm(st.sobre.p);
+    if (!st.sobre && st.seccion === 'calendario') montarCal();
     var bq = raiz.querySelector('#obBusq');
     if (bq) bq.addEventListener('input', function () { st.busq = bq.value; var pos = bq.selectionStart; pintar(true); var n = raiz.querySelector('#obBusq'); n.focus(); n.setSelectionRange(pos, pos); });
     animarMeta();
@@ -837,6 +1137,7 @@
     cerrarPops(); cerrarCapas();
     if (!k) return;
     if (k === 'nueva') { nuevaPersona(null); return; }
+    if (k === 'calendario-semana') { st.cal.vista = 'semana'; st.cal.fecha = new Date(hoy); st.cal.celda = null; k = 'calendario'; }
     if (k.indexOf('personas-') === 0) { st.filtro = k.split('-')[1] === 'cursos' ? 'cursos' : 'revisitas'; k = 'personas'; }
     else if (k === 'personas' && st.seccion !== 'personas') { st.filtro = 'todos'; st.busq = ''; st.buscando = false; }
     st.sobre = null;
@@ -850,6 +1151,11 @@
     if (movioCarr) { movioCarr = false; e.stopPropagation(); e.preventDefault(); return; }
     if (e.target.classList.contains('ob-capa')) { cerrarCapas(); return; }
     if (e.target.id === 'obVelo') { cerrarPops(); return; }
+    if (st.seccion === 'calendario' && !st.sobre) {
+      var bc = e.target.closest('[data-cdia],[data-csem],[data-cmini],[data-cvista],[data-cfiltro],[data-cagregar],[data-cnueva],[data-ev],[data-casigcol],[data-casigborrar],[data-acc^="cal"]');
+      if (bc && clicCal(e, bc)) return;
+      if (!bc && clicGrid(e)) return;
+    }
     var b = e.target.closest('[data-ir],[data-acc],[data-nav],[data-dia],[data-fila],[data-filtro],[data-pmas],[data-ficha]'); if (!b) return;
     if (b.dataset.filtro) { st.filtro = b.dataset.filtro; pintar(true); return; }
     if (b.dataset.pmas) { var id = +b.dataset.pmas, card = b.closest('.ob-pc'); st.expP = st.expP === id ? null : id; raiz.querySelectorAll('.ob-pc.ab').forEach(function (c) { if (c !== card) { c.classList.remove('ab'); c.querySelector('.ob-pc-mas').firstChild.textContent = 'Ver más'; } }); card.classList.toggle('ab', st.expP === id); b.firstChild.textContent = st.expP === id ? 'Ver menos' : 'Ver más'; return; }
@@ -912,7 +1218,7 @@
 
   new MutationObserver(function () { pintar(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
-  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos'; }
+  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos' || k === 'calendario-semana'; }
   var inicial = (location.hash || '').replace('#', '');
   if (valida(inicial)) ir(inicial); else pintar(false);
   window.addEventListener('hashchange', function () { var k = location.hash.replace('#', ''); if (valida(k)) ir(k); });
