@@ -362,6 +362,7 @@
     if (!raiz.classList.contains('pp-abierto')) return;
     var x = e.target.closest('#demoForm .cerrar');
     if (x) { e.stopImmediatePropagation(); e.preventDefault(); salir(); }
+    else if (e.target.closest('#demoForm .cancelar')) setTimeout(salir, 0);
   }, true);
   window.addEventListener('popstate', cerrar);
   matchMedia('(min-width:901px)').addEventListener('change', function (e) { if (e.matches) cerrar(); });
