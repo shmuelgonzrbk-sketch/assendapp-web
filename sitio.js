@@ -455,7 +455,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 
 (function () {
   var pie = document.querySelector('.pie');
-  var navs = pie ? [].slice.call(pie.querySelectorAll('nav[aria-labelledby^="pie-"]')) : [];
+  var navs = [];
   if (!navs.length) return;
   var mq = window.matchMedia('(max-width: 600px)');
   navs.forEach(function (nav, i) {
@@ -472,7 +472,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
     });
   });
   function aplicar() {
-    pie.classList.toggle('pie-plegable', mq.matches);
+    pie.classList.remove('pie-plegable');
     navs.forEach(function (nav) {
       var b = nav.querySelector('.pie-tog'); if (!b) return;
       if (mq.matches) b.setAttribute('aria-expanded', nav.classList.contains('abierto'));
