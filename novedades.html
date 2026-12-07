@@ -25,19 +25,138 @@
 <link rel="stylesheet" href="/styles.css?v=37">
 <script src="/gota.js?v=2"></script>
 <style>
-.linea-tiempo{list-style:none;display:grid;gap:34px;margin-top:8px;position:relative;padding-left:34px}
-.linea-tiempo::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;background:var(--tinta);border-radius:2px}
-.linea-tiempo > li{position:relative}
-.linea-tiempo > li::before{content:"";position:absolute;left:-34px;top:6px;width:21px;height:21px;border:var(--linea);border-radius:50%;background:var(--sol)}
-.linea-tiempo > li.ahora::before{background:var(--azul)}
-.linea-tiempo .cuando{font-weight:800;color:var(--azul);font-size:.95rem}
-.linea-tiempo h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);margin-top:2px}
-.linea-tiempo .lead.chico{font-size:1.02rem;margin-top:6px;color:var(--gris)}
-.linea-tiempo ul{list-style:none;display:grid;gap:12px;margin-top:16px}
-.linea-tiempo ul li{background:var(--blanco);border:var(--linea);border-radius:var(--r-s);box-shadow:var(--sombra-s);padding:14px 18px}
-.linea-tiempo ul h3{font-size:1.08rem}
-.linea-tiempo ul p{margin-top:4px;color:var(--gris);font-size:.96rem}
-@media (max-width:480px){.linea-tiempo{padding-left:28px}.linea-tiempo > li::before{left:-28px;width:18px;height:18px}.linea-tiempo::before{left:7px}}
+:root{
+  --nv-acento:#1C3D8F;
+  --nv-acento-suave:rgba(28,61,143,.08);
+  --nv-acento-borde:rgba(28,61,143,.22);
+  --nv-texto:#171717;
+  --nv-suave:#5E5E5A;
+  --nv-tenue:#8A8A85;
+  --nv-borde:rgba(23,23,23,.09);
+  --nv-borde-fuerte:rgba(23,23,23,.16);
+  --nv-superficie:#FFFFFF;
+  --nv-superficie-2:rgba(23,23,23,.025);
+  --nv-sol:#B7860B;
+  --nv-sol-suave:rgba(242,201,76,.18);
+  --nv-neutro-suave:rgba(23,23,23,.05);
+  --nv-radio:12px;
+  --nv-trans:180ms cubic-bezier(.2,.6,.2,1);
+}
+[data-tema="oscuro"]{
+  --nv-acento:#A9BEFF;
+  --nv-acento-suave:rgba(169,190,255,.10);
+  --nv-acento-borde:rgba(169,190,255,.28);
+  --nv-texto:#EDEDEF;
+  --nv-suave:#A7AAB2;
+  --nv-tenue:#7D808A;
+  --nv-borde:rgba(255,255,255,.08);
+  --nv-borde-fuerte:rgba(255,255,255,.16);
+  --nv-superficie:rgba(255,255,255,.035);
+  --nv-superficie-2:rgba(255,255,255,.055);
+  --nv-sol:#F2C94C;
+  --nv-sol-suave:rgba(242,201,76,.12);
+  --nv-neutro-suave:rgba(255,255,255,.07);
+}
+
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body > main{flex:1 0 auto}
+body > footer{margin-top:auto}
+
+.ancho.nov-ancho,.angosto.nov-ancho{width:100%;max-width:1080px;margin-inline:auto;padding-inline:clamp(20px,4vw,32px);box-sizing:border-box}
+
+.nov-cabecera{padding:clamp(48px,7vw,84px) 0 clamp(36px,5vw,56px);border-bottom:1px solid var(--nv-borde);background:none}
+.nov-cabecera .nov-ancho{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,64px);align-items:end}
+.nov-cabecera .pega{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.02em;line-height:1;padding:7px 12px;border-radius:999px;background:var(--nv-acento-suave);color:var(--nv-acento);border:1px solid var(--nv-acento-borde);box-shadow:none;transform:none}
+.nov-cabecera .pega::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.nov-cabecera h1{font-size:clamp(2.2rem,1.5rem + 2.6vw,3.4rem);line-height:1.06;letter-spacing:-.025em;margin-top:18px;max-width:15ch;color:var(--nv-texto)}
+.nov-cabecera .lead{font-size:clamp(1.02rem,.98rem + .2vw,1.15rem);line-height:1.6;color:var(--nv-suave);margin-top:18px;max-width:54ch}
+
+.nov-resumen{background:var(--nv-superficie);border:1px solid var(--nv-borde);border-radius:var(--nv-radio);padding:20px}
+.nov-resumen-titulo{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--nv-tenue)}
+.nov-indice{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px}
+.nov-indice a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 12px;margin-inline:-12px;border-radius:8px;text-decoration:none;color:var(--nv-texto);transition:background var(--nv-trans)}
+.nov-indice a:hover{background:var(--nv-superficie-2)}
+.nov-indice a:focus-visible{outline:2px solid var(--nv-acento);outline-offset:1px}
+.nov-indice b{font-size:.98rem;font-weight:700}
+.nov-indice small{grid-column:1;font-size:.8rem;color:var(--nv-suave)}
+.nov-indice span{grid-row:1 / span 2;grid-column:2;font-size:.78rem;font-weight:700;color:var(--nv-suave);background:var(--nv-neutro-suave);padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+.nov-indice .es-reciente span{background:var(--nv-acento-suave);color:var(--nv-acento)}
+.nov-cifras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--nv-borde)}
+.nov-cifras div{margin:0}
+.nov-cifras dt{font-size:.78rem;color:var(--nv-suave)}
+.nov-cifras dd{margin:2px 0 0;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--nv-texto);font-variant-numeric:tabular-nums}
+
+.nov-historial{padding:clamp(28px,4vw,40px) 0 clamp(56px,7vw,88px)}
+.nov-leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-bottom:clamp(20px,3vw,28px);font-size:.85rem;color:var(--nv-suave)}
+.nov-leyenda > span:first-child{font-weight:700;color:var(--nv-texto)}
+
+.nov-tag{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;letter-spacing:.01em;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.nov-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.nov-tag--nueva{background:var(--nv-acento-suave);color:var(--nv-acento)}
+.nov-tag--mejora{background:var(--nv-neutro-suave);color:var(--nv-suave)}
+.nov-tag--cambio{background:var(--nv-sol-suave);color:var(--nv-sol)}
+
+.linea-tiempo{list-style:none;margin:0;padding:0;display:grid;gap:0;position:static}
+.linea-tiempo::before{content:none}
+.linea-tiempo > li{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(36px,5vw,56px) 0;border-top:1px solid var(--nv-borde)}
+.linea-tiempo > li::before{content:none}
+.nov-meta{position:sticky;top:96px;align-self:start}
+.linea-tiempo .cuando{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;letter-spacing:.01em;color:var(--nv-suave)}
+.linea-tiempo .cuando::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--nv-borde-fuerte);flex:none}
+.linea-tiempo > li.ahora .cuando{color:var(--nv-acento)}
+.linea-tiempo > li.ahora .cuando::before{background:var(--nv-acento);box-shadow:0 0 0 4px var(--nv-acento-suave)}
+.linea-tiempo h2{font-size:clamp(1.45rem,1.2rem + .9vw,1.95rem);line-height:1.15;letter-spacing:-.02em;margin-top:12px;color:var(--nv-texto);scroll-margin-top:100px}
+.linea-tiempo .lead.chico{font-size:.98rem;line-height:1.55;margin-top:8px;color:var(--nv-suave)}
+.nov-conteo{margin-top:16px;font-size:.82rem;color:var(--nv-tenue);font-variant-numeric:tabular-nums}
+.nov-reciente{display:inline-flex;margin-top:14px;font-size:.74rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--nv-acento-borde);color:var(--nv-acento)}
+
+.linea-tiempo ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.linea-tiempo ul li{display:flex;flex-direction:column;background:var(--nv-superficie);border:1px solid var(--nv-borde);border-radius:var(--nv-radio);box-shadow:none;padding:20px 22px 22px;transition:border-color var(--nv-trans),background-color var(--nv-trans)}
+.linea-tiempo ul li:hover{border-color:var(--nv-borde-fuerte);background:var(--nv-superficie-2)}
+.nov-tarjeta-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.nov-tarjeta-top time{font-size:.76rem;color:var(--nv-tenue);white-space:nowrap}
+.linea-tiempo ul h3{font-size:1.04rem;font-weight:700;line-height:1.3;letter-spacing:-.008em;color:var(--nv-texto)}
+.linea-tiempo ul p{margin-top:6px;color:var(--nv-suave);font-size:.95rem;line-height:1.55}
+
+.nov-cierre{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 40px;margin-top:clamp(8px,2vw,16px);padding:clamp(24px,4vw,36px);border:1px solid var(--nv-borde);border-radius:16px;background:var(--nv-superficie)}
+.nov-cierre-titulo{font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);letter-spacing:-.015em;line-height:1.2;color:var(--nv-texto)}
+.nov-cierre .chico{margin-top:8px;color:var(--nv-suave);font-size:.98rem}
+.nov-cierre .chico a{color:var(--nv-acento);font-weight:700}
+.nov-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.nov-boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:.94rem;text-decoration:none;border:1px solid var(--nv-borde-fuerte);color:var(--nv-texto);background:transparent;transition:background var(--nv-trans),border-color var(--nv-trans)}
+.nov-boton:hover{background:var(--nv-superficie-2)}
+.nov-boton--principal{background:#1C3D8F;border-color:#1C3D8F;color:#fff}
+.nov-boton--principal:hover{background:#17337a;border-color:#17337a}
+[data-tema="oscuro"] .nov-boton--principal{background:#A9BEFF;border-color:#A9BEFF;color:#0F1424}
+[data-tema="oscuro"] .nov-boton--principal:hover{background:#BFCFFF;border-color:#BFCFFF}
+.nov-boton:focus-visible,.nov-cierre .chico a:focus-visible{outline:2px solid var(--nv-acento);outline-offset:2px}
+
+@media (prefers-reduced-motion:no-preference){
+  .nov-cabecera .nov-ancho > *{animation:nv-entra .5s cubic-bezier(.2,.6,.2,1) both}
+  .nov-cabecera .nov-ancho > *:nth-child(2){animation-delay:.08s}
+  .linea-tiempo ul li:hover{transform:translateY(-1px)}
+  .linea-tiempo ul li{transition:border-color var(--nv-trans),background-color var(--nv-trans),transform var(--nv-trans)}
+  @supports (animation-timeline:view()){
+    .linea-tiempo ul li{animation:nv-aparece linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  }
+}
+@keyframes nv-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nv-aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:920px){
+  .nov-cabecera .nov-ancho{grid-template-columns:1fr;align-items:start}
+  .nov-cabecera h1{max-width:20ch}
+  .linea-tiempo > li{grid-template-columns:1fr;gap:22px}
+  .nov-meta{position:static}
+  .nov-cierre{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .linea-tiempo ul{grid-template-columns:1fr;gap:10px}
+  .linea-tiempo ul li{padding:18px}
+  .nov-acciones{flex-direction:column}
+  .nov-boton{width:100%}
+  .nov-tarjeta-top{margin-bottom:12px}
+}
 </style>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -71,39 +190,54 @@
   </div>
 </header>
 <main id="contenido">
-<section class="cabecera"><div class="ancho"><div><span class="pega">Novedades</span><h1>Todo lo que ha cambiado en Orby.</h1><p class="lead">De lo primero a lo más nuevo. Cada cambio salió de usarla en el campo y de lo que nos pidieron quienes la usan.</p></div></div></section>
-<section style="padding-top:0"><div class="angosto"><ol class="linea-tiempo">
-<li><p class="cuando">Septiembre de 2026</p><h2 id="todo-en-tu-telefono">Todo en tu teléfono</h2><p class="lead chico">La app deja de depender de internet y de cuentas.</p><ul>
-<li><h3>Tus datos viven solo en tu teléfono</h3><p>Sin cuentas, sin contraseñas y sin servidores. Nadie más ve tus revisitas, cursos ni horas.</p></li>
-<li><h3>Copia de seguridad</h3><p>Guarda todos tus datos en un archivo y recupéralos cuando quieras.</p></li>
-<li><h3>Avisos sin internet</h3><p>Tu teléfono te recuerda tus visitas y asignaciones antes de la hora.</p></li>
-<li><h3>Horario semanal</h3><p>Planea qué días y a qué hora sales a predicar.</p></li>
-<li><h3>Calendario</h3><p>Tus visitas, asignaciones y horas en vista de mes, semana y día.</p></li>
-<li><h3>Territorio</h3><p>Anota el territorio de cada persona.</p></li>
+<section class="cabecera nov-cabecera"><div class="ancho nov-ancho">
+<div><span class="pega">Novedades</span><h1>Todo lo que ha cambiado en Orby.</h1><p class="lead">Desde nuevas funciones hasta pequeñas mejoras. Consulta las actualizaciones y descubre qué ha cambiado en cada versión.</p></div>
+<aside class="nov-resumen" aria-labelledby="nov-resumen-titulo">
+<p class="nov-resumen-titulo" id="nov-resumen-titulo">Versiones</p>
+<ol class="nov-indice">
+<li><a class="es-reciente" href="#ahora-se-llama-orby"><b>Ahora se llama Orby</b><small>Noviembre de 2026 · Más reciente</small><span>14</span></a></li>
+<li><a href="#menos-escribir"><b>Menos escribir</b><small>Octubre de 2026</small><span>4</span></a></li>
+<li><a href="#todo-en-tu-telefono"><b>Todo en tu teléfono</b><small>Septiembre de 2026</small><span>6</span></a></li>
+</ol>
+<dl class="nov-cifras"><div><dt>Versiones</dt><dd>3</dd></div><div><dt>Novedades</dt><dd>24</dd></div></dl>
+</aside>
+</div></section>
+<section class="nov-historial" style="padding-top:0"><div class="angosto nov-ancho">
+<div class="nov-leyenda" aria-label="Tipos de cambio"><span>Tipos de cambio</span><span class="nov-tag nov-tag--nueva">Nueva función</span><span class="nov-tag nov-tag--mejora">Mejora</span><span class="nov-tag nov-tag--cambio">Cambio</span></div>
+<ol class="linea-tiempo">
+<li><div class="nov-meta"><p class="cuando">Septiembre de 2026</p><h2 id="todo-en-tu-telefono">Todo en tu teléfono</h2><p class="lead chico">La app deja de depender de internet y de cuentas.</p><p class="nov-conteo">6 novedades</p></div><ul>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--cambio">Cambio</span><time datetime="2026-09">Sep 2026</time></div><h3>Tus datos viven solo en tu teléfono</h3><p>Sin cuentas, sin contraseñas y sin servidores. Nadie más ve tus revisitas, cursos ni horas.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-09">Sep 2026</time></div><h3>Copia de seguridad</h3><p>Guarda todos tus datos en un archivo y recupéralos cuando quieras.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-09">Sep 2026</time></div><h3>Avisos sin internet</h3><p>Tu teléfono te recuerda tus visitas y asignaciones antes de la hora.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-09">Sep 2026</time></div><h3>Horario semanal</h3><p>Planea qué días y a qué hora sales a predicar.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-09">Sep 2026</time></div><h3>Calendario</h3><p>Tus visitas, asignaciones y horas en vista de mes, semana y día.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-09">Sep 2026</time></div><h3>Territorio</h3><p>Anota el territorio de cada persona.</p></li>
 </ul></li>
-<li><p class="cuando">Octubre de 2026</p><h2 id="menos-escribir">Menos escribir</h2><p class="lead chico">Orby empieza a llenar las cosas por ti.</p><ul>
-<li><h3>Dictar visita</h3><p>Cuéntala en voz alta y se llena la ficha de la revisita.</p></li>
-<li><h3>Escanea tu hoja de asignaciones</h3><p>Tómale foto al papel de la reunión y el formulario se llena solo.</p></li>
-<li><h3>Mapa de tu ciudad</h3><p>Cada persona aparece como un punto. Tócala para ver sus datos y el botón para ir.</p></li>
-<li><h3>Tu progreso sin abrir la app</h3><p>Un widget en la pantalla principal del teléfono con tus horas del mes.</p></li>
+<li><div class="nov-meta"><p class="cuando">Octubre de 2026</p><h2 id="menos-escribir">Menos escribir</h2><p class="lead chico">Orby empieza a llenar las cosas por ti.</p><p class="nov-conteo">4 novedades</p></div><ul>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-10">Oct 2026</time></div><h3>Dictar visita</h3><p>Cuéntala en voz alta y se llena la ficha de la revisita.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-10">Oct 2026</time></div><h3>Escanea tu hoja de asignaciones</h3><p>Tómale foto al papel de la reunión y el formulario se llena solo.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-10">Oct 2026</time></div><h3>Mapa de tu ciudad</h3><p>Cada persona aparece como un punto. Tócala para ver sus datos y el botón para ir.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-10">Oct 2026</time></div><h3>Tu progreso sin abrir la app</h3><p>Un widget en la pantalla principal del teléfono con tus horas del mes.</p></li>
 </ul></li>
-<li class="ahora"><p class="cuando">Noviembre de 2026</p><h2 id="ahora-se-llama-orby">Ahora se llama Orby</h2><p class="lead chico">Nuevo nombre, nuevo ícono y muchas mejoras pedidas por quienes la usan.</p><ul>
-<li><h3>Orby, el calendario sonriente</h3><p>La app cambia de nombre y estrena ícono.</p></li>
-<li><h3>Pasa todo a un teléfono nuevo con un QR</h3><p>El teléfono nuevo muestra un QR y el de antes lo escanea. Todo pasa directo, sin internet.</p></li>
-<li><h3>Comparte una persona con un QR</h3><p>Muestra el QR de una revisita o un curso y la otra persona la agrega en un toque.</p></li>
-<li><h3>Cada persona con su color</h3><p>Iniciales con un color propio para encontrarlas más rápido.</p></li>
-<li><h3>Mi Horario más claro</h3><p>Lo planeado y lo hecho, el día de hoy marcado y una línea con la hora actual.</p></li>
-<li><h3>Campana de avisos</h3><p>En Inicio ves los avisos que te llegaron y vas directo a la persona, la asignación o tu informe.</p></li>
-<li><h3>Sonido propio</h3><p>Los avisos suenan con un tono suave de Orby. Puedes cambiarlo por el de tu teléfono.</p></li>
-<li><h3>Registro diario de horas</h3><p>Suma o resta horas con un toque, corrige cualquier día y ya no quedan días con horas negativas.</p></li>
-<li><h3>Año de servicio y objetivo anual</h3><p>De septiembre a agosto, plegable, con la actividad de cada mes y de años anteriores.</p></li>
-<li><h3>Calendario más fácil de leer</h3><p>Rayitas de color en la vista Mes y la línea de la hora en la vista Día.</p></li>
-<li><h3>Abre una asignación desde Inicio</h3><p>Toca una asignación del día y se abre directo.</p></li>
-<li><h3>Mapa de noche</h3><p>En modo oscuro, tonos azules suaves y calles fáciles de leer.</p></li>
-<li><h3>Tus colores en toda la app</h3><p>La pantalla de horas usa el color que elijas y cada menú tiene su propio color.</p></li>
-<li><h3>Novedades en Ajustes</h3><p>Desde la app llegas a esta página para ver lo nuevo.</p></li>
+<li class="ahora"><div class="nov-meta"><p class="cuando">Noviembre de 2026</p><h2 id="ahora-se-llama-orby">Ahora se llama Orby</h2><p class="lead chico">Nuevo nombre, nuevo ícono y muchas mejoras pedidas por quienes la usan.</p><p class="nov-conteo">14 novedades</p><span class="nov-reciente">Versión más reciente</span></div><ul>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--cambio">Cambio</span><time datetime="2026-11">Nov 2026</time></div><h3>Orby, el calendario sonriente</h3><p>La app cambia de nombre y estrena ícono.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Pasa todo a un teléfono nuevo con un QR</h3><p>El teléfono nuevo muestra un QR y el de antes lo escanea. Todo pasa directo, sin internet.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Comparte una persona con un QR</h3><p>Muestra el QR de una revisita o un curso y la otra persona la agrega en un toque.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Cada persona con su color</h3><p>Iniciales con un color propio para encontrarlas más rápido.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Mi Horario más claro</h3><p>Lo planeado y lo hecho, el día de hoy marcado y una línea con la hora actual.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Campana de avisos</h3><p>En Inicio ves los avisos que te llegaron y vas directo a la persona, la asignación o tu informe.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Sonido propio</h3><p>Los avisos suenan con un tono suave de Orby. Puedes cambiarlo por el de tu teléfono.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Registro diario de horas</h3><p>Suma o resta horas con un toque, corrige cualquier día y ya no quedan días con horas negativas.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Año de servicio y objetivo anual</h3><p>De septiembre a agosto, plegable, con la actividad de cada mes y de años anteriores.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Calendario más fácil de leer</h3><p>Rayitas de color en la vista Mes y la línea de la hora en la vista Día.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Abre una asignación desde Inicio</h3><p>Toca una asignación del día y se abre directo.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Mapa de noche</h3><p>En modo oscuro, tonos azules suaves y calles fáciles de leer.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--mejora">Mejora</span><time datetime="2026-11">Nov 2026</time></div><h3>Tus colores en toda la app</h3><p>La pantalla de horas usa el color que elijas y cada menú tiene su propio color.</p></li>
+<li><div class="nov-tarjeta-top"><span class="nov-tag nov-tag--nueva">Nueva función</span><time datetime="2026-11">Nov 2026</time></div><h3>Novedades en Ajustes</h3><p>Desde la app llegas a esta página para ver lo nuevo.</p></li>
 </ul></li>
-</ol><p class="chico" style="margin-top:32px">¿Tienes una idea o encontraste un error? <a href="/preguntas#contacto">Escríbenos</a>.</p></div></section>
+</ol>
+<div class="nov-cierre"><div><h2 class="nov-cierre-titulo">Orby sigue mejorando</h2><p class="chico">¿Tienes una idea o encontraste un error? <a href="/preguntas#contacto">Escríbenos</a>.</p></div><div class="nov-acciones"><a class="nov-boton" href="/funciones">Ver todas las funciones</a><a class="nov-boton nov-boton--principal" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener">Descargar en Google Play</a></div></div>
+</div></section>
 </main>
 <footer class="pie">
   <div class="ancho">
