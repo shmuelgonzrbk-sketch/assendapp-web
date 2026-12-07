@@ -1,12 +1,12 @@
-# Orby: Agenda de predicación
+# Orby: Tu agenda del ministerio
 
-> App gratis para Android que ayuda a publicadores y precursores a organizar su ministerio: revisitas, cursos bíblicos, horas, asignaciones e informe. Funciona sin internet y los datos se quedan en el teléfono. Desarrollada por SΛX.
+> App gratis para Android que ayuda a publicadores y precursores a organizar su ministerio: revisitas, cursos bíblicos, horas, asignaciones e informe. Funciona sin internet y los datos se quedan en el teléfono. También conocida como OrbyDay, el nombre de este sitio. En Google Play: «Orby: Tu agenda del ministerio». Desarrollada por SΛX.
 
 Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no solo la portada.
 
 ## Páginas
 
-- [Orby: app gratis para tu predicación — revisitas, horas e informe](https://orbyday.vercel.app): App gratis para Android para publicadores y precursores: anota revisitas y cursos bíblicos, cuenta tus horas y prepara tu informe. Funciona sin internet y tus datos se quedan en tu teléfono.
+- [Orby — App gratis para organizar tu ministerio y predicación](https://orbyday.vercel.app/): Orby (OrbyDay) es una app gratis para Android para organizar tu ministerio: revisitas, cursos bíblicos, horas de predicación, asignaciones e informe. Sin internet y sin cuentas.
 - [Funciones de Orby: revisitas, cursos, horas, mapa e informe](https://orbyday.vercel.app/funciones): Todo lo que hace Orby para organizar tu ministerio: personas y revisitas, cursos bíblicos, horas de precursor, asignaciones, mapa, avisos e informe.
 - [Preguntas frecuentes sobre Orby, la app para el ministerio](https://orbyday.vercel.app/preguntas): ¿Es gratis? ¿Necesita internet? ¿Dónde se guardan mis datos? Respuestas claras sobre Orby, la agenda de predicación para Android.
 - [Novedades de Orby: todas las versiones de la app](https://orbyday.vercel.app/novedades): Lo nuevo de cada versión de Orby, de la primera a la más reciente: horas, avisos, informe, mapa y más.
@@ -19,21 +19,21 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 
 ## Secciones y preguntas
 
-### Orby: app gratis para tu predicación — revisitas, horas e informe
-- [Todo lo que necesitas. En un solo lugar.](https://orbyday.vercel.app#todo-lo-que-necesitas-en-un-solo-lugar)
-- [Cada persona, con su historia.](https://orbyday.vercel.app#cada-persona-con-su-historia)
-- [Tus horas, sin sacar cuentas.](https://orbyday.vercel.app#tus-horas-sin-sacar-cuentas)
-- [Tu hoja de asignación, en una foto.](https://orbyday.vercel.app#tu-hoja-de-asignacion-en-una-foto)
-- [Tus revisitas, mejor organizadas.](https://orbyday.vercel.app#tus-revisitas-mejor-organizadas)
-- [Una visión más clara de tu semana.](https://orbyday.vercel.app#una-vision-mas-clara-de-tu-semana)
-- [Recordatorios que llegan a tiempo.](https://orbyday.vercel.app#recordatorios-que-llegan-a-tiempo)
-- [Tu información merece respeto.](https://orbyday.vercel.app#tu-informacion-merece-respeto)
-- [Preguntas frecuentes](https://orbyday.vercel.app#preguntas-frecuentes)
-- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app#una-forma-mas-sencilla-de-organizarte)
-- [¿Necesito internet para usar Orby?](https://orbyday.vercel.app#necesito-internet-para-usar-orby)
-- [¿Tengo que crear una cuenta?](https://orbyday.vercel.app#tengo-que-crear-una-cuenta)
-- [¿Qué pasa si cambio de teléfono?](https://orbyday.vercel.app#que-pasa-si-cambio-de-telefono)
-- [¿Cuánto cuesta?](https://orbyday.vercel.app#cuanto-cuesta)
+### Orby — App gratis para organizar tu ministerio y predicación
+- [Todo lo que necesitas. En un solo lugar.](https://orbyday.vercel.app/#todo-lo-que-necesitas-en-un-solo-lugar)
+- [Cada persona, con su historia.](https://orbyday.vercel.app/#cada-persona-con-su-historia)
+- [Tus horas, sin sacar cuentas.](https://orbyday.vercel.app/#tus-horas-sin-sacar-cuentas)
+- [Tu hoja de asignación, en una foto.](https://orbyday.vercel.app/#tu-hoja-de-asignacion-en-una-foto)
+- [Tus revisitas, mejor organizadas.](https://orbyday.vercel.app/#tus-revisitas-mejor-organizadas)
+- [Una visión más clara de tu semana.](https://orbyday.vercel.app/#una-vision-mas-clara-de-tu-semana)
+- [Recordatorios que llegan a tiempo.](https://orbyday.vercel.app/#recordatorios-que-llegan-a-tiempo)
+- [Tu información merece respeto.](https://orbyday.vercel.app/#tu-informacion-merece-respeto)
+- [Preguntas frecuentes](https://orbyday.vercel.app/#preguntas-frecuentes)
+- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app/#una-forma-mas-sencilla-de-organizarte)
+- [¿Necesito internet para usar Orby?](https://orbyday.vercel.app/#necesito-internet-para-usar-orby)
+- [¿Tengo que crear una cuenta?](https://orbyday.vercel.app/#tengo-que-crear-una-cuenta)
+- [¿Qué pasa si cambio de teléfono?](https://orbyday.vercel.app/#que-pasa-si-cambio-de-telefono)
+- [¿Cuánto cuesta?](https://orbyday.vercel.app/#cuanto-cuesta)
 
 ### Funciones de Orby: revisitas, cursos, horas, mapa e informe
 - [¿Teléfono nuevo? Pasa todo con un QR.](https://orbyday.vercel.app/funciones#telefono-nuevo-pasa-todo-con-un-qr)
