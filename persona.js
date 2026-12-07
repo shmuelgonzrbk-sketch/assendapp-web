@@ -337,3 +337,16 @@
   window.addEventListener('pointercancel', soltar);
   raiz.addEventListener('click', function (e) { if (movio) { e.stopImmediatePropagation(); e.preventDefault(); movio = false; } }, true);
 })();
+(function(){
+  var raiz = document.documentElement, abrir = document.getElementById('ppProbar'), salir = document.getElementById('ppSalir');
+  if (!abrir || !salir) return;
+  function cerrar() { raiz.classList.remove('pp-abierto'); }
+  abrir.addEventListener('click', function () {
+    raiz.classList.add('pp-abierto');
+    try { history.pushState({ pp: 1 }, ''); } catch (e) {}
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
+  });
+  salir.addEventListener('click', function () { if (history.state && history.state.pp) history.back(); else cerrar(); });
+  window.addEventListener('popstate', cerrar);
+  matchMedia('(min-width:901px)').addEventListener('change', function (e) { if (e.matches) cerrar(); });
+})();
