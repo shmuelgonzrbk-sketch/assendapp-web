@@ -10,7 +10,7 @@
   var CENTRO = [-7.8126, -78.0486];
   var q = new URLSearchParams(location.search);
   var st;
-  function base() { return { tipo: q.get('tipo') === 'curso' ? 'estudio' : 'revisita', color: null, lat: null, lng: null, estado: 'pendiente', fecha: null, hora: null, notificar: true, avisos: [1440], personalizar: false, repetir: 'una_vez', nota: '', intento: false, rh: 0, rm: 0 }; }
+  function base() { return { tipo: q.get('tipo') === 'curso' ? 'estudio' : 'revisita', color: null, lat: null, lng: null, estado: 'pendiente', fecha: null, hora: null, notificar: true, avisos: [1440], personalizar: false, repetir: 'una_vez', nota: '', intento: false, rh: 0, rm: 0, visitas: [] }; }
   st = base();
   var mapa = null, mini = null, cargando = null, calleActual = null;
   function pant(n) { $$('.tf-pant').forEach(function (p) { p.classList.toggle('activa', p.dataset.p === n); }); }
@@ -138,35 +138,83 @@
     $('#fLib').classList.toggle('vacia', !t);
     $('#fLibRes').textContent = t ? 'Página de hoy lista · se guarda con la persona' : '';
   }
+  var ML = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var IC = {
+    HOME: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/></svg>',
+    TEL: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="currentColor" stroke="none"/></svg>',
+    LOC: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor" stroke="none"/></svg>',
+    MAP: '<svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z" fill="currentColor" stroke="none"/></svg>',
+    LUZ: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="currentColor" stroke="none"/></svg>',
+    LIBS: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2" fill="currentColor" stroke="none"/><path d="M4 7v12a2 2 0 0 0 2 2h11"/></svg>',
+    MARC: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="currentColor" stroke="none"/></svg>',
+    OK: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6"/></svg>'
+  };
+  var origenLib = 'form';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fil(ic, et, v) { return '<div class="fx-fila"><span class="fx-fi">' + IC[ic] + '</span><div><small>' + et + '</small><b>' + esc(v) + '</b></div></div>'; }
+  function corto(m) { if (m % 1440 === 0) { var n = m / 1440; return n + (n === 1 ? ' día' : ' días'); } var h = Math.floor(m / 60), x = m % 60; return [h ? h + ' h' : '', x ? x + ' min' : ''].filter(Boolean).join(' '); }
+  function mayus(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function fechaLarga(s, h) { var d = fecha(s); return mayus(DL[d.getDay()]) + ' ' + d.getDate() + ' de ' + ML[d.getMonth()] + (h ? ' · ' + h : ''); }
+  function val(id) { return $(id).value.trim(); }
+  function renderFicha() {
+    var nom = val('#fNombre');
+    $('#kCab').style.setProperty('--c', hex(colorClave()));
+    $('#kAv').textContent = nom.charAt(0).toUpperCase();
+    $('#kNom').textContent = nom;
+    $('#kTipo').textContent = st.tipo === 'estudio' ? 'Curso bíblico' : 'Revisita';
+    var E = { pendiente: ['Pendiente', '#64748B'], interesado: ['Interesado', '#10B981'], regular: ['Estudio regular', '#3B82F6'] }[st.estado];
+    $('#kEst').textContent = E[0]; $('#kEst').style.setProperty('--c', E[1]);
+    $('#kFecha').textContent = st.fecha ? fechaLarga(st.fecha, st.hora) : 'Sin visita programada';
+    $('#kFecha').classList.toggle('fx-nada', !st.fecha);
+    var av = !!(st.fecha && st.notificar && st.avisos.length);
+    $('#kAvisos').hidden = !av; $('#kAvDiv').hidden = !av;
+    if (av) $('#kAvisosTx').textContent = 'Avisos: ' + st.avisos.slice().sort(function (a, b) { return b - a; }).map(corto).join(', ') + ' antes' + (st.repetir === 'semanal' ? ' · cada semana' : '');
+    var h = '';
+    if (val('#fPreg')) h += '<div class="fx-preg"><small>Pregunta pendiente</small><p>' + esc(val('#fPreg')) + '</p></div>';
+    if (val('#fTema')) h += fil('LUZ', 'Tema', val('#fTema'));
+    if (val('#fPub')) h += fil('LIBS', 'Publicación', val('#fPub'));
+    if (st.tipo === 'estudio' && val('#fProg')) h += fil('MARC', 'Progreso', val('#fProg'));
+    $('#kEstudio').innerHTML = h || '<p class="fx-vacio">Sin datos de estudio todavía</p>';
+    h = '';
+    if (val('#fDir')) h += fil('HOME', 'Dirección', val('#fDir'));
+    if (val('#fTerr')) h += fil('MAP', 'Territorio', val('#fTerr'));
+    if (val('#fTel')) h += fil('TEL', 'Teléfono', val('#fTel'));
+    if (st.lat !== null) h += fil('LOC', 'Ubicación', 'Registrada · toca "Cómo llegar"');
+    $('#kContacto').innerHTML = h || '<p class="fx-vacio">Sin datos de contacto todavía</p>';
+    var n = st.nota.trim();
+    $('#kLibTxt').textContent = n || 'Sin notas todavía';
+    $('#kLib').classList.toggle('vacia', !n);
+    $('#kVisitas').innerHTML = st.visitas.length ? st.visitas.slice().reverse().map(function (v, i) { return '<div class="fx-vis" style="animation-delay:' + (i * 40) + 'ms"><span>' + IC.OK + '</span><div><b>Visita completada</b><small>' + v + '</small></div></div>'; }).join('') : '<p class="fx-vacio">Todavía no hay visitas registradas</p>';
+  }
   function guardar() {
     st.intento = true;
-    var nom = $('#fNombre').value.trim(), campo = $('#fNombre').closest('.of');
+    var nom = val('#fNombre'), campo = $('#fNombre').closest('.of');
     campo.classList.toggle('error', !nom);
     $('#fNombreAyuda').hidden = !!nom;
     if (!nom) { $('.tf-form .tf-scroll').scrollTo({ top: 0, behavior: 'smooth' }); toast('El nombre es obligatorio'); return; }
-    var col = hex(colorClave());
-    $('#kAv').textContent = nom.charAt(0).toUpperCase(); $('#kAv').style.background = col;
-    $('#kNom').textContent = nom;
-    var est = { pendiente: 'Pendiente', interesado: 'Interesado/a', regular: 'Estudio regular' }[st.estado];
-    $('#kTipo').textContent = (st.tipo === 'estudio' ? 'Curso bíblico' : 'Revisita') + ' · ' + est;
-    $('#kTipo').style.setProperty('--c', col);
-    var v = function (id) { return $(id).value.trim(); }, filas = [];
-    if (v('#fDir')) filas.push(['Dirección', v('#fDir')]);
-    if (v('#fTerr')) filas.push(['Territorio', v('#fTerr')]);
-    if (st.lat !== null) filas.push(['Ubicación', 'Guardada en el mapa']);
-    if (v('#fTel')) filas.push(['Teléfono', v('#fTel')]);
-    if (v('#fTema')) filas.push(['Tema', v('#fTema')]);
-    if (v('#fPub')) filas.push(['Publicación', v('#fPub')]);
-    if (v('#fPreg')) filas.push(['Pregunta pendiente', v('#fPreg')]);
-    if (st.tipo === 'estudio' && v('#fProg')) filas.push(['Progreso', v('#fProg')]);
-    if (st.fecha) filas.push(['Próxima visita', fechaBonita(st.fecha) + (st.hora ? ' · ' + st.hora : '') + (st.repetir === 'semanal' ? ' · cada semana' : '')]);
-    if (st.fecha && st.notificar && st.avisos.length) filas.push(['Avisos', st.avisos.slice().sort(function (a, b) { return b - a; }).map(function (m) { return minTxt(m) + ' antes'; }).join(', ')]);
-    if (st.nota.trim()) filas.push(['Notas', st.nota.trim()]);
-    if (!filas.length) filas.push(['Ficha', 'Puedes completar sus datos cuando quieras.']);
-    var cont = $('#kFilas'); cont.innerHTML = '';
-    filas.forEach(function (f, i) { var d = document.createElement('div'); d.className = 'kf'; d.style.animationDelay = (i * 50) + 'ms'; d.innerHTML = '<small></small><b></b>'; d.querySelector('small').textContent = f[0]; d.querySelector('b').textContent = f[1]; cont.appendChild(d); });
+    renderFicha();
     pant('ficha');
+    $('[data-p="ficha"] .tf-scroll').scrollTop = 0;
     toast('Guardado. Es una demo: nada sale de tu navegador.');
+  }
+  function marcar() {
+    var d = new Date(), hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    st.visitas.push(mayus(DC[d.getDay()]) + ' ' + d.getDate() + ' ' + MC[d.getMonth()] + ' · ' + hh);
+    var msg = 'Visita marcada como completada';
+    if (st.fecha && st.repetir === 'semanal') {
+      var f = fecha(st.fecha); f.setDate(f.getDate() + 7);
+      st.fecha = f.getFullYear() + '-' + ('0' + (f.getMonth() + 1)).slice(-2) + '-' + ('0' + f.getDate()).slice(-2);
+      $('#fFechaIn').value = st.fecha; pintarFecha();
+      msg = 'Completada. Próxima: ' + fechaLarga(st.fecha, st.hora);
+    }
+    renderFicha(); toast(msg);
+  }
+  function accion(k) {
+    var tel = val('#fTel');
+    if (k === 'llamar') toast(tel ? 'En la app se abre la llamada a ' + tel : 'Agrega un teléfono para poder llamar');
+    else if (k === 'whatsapp') toast(tel ? 'En la app se abre WhatsApp con ' + tel : 'Agrega un teléfono para escribirle');
+    else if (k === 'llegar') toast(st.lat !== null ? 'En la app se abre la ruta hasta su casa' : 'Registra su ubicación para ver cómo llegar');
+    else toast('En la app compartes su ficha por WhatsApp u otras apps');
   }
   function reiniciar() {
     st = base();
@@ -198,7 +246,7 @@
       pant('form'); pintarUbic();
     }
     else if (b.id === 'pMiUbic') { if (mapa) mapa.flyTo({ center: [CENTRO[1], CENTRO[0]], zoom: 17 }); }
-    else if (b.classList.contains('volver')) pant('form');
+    else if (b.classList.contains('volver')) pant(b.closest('[data-p="libreta"]') && origenLib === 'ficha' ? 'ficha' : 'form');
     else if (b.id === 'fFechaBtn') abrirSelector('#fFechaIn');
     else if (b.id === 'fHoraBtn') abrirSelector('#fHoraIn');
     else if (b.id === 'fQuitar') { st.fecha = null; st.hora = null; $('#fFechaIn').value = ''; $('#fHoraIn').value = ''; pintarFecha(); }
@@ -207,11 +255,15 @@
     else if (b.dataset.pers) { st.personalizar = !st.personalizar; pintarNoti(); }
     else if (b.id === 'fAgregar') { var t2 = st.rh * 60 + st.rm; if (t2 && st.avisos.indexOf(t2) < 0) st.avisos.push(t2); st.personalizar = false; $('#fRH').scrollTop = 0; $('#fRM').scrollTop = 0; pintarNoti(); }
     else if (b.dataset.rep) { st.repetir = b.dataset.rep; pintarNoti(); }
-    else if (b.id === 'fLib') { $('#lNombre').textContent = $('#fNombre').value.trim() || 'esta persona'; $('#fLibArea').value = st.nota; pant('libreta'); setTimeout(function () { $('#fLibArea').focus(); }, 450); }
-    else if (b.id === 'lListo') { st.nota = $('#fLibArea').value; pintarNota(); pant('form'); }
+    else if (b.id === 'fLib' || b.id === 'kLib') { origenLib = b.id === 'kLib' ? 'ficha' : 'form'; $('#lNombre').textContent = $('#fNombre').value.trim() || 'esta persona'; $('#fLibArea').value = st.nota; pant('libreta'); setTimeout(function () { $('#fLibArea').focus(); }, 450); }
+    else if (b.id === 'lListo') { st.nota = $('#fLibArea').value; pintarNota(); if (origenLib === 'ficha') { renderFicha(); pant('ficha'); } else pant('form'); }
     else if (b.classList.contains('guardar')) guardar();
     else if (b.classList.contains('cancelar') || b.classList.contains('cerrar')) { reiniciar(); toast('Formulario limpio'); }
-    else if (b.id === 'kOtra') reiniciar();
+    else if (b.id === 'kAtras') reiniciar();
+    else if (b.id === 'kEditar') pant('form');
+    else if (b.id === 'kBorrar') { reiniciar(); toast('Persona eliminada'); }
+    else if (b.id === 'kMarcar') marcar();
+    else if (b.dataset.acc) accion(b.dataset.acc);
   });
   new MutationObserver(function () { if (mapa) mapa.setStyle(estilo()); if (mini) mini.setStyle(estilo()); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
