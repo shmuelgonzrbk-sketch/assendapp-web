@@ -315,3 +315,7 @@ html[data-tema="oscuro"] .pp-volver:hover{border-color:rgba(143,180,255,.55)}
 .tel3d-pantalla .tf-status svg{width:15px;height:15px}
 .tel3d-pantalla .st-izq svg{width:13px;height:13px}
 .tel3d-pantalla .tf-home{width:110px;height:4px;bottom:8px}
+.pegatinas li.peg-tema{user-select:none}
+.pegatinas li.peg-tema:focus-visible{outline:2px solid #1F4FE0;outline-offset:3px}
+.pegatinas li.peg-pulso{animation:pegPulso .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pegPulso{40%{scale:.92}}

@@ -154,7 +154,7 @@
     if (a === 'prev') mover(-1);
     else if (a === 'next') mover(1);
     else if (a === 'modo') { st.modo = (st.modo + 1) % MODOS.length; pintar(); toast('Modalidad: ' + MODOS[st.modo][0] + ' · meta de ' + MODOS[st.modo][1] + ' h al mes'); }
-    else if (a === 'plan') { pintarPlan(); abrir('#hPlan'); }
+    else if (a === 'plan') toast('En la app planeas tu semana desde Mi Horario');
     else if (a === 'menos') sumar(-30);
     else if (a === 'mas') sumar(30);
     else if (b.dataset.sum) sumar(+b.dataset.sum);
