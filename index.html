@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=36">
+<link rel="stylesheet" href="/styles.css?v=37">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
@@ -249,10 +249,10 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 </div></section>
 
 <section class="bloque invertido"><div class="ancho">
-  <div class="texto"><span class="pega cielo">Calendario</span><h2 id="una-vision-mas-clara-de-tu-semana">Una visión más clara de tu semana.</h2>
-  <p class="lead">Consulta tus revisitas, salidas a predicar y asignaciones desde un mismo calendario. Visualiza tus actividades por día, semana, mes o año y modifica su programación fácilmente.</p>
-  <ul class="puntos"><li>Planificación semanal para organizar tus días y horarios de actividad.</li><li>Detección de conflictos para identificar actividades programadas a la misma hora.</li><li>Modo oscuro para adaptar la visualización a tus preferencias.</li></ul></div>
-  <div class="dibujo"><div class="semana-app" id="semanaApp">
+  <div class="texto"><span class="pega cielo">Calendario</span><h2 id="una-vision-mas-clara-de-tu-semana">Todo tu mes, de un vistazo.</h2>
+  <p class="lead">Tus revisitas, cursos, salidas a predicar y asignaciones en un mismo calendario. Cada actividad tiene su color, así que de un vistazo sabes cómo viene tu mes. Toca un día y ves todo lo que tienes, con su hora. Pruébalo aquí.</p>
+  <ul class="puntos"><li>Colores por tipo: cursos, revisitas, predicación, estudio, asignaciones y otros.</li><li>Mi Horario: tus bloques de predicación, estudio y otros se repiten solos cada semana.</li><li>Detección de conflictos cuando dos actividades caen a la misma hora.</li><li>Vista por día, semana, mes o año, también en modo oscuro.</li></ul></div>
+  <div class="dibujo"><div class="cal-demo" id="calDemo" aria-label="Ejemplo interactivo del calendario de Orby"></div><div class="semana-app" id="semanaApp">
   <div class="sa-cab"><b>Semana</b><span class="sa-ver">Ver todo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></div>
   <div class="sa-rango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="saRango">Esta semana</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="sa-hoy">Hoy</span></div>
   <div class="sa-dias" id="saDias" role="tablist" aria-label="Días de esta semana"></div>
@@ -327,6 +327,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/pegatinas.js" defer></script>
 <script src="/horas-demo.js" defer></script>
+<script src="/cal-demo.js?v=1" defer></script>
 <script src="/tema-menu.js?v=3" defer></script>
 <script id="abrir-ancla">(function(){function ir(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest("details")||(e.tagName=="DETAILS"?e:null);if(d)d.open=true;setTimeout(function(){e.scrollIntoView({block:"start"})},60);}addEventListener("hashchange",ir);ir();})();</script>
 <script id="fq-anim">
