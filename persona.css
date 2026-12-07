@@ -303,3 +303,15 @@ html[data-tema="oscuro"] .pp-volver:hover{border-color:rgba(143,180,255,.55)}
   html.pp-abierto .p-top{top:calc(env(safe-area-inset-top) + 14px)}
   html.pp-abierto .tf-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 }
+.tel3d-cuerpo{border-radius:54px;padding:11px;background:linear-gradient(150deg,#555b66 0%,#20242c 38%,#0c0e13 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 0 0 5px #07090d,40px 50px 90px -40px rgba(10,26,63,.6),0 30px 60px -30px rgba(0,0,0,.45)}
+.tel3d-btn.b1{display:none}
+.tel3d-btn.b2{left:auto;right:-3px;top:140px;height:44px}
+.tel3d-btn.b3{left:auto;right:-3px;top:205px;height:92px}
+.tel3d-pantalla{border-radius:44px}
+.tel3d-pantalla .tf-status{padding:0 26px}
+.tel3d-pantalla .tf-isla{width:22px;height:22px;top:10px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#33405e 0 2.5px,#0a0d14 3.5px 100%);box-shadow:0 0 0 2px rgba(0,0,0,.3)}
+.tel3d-pantalla .st-izq,.tel3d-pantalla .st-der{display:flex;align-items:center;gap:5px}
+.tel3d-pantalla .st-der b{font-size:12px;font-weight:800;letter-spacing:.02em}
+.tel3d-pantalla .tf-status svg{width:15px;height:15px}
+.tel3d-pantalla .st-izq svg{width:13px;height:13px}
+.tel3d-pantalla .tf-home{width:110px;height:4px;bottom:8px}

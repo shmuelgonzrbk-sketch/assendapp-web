@@ -1,0 +1,156 @@
+.tel3d-pantalla .hz-app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--fondo)}
+.tel3d-pantalla .hz-tb{padding:46px 12px 4px 16px;gap:8px}
+.tel3d-pantalla .hz-tb b{flex:1;font-size:1.25rem}
+.tel3d-pantalla .salir-full{display:none}
+.tel3d-pantalla .hz-inf{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:12px;background:color-mix(in srgb,var(--acento) 12%,var(--suave));color:var(--acento);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tel3d-pantalla .hz-inf svg{width:16px;height:16px}
+.tel3d-pantalla .hz-mes{flex:none;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;background:var(--tarjeta);border:1px solid var(--borde);box-shadow:0 14px 28px -18px rgba(30,58,138,.45)}
+.tel3d-pantalla .hz-fila{display:flex;align-items:center;gap:4px}
+.tel3d-pantalla .hz-fila b{font-size:15px;font-weight:700}
+.tel3d-pantalla .hz-nav{width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--texto);display:grid;place-items:center;cursor:pointer}
+.tel3d-pantalla .hz-nav:hover{background:var(--suave)}
+.tel3d-pantalla .hz-nav svg{width:20px;height:20px}
+.tel3d-pantalla .hz-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:17px;background:var(--suave);color:var(--acento);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tel3d-pantalla .hz-chip svg{width:15px;height:15px}
+.tel3d-pantalla .hz-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.tel3d-pantalla .hz-big b{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.tel3d-pantalla .hz-u{font-size:22px;font-weight:700}
+.tel3d-pantalla .hz-rest{font-size:15px;font-weight:700}
+.tel3d-pantalla .hz-de{margin-left:4px;font-size:16px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-barra{height:8px;border-radius:8px;background:var(--suave);overflow:hidden}
+.tel3d-pantalla .hz-barra i{display:block;width:0;height:100%;border-radius:inherit;background:var(--grad);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.tel3d-pantalla .hz-barra i.ok{background:linear-gradient(90deg,#10B981,#34D399)}
+.tel3d-pantalla .hz-plan{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid color-mix(in srgb,var(--acento) 22%,transparent);border-radius:18px;background:color-mix(in srgb,var(--acento) 7%,var(--tarjeta));color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+.tel3d-pantalla .hz-plan>svg{flex:none;width:20px;height:20px;color:var(--acento)}
+.tel3d-pantalla .hz-plan-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2.5px solid color-mix(in srgb,var(--acento) 25%,transparent);color:var(--acento)}
+.tel3d-pantalla .hz-plan-ic svg{width:18px;height:18px}
+.tel3d-pantalla .hz-plan-tx{flex:1;min-width:0}
+.tel3d-pantalla .hz-plan-tx b{display:block;font-size:14px;color:var(--acento)}
+.tel3d-pantalla .hz-plan-tx small{font-size:12px;color:var(--sec)}
+.tel3d-pantalla .hz-cab{display:flex;align-items:center;gap:10px}
+.tel3d-pantalla .hz-cab>b{flex:1;font-size:17px;font-weight:700}
+.tel3d-pantalla .hz-ok{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:#fff}
+.tel3d-pantalla .hz-ok svg{width:16px;height:16px;stroke-width:3}
+.tel3d-pantalla .hz-fecha{padding:6px 10px;border-radius:10px;background:var(--suave);font-size:12.5px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-hoy{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--suave)}
+.tel3d-pantalla .hz-reloj{flex:none;width:28px;height:28px;color:var(--acento)}
+.tel3d-pantalla .hz-reloj svg{width:28px;height:28px}
+.tel3d-pantalla .hz-hoy-tx{flex:1;min-width:0}
+.tel3d-pantalla .hz-hoy-tx small{display:block;font-size:12px;color:var(--sec)}
+.tel3d-pantalla .hz-hoy-tx b{font-size:24px;font-weight:800}
+.tel3d-pantalla .hz-menos,.tel3d-pantalla .hz-mas{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform .15s,opacity .2s}
+.tel3d-pantalla .hz-menos{background:var(--borde);color:var(--sec)}
+.tel3d-pantalla .hz-menos:disabled{opacity:.45;cursor:default}
+.tel3d-pantalla .hz-mas{background:var(--acento);color:#fff}
+.tel3d-pantalla .hz-menos:active,.tel3d-pantalla .hz-mas:active{transform:scale(.9)}
+.tel3d-pantalla .hz-menos svg,.tel3d-pantalla .hz-mas svg{width:20px;height:20px;stroke-width:2.4}
+.tel3d-pantalla .hz-sumas{display:flex;gap:8px}
+.tel3d-pantalla .hz-sumas button{height:34px;padding:0 14px;border:1px solid var(--borde);border-radius:17px;background:var(--suave);color:var(--acento);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s}
+.tel3d-pantalla .hz-sumas button:active{transform:scale(.94)}
+.tel3d-pantalla .hz-vis{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acento) 20%,transparent);background:color-mix(in srgb,var(--acento) 4%,var(--tarjeta))}
+.tel3d-pantalla .hz-vis-cab{display:flex;align-items:center;gap:10px;color:var(--acento)}
+.tel3d-pantalla .hz-vis-cab svg{width:18px;height:18px}
+.tel3d-pantalla .hz-vis-cab b{font-size:14.5px;color:var(--texto)}
+.tel3d-pantalla .hz-vacio{margin:0 0 0 28px;font-size:13px;color:var(--sec)}
+.tel3d-pantalla .hz-anadir{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1.5px dashed color-mix(in srgb,var(--acento) 40%,transparent);border-radius:14px;background:color-mix(in srgb,var(--acento) 8%,transparent);color:var(--acento);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tel3d-pantalla .hz-anadir svg{width:18px;height:18px}
+.tel3d-pantalla .hz-cal-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:1.5px solid color-mix(in srgb,var(--acento) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--acento) 8%,var(--tarjeta));color:var(--texto);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.tel3d-pantalla .hz-cal-btn svg{width:16px;height:16px}
+.tel3d-pantalla .hz-chev{display:grid;place-items:center;color:var(--sec)}
+.tel3d-pantalla .hz-chev svg{width:18px;height:18px;transition:transform .25s}
+.tel3d-pantalla .abierto .hz-chev svg{transform:rotate(180deg)}
+.tel3d-pantalla .hz-cal,.tel3d-pantalla .hz-graf{animation:entra .3s cubic-bezier(.22,1,.36,1) both}
+.tel3d-pantalla .hz-cal[hidden],.tel3d-pantalla .hz-graf[hidden],.tel3d-pantalla #hAnual[hidden]{display:none}
+.tel3d-pantalla .hz-cal{display:flex;flex-direction:column;gap:4px}
+.tel3d-pantalla .hz-cal-cab{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.tel3d-pantalla .hz-cal-cab b{font-size:15px;font-weight:700}
+.tel3d-pantalla .hz-sem,.tel3d-pantalla .hz-dias{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.tel3d-pantalla .hz-sem span{padding:6px 0;font-size:12px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-dias button{position:relative;width:38px;height:38px;margin:1px auto;border:0;border-radius:50%;background:none;color:var(--texto);font:inherit;font-size:14px;cursor:pointer}
+.tel3d-pantalla .hz-dias button:hover{background:var(--suave)}
+.tel3d-pantalla .hz-dias button.hoy{box-shadow:inset 0 0 0 1.5px var(--acento);color:var(--acento);font-weight:700}
+.tel3d-pantalla .hz-dias button.sel{background:var(--acento);color:#fff;font-weight:700;box-shadow:none}
+.tel3d-pantalla .hz-dias button.con::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;border-radius:50%;background:#10B981;transform:translateX(-50%)}
+.tel3d-pantalla .hz-dias button.sel.con::after{background:#fff}
+.tel3d-pantalla .hz-an-cab{width:100%;padding:0;border:0;background:none;color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+.tel3d-pantalla .hz-pct{font-size:13px;font-weight:700;color:var(--acento)}
+.tel3d-pantalla #hAnual{display:flex;flex-direction:column;gap:12px}
+.tel3d-pantalla .hz-an-fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tel3d-pantalla .hz-an-num{display:block;font-size:30px;font-weight:800}
+.tel3d-pantalla .hz-an-fila small{font-size:13px;color:var(--sec)}
+.tel3d-pantalla .hz-anillo{position:relative;flex:none;width:66px;height:66px}
+.tel3d-pantalla .hz-anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tel3d-pantalla .hz-anillo circle{fill:none;stroke-width:6}
+.tel3d-pantalla .a-fondo{stroke:var(--suave)}
+.tel3d-pantalla .a-val{stroke:var(--acento);stroke-linecap:round;stroke-dasharray:169.65;stroke-dashoffset:169.65;transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)}
+.tel3d-pantalla .hz-anillo span{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.tel3d-pantalla .hz-an-pie{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sec)}
+.tel3d-pantalla .hz-an-pie span{display:inline-flex;align-items:center;gap:4px}
+.tel3d-pantalla .hz-an-pie svg{width:14px;height:14px}
+.tel3d-pantalla .hz-an-pie em{font-style:normal}
+.tel3d-pantalla .hz-act{display:flex;align-items:center;gap:10px;width:100%;padding:14px;border:0;border-radius:14px;background:var(--suave);color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+.tel3d-pantalla .hz-act>svg{width:18px;height:18px;color:var(--acento)}
+.tel3d-pantalla .hz-act b{flex:1;font-size:14px;font-weight:600}
+.tel3d-pantalla .hz-graf{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:150px;padding:18px 2px 0}
+.tel3d-pantalla .hz-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.tel3d-pantalla .hz-col i{width:100%;max-width:16px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--acento) 35%,transparent);transition:height .5s cubic-bezier(.22,1,.36,1)}
+.tel3d-pantalla .hz-col.ok i{background:#10B981}
+.tel3d-pantalla .hz-col.act i{background:var(--acento)}
+.tel3d-pantalla .hz-col em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-col span{font-size:10.5px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-meta-l{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,#10B981 60%,transparent);pointer-events:none}
+.tel3d-pantalla .hz-navbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:10px 8px 28px;background:color-mix(in srgb,var(--acento) 4%,var(--tarjeta));border-top:1px solid var(--borde)}
+.tel3d-pantalla .hz-navbar button{height:36px;border:0;background:none;color:var(--sec);display:grid;place-items:center;cursor:pointer}
+.tel3d-pantalla .hz-navbar span{display:grid;place-items:center;width:56px;height:32px;border-radius:16px}
+.tel3d-pantalla .hz-navbar svg{width:22px;height:22px}
+.tel3d-pantalla .hz-navbar .act span{background:rgba(16,185,129,.18);color:#10B981}
+.tel3d-pantalla .hz-capa{position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,10,25,.42);opacity:0;pointer-events:none;transition:opacity .25s}
+.tel3d-pantalla .hz-capa.abajo{align-items:flex-end;padding:0}
+.tel3d-pantalla .hz-capa.ver{opacity:1;pointer-events:auto}
+.tel3d-pantalla .hz-dlg{width:100%;display:flex;flex-direction:column;gap:6px;padding:22px 20px 14px;border-radius:26px;background:var(--tarjeta);transform:scale(.92);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.tel3d-pantalla .hz-capa.ver .hz-dlg{transform:none}
+.tel3d-pantalla .hz-dlg>b,.tel3d-pantalla .hz-sheet>b{font-size:20px;font-weight:600}
+.tel3d-pantalla .hz-dlg>small,.tel3d-pantalla .hz-sheet>small{margin-bottom:10px;font-size:13px;color:var(--sec)}
+.tel3d-pantalla .hz-buscar{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border:1px solid var(--borde);border-radius:14px;color:var(--sec)}
+.tel3d-pantalla .hz-buscar:focus-within{border-color:var(--acento);box-shadow:inset 0 0 0 1px var(--acento)}
+.tel3d-pantalla .hz-buscar svg{width:20px;height:20px}
+.tel3d-pantalla .hz-buscar input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--texto)}
+.tel3d-pantalla .hz-lista{display:flex;flex-direction:column;max-height:300px;margin-top:6px;overflow-y:auto}
+.tel3d-pantalla .hz-per,.tel3d-pantalla .hz-vrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 6px;border:0;border-radius:14px;background:none;color:var(--texto);font:inherit;text-align:left}
+.tel3d-pantalla .hz-per{cursor:pointer}
+.tel3d-pantalla .hz-per:hover{background:var(--suave)}
+.tel3d-pantalla .hz-per:disabled{opacity:.55;cursor:default}
+.tel3d-pantalla .hz-per>svg{flex:none;width:20px;height:20px;color:var(--acento)}
+.tel3d-pantalla .hz-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:14px;font-weight:700}
+.tel3d-pantalla .hz-per-tx{flex:1;min-width:0}
+.tel3d-pantalla .hz-per-tx b{display:block;font-size:15px;font-weight:600}
+.tel3d-pantalla .hz-per-tx small{font-size:12px;font-weight:700;color:var(--c)}
+.tel3d-pantalla .hz-vrow{padding:4px 0;animation:entra .3s cubic-bezier(.22,1,.36,1) both}
+.tel3d-pantalla .hz-x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--sec);display:grid;place-items:center;cursor:pointer}
+.tel3d-pantalla .hz-x:hover{background:var(--suave)}
+.tel3d-pantalla .hz-x svg{width:16px;height:16px}
+.tel3d-pantalla .hz-cerrar{align-self:flex-end;height:40px;margin-top:8px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--sec);font:inherit;font-weight:600;cursor:pointer}
+.tel3d-pantalla .hz-sheet{width:100%;max-height:85%;display:flex;flex-direction:column;gap:4px;padding:10px 20px 28px;border-radius:26px 26px 0 0;background:var(--tarjeta);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.tel3d-pantalla .hz-capa.ver .hz-sheet{transform:none}
+.tel3d-pantalla .hz-asa{align-self:center;width:36px;height:4px;margin-bottom:12px;border-radius:4px;background:var(--borde)}
+.tel3d-pantalla .hz-pd{display:flex;align-items:center;gap:10px;padding:6px 0}
+.tel3d-pantalla .hz-pd+.hz-pd{border-top:1px solid var(--borde)}
+.tel3d-pantalla .hz-pd span{flex:1;font-size:14.5px;font-weight:500}
+.tel3d-pantalla .hz-pd b{width:44px;text-align:center;font-size:15px}
+.tel3d-pantalla .hz-pd button{width:34px;height:34px;border:0;border-radius:50%;background:var(--suave);color:var(--acento);display:grid;place-items:center;cursor:pointer}
+.tel3d-pantalla .hz-pd button svg{width:16px;height:16px;stroke-width:2.4}
+.tel3d-pantalla .hz-plan-msg{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--suave);font-size:13px;font-weight:600;color:var(--sec)}
+.tel3d-pantalla .hz-plan-msg.bien{background:var(--okS);color:var(--ok)}
+.tel3d-pantalla .hz-plan-msg.falta{background:rgba(245,158,11,.14);color:#B45309}
+html[data-tema="oscuro"] .tel3d-pantalla .hz-plan-msg.falta{color:#FBBF24}
+.tel3d-pantalla .hz-sheet .prim{width:100%;margin-top:8px}
+.tel3d-pantalla .hz-sheet .prim svg{width:18px;height:18px}
+.tel3d-pantalla .hz-if{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:14.5px}
+.tel3d-pantalla .hz-if+.hz-if{border-top:1px solid var(--borde)}
+.tel3d-pantalla .hz-if span{color:var(--sec)}
+.tel3d-pantalla .hz-if b{font-weight:700}
+@media (max-width:900px){
+  html.pp-abierto .tel3d-pantalla .salir-full{display:grid}
+  html.pp-abierto .tel3d-pantalla .hz-tb{padding-top:calc(env(safe-area-inset-top) + 10px)}
+  html.pp-abierto .tel3d-pantalla .hz-navbar{padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+}
