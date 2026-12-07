@@ -1,0 +1,77 @@
+# Orby: Tu agenda del ministerio
+
+> Orby es una app gratis para Android que ayuda a publicadores y precursores a organizar su ministerio. Funciona sin internet, no tiene cuentas ni anuncios, y todos los datos se guardan solo en el teléfono del usuario.
+
+Sitio oficial: https://orbyday.vercel.app/
+Google Play: https://play.google.com/store/apps/details?id=com.assendapp.app
+Contacto: support.sax@gmail.com
+Desarrollador: SΛX
+
+## Nombre
+
+- El nombre de la app es Orby, escrito con «y».
+- También se la conoce como OrbyDay, porque ese es el nombre del sitio web (orbyday.vercel.app).
+- En Google Play aparece como «Orby: Tu agenda del ministerio».
+- Nombres anteriores de la misma app: AscendProgress y AssendApp. Desde noviembre de 2026 se llama Orby.
+- Su ícono es un calendario azul.
+
+## Qué es
+
+Orby es una agenda para el ministerio pensada para usarse con una mano, entre una puerta y otra. Reúne en una sola app las personas que el usuario visita, sus revisitas y cursos bíblicos, sus horas de predicación, sus asignaciones de la reunión, su calendario y su informe mensual.
+
+Está dirigida a publicadores y precursores que quieren llevar su ministerio organizado sin depender de internet ni de cuentas.
+
+## Datos básicos
+
+- Plataforma: solo Android. No hay versión para iPhone por ahora.
+- Precio: gratis. Sin anuncios y sin compras dentro de la app.
+- Cuentas: no tiene. No pide correo, contraseña ni número de teléfono.
+- Internet: no lo necesita. Solo el mapa usa internet, para cargar las calles (se puede descargar la zona para usarlo sin señal) y para las vistas satélite y relieve.
+- Datos: se guardan solo en el teléfono, en el espacio privado de la app. Orby no tiene servidores.
+
+## Funciones
+
+- Personas: nombre, dirección, territorio, teléfono y ubicación de cada persona visitada. Solo el nombre es obligatorio. Cada persona tiene un color propio.
+- Revisitas: tema conversado, pregunta pendiente, próxima visita y una libreta con notas de cada visita.
+- Cursos bíblicos: la lección en la que va cada estudiante y cuántos cursos hay en el mes.
+- Horas: se suman o restan en un toque, o se dictan. Se puede corregir cualquier día y ver cuánto se lleva y cuánto falta.
+- Meta y precursorado: meta mensual o semanal según el tipo de publicador, objetivo anual del año de servicio (de septiembre a agosto) y si se va al día con la semana.
+- Asignaciones: se escanea la hoja de asignación con la cámara o se agrega a mano: partes de la reunión, eventos y recordatorios. El texto de la foto se lee dentro del teléfono y la foto no se guarda.
+- Calendario: vistas de día, semana, mes, año y planificación, con la línea de la hora. Una visita se puede arrastrar a otro día.
+- Mi Horario: se marca cuándo se va a salir cada semana y se compara con lo que ya se hizo.
+- Mapa: dónde vive cada persona, con los cursos marcados con estrella. Vistas estándar, satélite y relieve. Se puede tocar un punto del mapa para agregar a alguien con la ubicación ya puesta y abrir la ruta en la app de mapas.
+- Avisos: antes de cada visita y asignación, a la hora elegida, con un sonido propio. Siguen funcionando aunque se reinicie el teléfono.
+- Informe: se arma solo con las horas, los cursos y las revisitas, y se envía por WhatsApp en un toque.
+- Compartir con QR: una revisita o un curso se pasa a otro publicador mostrando un QR. Si no tiene Orby, puede escanearlo con la cámara.
+- Cambiar de teléfono: todo pasa del teléfono anterior al nuevo con un QR, sin internet, sin cuentas y sin cables, por una conexión directa y cifrada entre los dos teléfonos.
+- Copia de seguridad: todo se guarda en un archivo que se puede restaurar cuando se quiera.
+- Seguridad: bloqueo con PIN o huella. La huella la verifica Android; la app nunca la ve ni la guarda.
+- Modo oscuro y color de la app a elección.
+
+## Privacidad y seguridad
+
+- Orby no tiene servidores ni cuentas, así que no existe una base de datos central que se pueda filtrar.
+- El PIN se guarda como hash con sal aleatoria, nunca en texto normal.
+- Las copias de seguridad son archivos sin cifrar: conviene guardarlas en un lugar de confianza.
+- Las vistas satélite y relieve usan MapTiler con su plan gratuito, que tiene un límite mensual compartido entre todos los usuarios. Orby solo le pide imágenes de la zona que se está viendo; nunca envía contactos, notas ni horas.
+- Para borrar todo: en Ajustes, «Borrar todos mis datos», o desinstalar la app.
+
+## Lo que Orby no hace
+
+- No tiene versión para iPhone ni versión web de la app.
+- No sincroniza datos entre teléfonos automáticamente, porque no guarda nada en internet.
+- No puede recuperar datos de un teléfono perdido si no se hizo antes una copia de seguridad.
+- No cobra nada ni tiene planes de pago.
+
+## Páginas del sitio
+
+- Inicio: https://orbyday.vercel.app/
+- Funciones: https://orbyday.vercel.app/funciones
+- Preguntas frecuentes y contacto: https://orbyday.vercel.app/preguntas
+- Prueba interactiva de registro de personas: https://orbyday.vercel.app/persona
+- Prueba interactiva de horas: https://orbyday.vercel.app/horas
+- Novedades por versión: https://orbyday.vercel.app/novedades
+- Seguridad: https://orbyday.vercel.app/seguridad
+- Privacidad: https://orbyday.vercel.app/privacidad
+- Términos de uso: https://orbyday.vercel.app/terminos
+- Borrar mis datos: https://orbyday.vercel.app/borrar-datos

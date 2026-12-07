@@ -1,6 +1,17 @@
 # Orby: Tu agenda del ministerio
 
-> App gratis para Android que ayuda a publicadores y precursores a organizar su ministerio: revisitas, cursos bíblicos, horas, asignaciones e informe. Funciona sin internet y los datos se quedan en el teléfono. También conocida como OrbyDay, el nombre de este sitio. En Google Play: «Orby: Tu agenda del ministerio». Desarrollada por SΛX.
+> Orby (también llamada OrbyDay, el nombre de este sitio) es una app gratis para Android que ayuda a publicadores y precursores a organizar su ministerio: personas y revisitas, cursos bíblicos, horas de predicación con meta mensual y anual, asignaciones de la reunión, calendario, mapa, avisos e informe mensual por WhatsApp. Funciona sin internet, no tiene cuentas ni anuncios y los datos se guardan solo en el teléfono. En Google Play se llama «Orby: Tu agenda del ministerio». Desarrollada por SΛX.
+
+Datos clave:
+
+- Nombre: Orby (se escribe con «y»). Nombres anteriores: AscendProgress, AssendApp.
+- Sitio oficial: https://orbyday.vercel.app/
+- Descarga: https://play.google.com/store/apps/details?id=com.assendapp.app
+- Plataforma: solo Android. No hay versión para iPhone por ahora.
+- Precio: gratis, sin anuncios y sin compras dentro de la app.
+- Privacidad: sin cuentas ni servidores; todo se guarda en el teléfono. Solo el mapa usa internet.
+- Contacto: support.sax@gmail.com
+- Texto completo para modelos de lenguaje: https://orbyday.vercel.app/llms-full.txt
 
 Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no solo la portada.
 
@@ -9,28 +20,28 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [Orby — App gratis para organizar tu ministerio y predicación](https://orbyday.vercel.app/): Orby (OrbyDay) es una app gratis para Android para organizar tu ministerio: revisitas, cursos bíblicos, horas de predicación, asignaciones e informe. Sin internet y sin cuentas.
 - [Funciones de Orby: revisitas, cursos, horas, mapa e informe](https://orbyday.vercel.app/funciones): Todo lo que hace Orby para organizar tu ministerio: personas y revisitas, cursos bíblicos, horas de precursor, asignaciones, mapa, avisos e informe.
 - [Preguntas frecuentes sobre Orby, la app para el ministerio](https://orbyday.vercel.app/preguntas): ¿Es gratis? ¿Necesita internet? ¿Dónde se guardan mis datos? Respuestas claras sobre Orby, la agenda de predicación para Android.
+- [Registra una revisita en segundos — Orby](https://orbyday.vercel.app/persona): Prueba el formulario de Orby: anota una revisita o un curso bíblico, guarda dónde vive en el mapa, elige su color, la próxima visita y sus avisos.
+- [Lleva tus horas sin complicarte — Orby](https://orbyday.vercel.app/horas): Prueba la pantalla de horas de Orby: registro diario, meta del mes, plan semanal, visitas del día y objetivo anual.
 - [Novedades de Orby: todas las versiones de la app](https://orbyday.vercel.app/novedades): Lo nuevo de cada versión de Orby, de la primera a la más reciente: horas, avisos, informe, mapa y más.
-- [Contacto y soporte de Orby](https://orbyday.vercel.app/preguntas#contacto): ¿Dudas o algo no funciona? Escríbenos y te respondemos personalmente.
 - [Seguridad de Orby: tus datos solo en tu teléfono](https://orbyday.vercel.app/seguridad): Orby no usa servidores ni cuentas. Así protegemos la app y la información de tus revisitas.
 - [Política de privacidad | Orby](https://orbyday.vercel.app/privacidad): Cómo Orby trata tu información: se guarda en tu teléfono, sin cuentas, sin anuncios y sin rastreo.
 - [Términos de uso | Orby](https://orbyday.vercel.app/terminos): Términos de uso de Orby, la agenda gratuita para el ministerio.
 - [Borrar mis datos | Orby](https://orbyday.vercel.app/borrar-datos): Cómo borrar todos tus datos de Orby o los de una persona. Orby no tiene cuentas: todo se guarda y se borra en tu teléfono.
-- [Política de cookies | Orby](https://orbyday.vercel.app/privacidad#cookies): Este sitio no usa cookies, analítica ni publicidad.
 
 ## Secciones y preguntas
 
 ### Orby — App gratis para organizar tu ministerio y predicación
-- [Todo lo que necesitas. En un solo lugar.](https://orbyday.vercel.app/#todo-lo-que-necesitas-en-un-solo-lugar)
-- [Cada persona, con su historia.](https://orbyday.vercel.app/#cada-persona-con-su-historia)
-- [Tus horas, sin sacar cuentas.](https://orbyday.vercel.app/#tus-horas-sin-sacar-cuentas)
-- [Tu hoja de asignación, en una foto.](https://orbyday.vercel.app/#tu-hoja-de-asignacion-en-una-foto)
-- [Tus revisitas, mejor organizadas.](https://orbyday.vercel.app/#tus-revisitas-mejor-organizadas)
-- [Una visión más clara de tu semana.](https://orbyday.vercel.app/#una-vision-mas-clara-de-tu-semana)
-- [Recordatorios que llegan a tiempo.](https://orbyday.vercel.app/#recordatorios-que-llegan-a-tiempo)
-- [Tu información merece respeto.](https://orbyday.vercel.app/#tu-informacion-merece-respeto)
-- [Preguntas frecuentes](https://orbyday.vercel.app/#preguntas-frecuentes)
-- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app/#una-forma-mas-sencilla-de-organizarte)
+- [Diseñado para organizar cada aspecto de tu ministerio.](https://orbyday.vercel.app/#todo-lo-que-necesitas-en-un-solo-lugar)
+- [Cada contacto, con toda su información.](https://orbyday.vercel.app/#cada-persona-con-su-historia)
+- [Lleva el control de tus horas con facilidad.](https://orbyday.vercel.app/#tus-horas-sin-sacar-cuentas)
+- [Todas tus asignaciones, organizadas.](https://orbyday.vercel.app/#tu-hoja-de-asignacion-en-una-foto)
+- [Visualiza tus contactos y organiza tus recorridos.](https://orbyday.vercel.app/#tus-revisitas-mejor-organizadas)
+- [Todo tu mes, de un vistazo.](https://orbyday.vercel.app/#una-vision-mas-clara-de-tu-semana)
+- [Mantente al tanto de tus próximas actividades.](https://orbyday.vercel.app/#recordatorios-que-llegan-a-tiempo)
+- [Tu información está en buenas manos.](https://orbyday.vercel.app/#tu-informacion-merece-respeto)
+- [¿Qué es Orby?](https://orbyday.vercel.app/#que-es-orby)
 - [¿Necesito internet para usar Orby?](https://orbyday.vercel.app/#necesito-internet-para-usar-orby)
+- [¿Por qué a veces no carga la vista satélite o relieve?](https://orbyday.vercel.app/#por-que-a-veces-no-carga-satelite)
 - [¿Tengo que crear una cuenta?](https://orbyday.vercel.app/#tengo-que-crear-una-cuenta)
 - [¿Qué pasa si cambio de teléfono?](https://orbyday.vercel.app/#que-pasa-si-cambio-de-telefono)
 - [¿Cuánto cuesta?](https://orbyday.vercel.app/#cuanto-cuesta)
@@ -39,42 +50,34 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [¿Teléfono nuevo? Pasa todo con un QR.](https://orbyday.vercel.app/funciones#telefono-nuevo-pasa-todo-con-un-qr)
 - [Pasa una persona con un QR.](https://orbyday.vercel.app/funciones#pasa-una-persona-con-un-qr)
 - [Agrega a alguien desde la calle.](https://orbyday.vercel.app/funciones#agrega-a-alguien-desde-la-calle)
-- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app/funciones#una-forma-mas-sencilla-de-organizarte)
-
-
-### Cómo usar Orby, la app para organizar tu predicación
 
 ### Preguntas frecuentes sobre Orby, la app para el ministerio
 - [Sobre la app](https://orbyday.vercel.app/preguntas#sobre-la-app)
-- [Tus datos](https://orbyday.vercel.app/preguntas#tus-datos)
-- [Funciones](https://orbyday.vercel.app/preguntas#funciones)
-- [Una forma más sencilla de organizarte.](https://orbyday.vercel.app/preguntas#una-forma-mas-sencilla-de-organizarte)
 - [¿Qué es Orby?](https://orbyday.vercel.app/preguntas#que-es-orby)
 - [¿Cuánto cuesta?](https://orbyday.vercel.app/preguntas#cuanto-cuesta)
 - [¿Funciona en iPhone?](https://orbyday.vercel.app/preguntas#funciona-en-iphone)
 - [¿Dónde la descargo?](https://orbyday.vercel.app/preguntas#donde-la-descargo)
+- [Tus datos](https://orbyday.vercel.app/preguntas#tus-datos)
 - [¿Tengo que crear una cuenta?](https://orbyday.vercel.app/preguntas#tengo-que-crear-una-cuenta)
 - [¿Dónde se guarda lo que anoto?](https://orbyday.vercel.app/preguntas#donde-se-guarda-lo-que-anoto)
 - [¿Qué pasa si cambio o pierdo mi teléfono?](https://orbyday.vercel.app/preguntas#que-pasa-si-cambio-o-pierdo-mi-telefono)
 - [¿Puedo usar Orby en dos teléfonos a la vez?](https://orbyday.vercel.app/preguntas#puedo-usar-orby-en-dos-telefonos-a-la-vez)
 - [¿Cómo borro todos mis datos?](https://orbyday.vercel.app/preguntas#como-borro-todos-mis-datos)
+- [Funciones](https://orbyday.vercel.app/preguntas#funciones)
 - [¿Necesito internet?](https://orbyday.vercel.app/preguntas#necesito-internet)
+- [¿Por qué a veces no carga la vista satélite o relieve?](https://orbyday.vercel.app/preguntas#satelite-no-carga)
 - [¿Cómo comparto una persona con otro hermano?](https://orbyday.vercel.app/preguntas#como-comparto-una-persona-con-otro-hermano)
 - [¿Cómo paso mis datos a un teléfono nuevo?](https://orbyday.vercel.app/preguntas#como-paso-mis-datos-a-un-telefono-nuevo)
+- [¿Cómo funciona el escáner de asignaciones?](https://orbyday.vercel.app/preguntas#como-funciona-el-escaner-de-asignaciones)
 - [¿Los avisos funcionan si reinicio el teléfono?](https://orbyday.vercel.app/preguntas#los-avisos-funcionan-si-reinicio-el-telefono)
 - [¿Puedo proteger la app con huella?](https://orbyday.vercel.app/preguntas#puedo-proteger-la-app-con-huella)
-- [¿Y si Orby se equivoca?](https://orbyday.vercel.app/preguntas#y-si-orby-se-equivoca)
-
-### Probar Orby gratis en Android: únete en 3 pasos
+- [Correo](https://orbyday.vercel.app/preguntas#correo)
+- [Si vas a reportar un error](https://orbyday.vercel.app/preguntas#si-vas-a-reportar-un-error)
 
 ### Novedades de Orby: todas las versiones de la app
 - [Todo en tu teléfono](https://orbyday.vercel.app/novedades#todo-en-tu-telefono)
 - [Menos escribir](https://orbyday.vercel.app/novedades#menos-escribir)
 - [Ahora se llama Orby](https://orbyday.vercel.app/novedades#ahora-se-llama-orby)
-
-### Contacto y soporte de Orby
-- [Correo](https://orbyday.vercel.app/preguntas#contacto#correo)
-- [Si vas a reportar un error](https://orbyday.vercel.app/preguntas#contacto#si-vas-a-reportar-un-error)
 
 ### Seguridad de Orby: tus datos solo en tu teléfono
 - [Nuestro enfoque](https://orbyday.vercel.app/seguridad#enfoque)
@@ -84,27 +87,25 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [Reportar una vulnerabilidad](https://orbyday.vercel.app/seguridad#reportar)
 
 ### Política de privacidad | Orby
-- [Quién está detrás de Orby](https://orbyday.vercel.app/privacidad#responsable)
-- [Nuestra filosofía de privacidad](https://orbyday.vercel.app/privacidad#filosofia)
-- [Información que maneja la aplicación](https://orbyday.vercel.app/privacidad#datos)
-- [Información de terceras personas](https://orbyday.vercel.app/privacidad#terceros)
-- [Para qué se usa la información](https://orbyday.vercel.app/privacidad#finalidad)
-- [Almacenamiento y conservación](https://orbyday.vercel.app/privacidad#almacenamiento)
-- [Permisos del dispositivo](https://orbyday.vercel.app/privacidad#permisos)
+- [Sobre Orby](https://orbyday.vercel.app/privacidad#responsable)
+- [Nuestra forma de proteger tu privacidad](https://orbyday.vercel.app/privacidad#filosofia)
+- [Qué información puedes guardar en Orby](https://orbyday.vercel.app/privacidad#datos)
+- [Información sobre otras personas](https://orbyday.vercel.app/privacidad#terceros)
+- [Cómo utiliza Orby tu información](https://orbyday.vercel.app/privacidad#finalidad)
+- [Dónde se guardan tus datos](https://orbyday.vercel.app/privacidad#almacenamiento)
+- [Permisos que utiliza la aplicación](https://orbyday.vercel.app/privacidad#permisos)
 - [Ubicación y mapas](https://orbyday.vercel.app/privacidad#ubicacion)
-- [Micrófono y reconocimiento de voz](https://orbyday.vercel.app/privacidad#voz)
-- [Cámara y escáner](https://orbyday.vercel.app/privacidad#camara)
-- [Servicios de terceros](https://orbyday.vercel.app/privacidad#proveedores)
-- [Compartir información](https://orbyday.vercel.app/privacidad#compartir)
-- [Pasar a otro teléfono](https://orbyday.vercel.app/privacidad#transferir)
+- [Servicios externos](https://orbyday.vercel.app/privacidad#proveedores)
+- [Cuándo compartes información](https://orbyday.vercel.app/privacidad#compartir)
+- [Pasar tus datos a otro teléfono](https://orbyday.vercel.app/privacidad#transferir)
 - [Copias de seguridad](https://orbyday.vercel.app/privacidad#copias)
-- [Seguridad](https://orbyday.vercel.app/privacidad#seguridad)
-- [Tus derechos](https://orbyday.vercel.app/privacidad#derechos)
+- [Cómo protegemos tu información](https://orbyday.vercel.app/privacidad#seguridad)
+- [Tus derechos y el control de tus datos](https://orbyday.vercel.app/privacidad#derechos)
 - [Menores de edad](https://orbyday.vercel.app/privacidad#menores)
-- [Transferencias internacionales](https://orbyday.vercel.app/privacidad#transferencias)
-- [Sitio web y cookies](https://orbyday.vercel.app/privacidad#web)
+- [Nuestro sitio web y las cookies](https://orbyday.vercel.app/privacidad#web)
 - [Cambios en esta política](https://orbyday.vercel.app/privacidad#cambios)
-- [Contacto](https://orbyday.vercel.app/privacidad#contacto)
+- [Cookies](https://orbyday.vercel.app/privacidad#cookies)
+- [¿Tienes alguna pregunta?](https://orbyday.vercel.app/privacidad#contacto)
 
 ### Términos de uso | Orby
 - [El servicio](https://orbyday.vercel.app/terminos#servicio)
@@ -125,11 +126,3 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [Borrar todo](https://orbyday.vercel.app/borrar-datos#borrar-todo)
 - [Borrar solo una persona](https://orbyday.vercel.app/borrar-datos#borrar-solo-una-persona)
 - [Lo que no está en tu teléfono](https://orbyday.vercel.app/borrar-datos#lo-que-no-esta-en-tu-telefono)
-
-### Política de cookies | Orby
-- [En corto](https://orbyday.vercel.app/privacidad#cookies#resumen)
-- [Qué usa y qué no](https://orbyday.vercel.app/privacidad#cookies#tabla)
-- [Contenido de terceros](https://orbyday.vercel.app/privacidad#cookies#terceros)
-- [Registros del servidor](https://orbyday.vercel.app/privacidad#cookies#registros)
-- [¿Y la app?](https://orbyday.vercel.app/privacidad#cookies#app)
-- [Cambios](https://orbyday.vercel.app/privacidad#cookies#cambios)
