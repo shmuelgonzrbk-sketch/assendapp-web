@@ -201,3 +201,172 @@ html[data-tema="oscuro"] .tel3d-pantalla .ob-sic{background:color-mix(in srgb,va
   html.pp-abierto .tel3d-pantalla .ob-nav{padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
 }
 @media (prefers-reduced-motion:reduce){.tel3d-pantalla .ob *{animation:none!important;transition:none!important}}
+.tel3d-pantalla .ob-pl{display:flex;flex-direction:column;gap:10px;padding:44px 18px 110px}
+.tel3d-pantalla .ob-pl-cab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tel3d-pantalla .ob-pl-ic{flex:none;width:52px;height:52px;margin-right:6px;border-radius:16px;display:grid;place-items:center;background:var(--o-lav);color:var(--o-acento)}
+.tel3d-pantalla .ob-pl-ic svg{width:26px;height:26px}
+.tel3d-pantalla .ob-pl-cab>div{flex:1;min-width:0}
+.tel3d-pantalla .ob-pl-cab>div b{display:block;font-size:21px;font-weight:700;line-height:1.2}
+.tel3d-pantalla .ob-pl-cab>div small{display:block;font-size:13.5px;color:var(--o-sec)}
+.tel3d-pantalla .ob-redondo{position:relative;flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--o-tarjeta);color:var(--o-texto)!important;box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .25s}
+.tel3d-pantalla .ob-redondo:active{transform:scale(.84)}
+.tel3d-pantalla .ob-redondo.on{background:color-mix(in srgb,var(--o-acento) 14%,var(--o-tarjeta))}
+.tel3d-pantalla .ob-redondo svg{width:23px;height:23px}
+.tel3d-pantalla .ob-escaner svg{color:var(--o-acento)}
+.tel3d-pantalla .ob-escaner i{position:absolute;left:12px;right:12px;top:14px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--o-r2),transparent);animation:obBarrido 4.4s infinite}
+@keyframes obBarrido{0%,13%{translate:0 0;opacity:0}16%{opacity:1}42%{translate:0 17px;opacity:1}46%,100%{translate:0 17px;opacity:0}}
+.tel3d-pantalla .ob-busca{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1),opacity .25s;opacity:0}
+.tel3d-pantalla .ob-busca.ver{grid-template-rows:1fr;opacity:1}
+.tel3d-pantalla .ob-busca>div{display:flex;align-items:center;gap:12px;min-height:0;overflow:hidden;padding:0 6px 0 18px;border:1px solid var(--o-borde);border-radius:22px;background:var(--o-tarjeta);color:var(--o-sec)}
+.tel3d-pantalla .ob-busca:not(.ver)>div{border-width:0}
+.tel3d-pantalla .ob-busca svg{flex:none;width:22px;height:22px}
+.tel3d-pantalla .ob-busca input{flex:1;min-width:0;height:48px;border:0;outline:0;background:none;color:var(--o-texto);font:inherit;font-size:15px}
+.tel3d-pantalla .ob-busca input::placeholder{color:color-mix(in srgb,var(--o-sec) 70%,transparent)}
+.tel3d-pantalla .ob-busca button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--o-sec)!important;display:grid;place-items:center;cursor:pointer}
+.tel3d-pantalla .ob-filtros{display:flex;gap:10px;margin:0 -18px;padding:6px 18px;overflow-x:auto;scrollbar-width:none}
+.tel3d-pantalla .ob-filtros::-webkit-scrollbar{display:none}
+.tel3d-pantalla .ob-fil{flex:none;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border:1px solid var(--o-borde);border-radius:24px;background:var(--o-tarjeta);color:var(--o-texto)!important;font-size:15px!important;font-weight:500;cursor:pointer;white-space:nowrap}
+.tel3d-pantalla .ob-fil svg{width:19px;height:19px}
+.tel3d-pantalla .ob-fil i{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;background:var(--o-lav);color:var(--o-acento);font-style:normal;font-size:12px;font-weight:700}
+.tel3d-pantalla .ob-fil.pel{color:#E11D48!important}
+.tel3d-pantalla .ob-fil.pel i{background:rgba(225,29,72,.12);color:#E11D48}
+.tel3d-pantalla .ob-fil.on{border-color:transparent;background:linear-gradient(90deg,var(--o-r1),var(--o-r2));color:#fff!important;font-weight:600}
+.tel3d-pantalla .ob-fil.on i{background:rgba(255,255,255,.25);color:#fff}
+.tel3d-pantalla .ob-cuenta{margin-top:6px;font-size:14px;font-weight:600;color:var(--o-sec)}
+.tel3d-pantalla .ob-pl-vacio{display:flex;flex-direction:column;align-items:center;padding:40px 0;text-align:center}
+.tel3d-pantalla .ob-pl-vacio span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--o-lav);color:var(--o-acento)}
+.tel3d-pantalla .ob-pl-vacio svg{width:32px;height:32px}
+.tel3d-pantalla .ob-pl-vacio b{margin-top:12px;font-size:17px}
+.tel3d-pantalla .ob-pl-vacio small{font-size:13px;color:var(--o-sec)}
+.tel3d-pantalla .ob-pc{position:relative;padding:12px 12px 6px 17px;border:1px solid #ECEBF4;border-radius:22px;background:var(--o-tarjeta);box-shadow:0 2px 6px rgba(30,27,58,.06);overflow:hidden;animation:entra .35s cubic-bezier(.22,1,.36,1) both}
+html[data-tema="oscuro"] .tel3d-pantalla .ob-pc{border-color:var(--o-borde)}
+.tel3d-pantalla .ob-pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cp)}
+.tel3d-pantalla .ob-pc-top{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.tel3d-pantalla .ob-pc-av{position:relative;flex:none}
+.tel3d-pantalla .ob-pc-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;border:2.5px solid var(--o-tarjeta)}
+.tel3d-pantalla .ob-pc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tel3d-pantalla .ob-pc-tx b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-pc-tx span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--o-sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-pc-tx span svg{flex:none;width:14px;height:14px}
+.tel3d-pantalla .ob-pc-tx span.rojo{color:#E11D48}
+.tel3d-pantalla .ob-pc-est{flex:none;align-self:center;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:20px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font-size:12px;font-weight:600}
+.tel3d-pantalla .ob-pc-est svg{width:13px;height:13px}
+.tel3d-pantalla .ob-pc-top>svg{flex:none;align-self:center;width:22px;height:22px;color:var(--o-sec)}
+.tel3d-pantalla .ob-pc-mas{display:flex;align-items:center;margin:2px 0 0 auto;padding:4px 8px;border:0;border-radius:10px;background:none;color:var(--o-acento)!important;font-size:13px!important;font-weight:600;cursor:pointer}
+.tel3d-pantalla .ob-pc-mas svg{width:20px;height:20px;transition:rotate .25s}
+.tel3d-pantalla .ob-pc.ab .ob-pc-mas svg{rotate:180deg}
+.tel3d-pantalla .ob-pc.ab .ob-det{grid-template-rows:1fr}
+.tel3d-pantalla .ob-pc-det{display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
+.tel3d-pantalla .ob-pc-panel{display:flex;align-items:center;padding:8px 10px;border-radius:16px;background:color-mix(in srgb,var(--cp) 7%,transparent)}
+html[data-tema="oscuro"] .tel3d-pantalla .ob-pc-panel{background:color-mix(in srgb,var(--cp) 14%,transparent)}
+.tel3d-pantalla .ob-pc-c{flex:1.15;min-width:0;display:flex;align-items:center;gap:10px}
+.tel3d-pantalla .ob-pc-c>div{min-width:0}
+.tel3d-pantalla .ob-pc-ci{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--o-tarjeta);color:var(--cp)}
+.tel3d-pantalla .ob-pc-ci svg{width:16px;height:16px}
+.tel3d-pantalla .ob-pc-panel small{display:block;font-size:12px;color:var(--o-sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-pc-panel b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-pc-panel b.rojo{color:#E11D48}
+.tel3d-pantalla .ob-pc-u{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-pc-div{flex:none;width:1px;height:30px;margin:0 6px;background:var(--o-borde)}
+.tel3d-pantalla .ob-pc-c2{flex:1;min-width:0;padding-left:12px}
+.tel3d-pantalla .ob-pc-c2.fila{display:flex;align-items:center;gap:8px}
+.tel3d-pantalla .ob-pc-c2.fila>svg{flex:none;width:18px;height:18px;color:var(--o-sec)}
+.tel3d-pantalla .ob-pc-c2.fila>div{min-width:0}
+.tel3d-pantalla .ob-pc-bar{height:6px;margin-bottom:6px;border-radius:3px;background:var(--o-borde);overflow:hidden}
+.tel3d-pantalla .ob-pc-bar u{display:block;height:100%;border-radius:3px;background:var(--cp)}
+.tel3d-pantalla .ob-pc-nada{font-size:13px;color:var(--o-sec)}
+.tel3d-pantalla .ob-agregar{position:absolute;right:20px;bottom:20px;z-index:5;display:flex;align-items:center;gap:10px;padding:16px 22px;border:0;border-radius:26px;background:linear-gradient(90deg,var(--o-r1),var(--o-r2));color:#fff!important;font-size:16px!important;font-weight:600;box-shadow:0 10px 24px -6px rgba(30,58,138,.5);cursor:pointer;transition:transform .15s}
+.tel3d-pantalla .ob-agregar:active{transform:scale(.95)}
+.tel3d-pantalla .ob-agregar svg{width:24px;height:24px}
+.tel3d-pantalla .ob-fi,.tel3d-pantalla .ob-lib,.tel3d-pantalla .ob-form{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--fondo);color:var(--texto)}
+.tel3d-pantalla .ob-fi .ob-scroll{position:relative;inset:auto;flex:1;min-height:0}
+.tel3d-pantalla .ob-fi-tb{flex:none;display:flex;align-items:center;gap:4px;padding:44px 6px 4px}
+.tel3d-pantalla .ob-fi-tb>span{flex:1}
+.tel3d-pantalla .ob-fi-tb>b{flex:1;margin-left:6px;font-size:20px;font-weight:700}
+.tel3d-pantalla .ob-ib{width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--texto)!important;cursor:pointer}
+.tel3d-pantalla .ob-ib:hover{background:var(--suave)}
+.tel3d-pantalla .ob-ib svg{width:24px;height:24px}
+.tel3d-pantalla .ob-ib.rojo{color:#E11D48!important}
+.tel3d-pantalla .ob-fi-in{display:flex;flex-direction:column;gap:14px;padding:4px 16px 20px}
+.tel3d-pantalla .ob-fi-cab{display:flex;border:1px solid color-mix(in srgb,var(--texto) 7%,transparent);border-radius:24px;background:var(--tarjeta);overflow:hidden}
+.tel3d-pantalla .ob-fi-cab>i{flex:none;width:6px}
+.tel3d-pantalla .ob-fi-cab>div{flex:1;min-width:0;display:flex;align-items:center;gap:16px;padding:20px 18px}
+.tel3d-pantalla .ob-fi-av{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:700;letter-spacing:.3px;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.tel3d-pantalla .ob-fi-cab b{display:block;margin-bottom:8px;font-size:22px;font-weight:700;line-height:1.2}
+.tel3d-pantalla .ob-fi-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tel3d-pantalla .ob-chd{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font-size:12px;font-weight:600}
+html[data-tema="oscuro"] .tel3d-pantalla .ob-chd{background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 65%,#fff)}
+.tel3d-pantalla .ob-chd.punto::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tel3d-pantalla .ob-fi-acc{display:flex;justify-content:space-evenly}
+.tel3d-pantalla .ob-fi-acc button{width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;border:0;border-radius:16px;background:none;color:var(--texto)!important;font-size:12px!important;font-weight:500;cursor:pointer}
+.tel3d-pantalla .ob-fi-acc button:disabled{opacity:.35;cursor:default}
+.tel3d-pantalla .ob-fi-acc span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);transition:transform .15s}
+.tel3d-pantalla .ob-fi-acc button:not(:disabled):active span{transform:scale(.9)}
+.tel3d-pantalla .ob-fi-acc svg{width:24px;height:24px}
+.tel3d-pantalla .ob-ti{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--borde);border-radius:22px;background:var(--tarjeta)}
+.tel3d-pantalla .ob-ti-cab{display:flex;align-items:center;gap:10px}
+.tel3d-pantalla .ob-ti-cab span{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.tel3d-pantalla .ob-ti-cab svg{width:18px;height:18px}
+.tel3d-pantalla .ob-ti-cab b{font-size:16px;font-weight:700}
+.tel3d-pantalla .ob-fi-vac{margin:0;font-size:14px;color:var(--sec)}
+.tel3d-pantalla .ob-fi-link{align-self:flex-start;padding:0;border:0;background:none;color:var(--acento)!important;font-weight:600;cursor:pointer}
+.tel3d-pantalla .ob-fi-fecha{font-size:17px;font-weight:600}
+.tel3d-pantalla .ob-fi-fecha.rojo,.tel3d-pantalla .ob-fi-venc{color:#E11D48}
+.tel3d-pantalla .ob-fi-venc{margin-top:-8px;font-size:13px}
+.tel3d-pantalla .ob-fi-av2{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--sec)}
+.tel3d-pantalla .ob-fi-av2 svg{width:16px;height:16px}
+.tel3d-pantalla .ob-fi-av2.on svg{color:#EC4899}
+.tel3d-pantalla .ob-fi-preg{padding:12px;border-radius:14px;background:rgba(245,158,11,.12)}
+.tel3d-pantalla .ob-fi-preg small{display:block;margin-bottom:4px;font-size:11px;font-weight:700;color:#F59E0B}
+.tel3d-pantalla .ob-fi-preg span{font-size:15px}
+.tel3d-pantalla .ob-fi-fila{display:flex;gap:10px}
+.tel3d-pantalla .ob-fi-fila svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--sec)}
+.tel3d-pantalla .ob-fi-fila small{display:block;font-size:12px;color:var(--sec)}
+.tel3d-pantalla .ob-fi-fila span{font-size:15px;word-break:break-word}
+.tel3d-pantalla .ob-fi-fila span.vac{color:var(--sec)}
+.tel3d-pantalla .ob-fi-lt{display:flex;flex-direction:column;gap:8px}
+.tel3d-pantalla .ob-fi-lt>b{padding-left:4px;font-size:16px;font-weight:700}
+.tel3d-pantalla .ob-mlib{position:relative;height:116px;padding:9px 14px 9px 40px;border:0;border-radius:16px;background:repeating-linear-gradient(#FFF8EC 0 8px,#FFF8EC 8px 31px,#F2DFC4 31px 32px);background-size:100% 24px;background-position:0 8px;box-shadow:0 1px 3px rgba(0,0,0,.12);color:#1F2937!important;font-size:14px!important;line-height:24px;text-align:left;cursor:pointer;overflow:hidden}
+.tel3d-pantalla .ob-mlib{background:linear-gradient(90deg,transparent 29px,#F2A3A3 29px 30.5px,transparent 30.5px),repeating-linear-gradient(#FFF8EC 0 23px,#F2DFC4 23px 24px);background-position:0 0,0 9px}
+html[data-tema="oscuro"] .tel3d-pantalla .ob-mlib{background:linear-gradient(90deg,transparent 29px,rgba(242,163,163,.5) 29px 30.5px,transparent 30.5px),repeating-linear-gradient(#211C14 0 23px,#3A3222 23px 24px);background-position:0 0,0 9px;color:#E8E6F5!important}
+.tel3d-pantalla .ob-mlib span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tel3d-pantalla .ob-mlib.vacia span{opacity:.4}
+.tel3d-pantalla .ob-mlib em{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--acento) 14%,transparent);color:var(--acento);font-style:normal;font-size:12px;font-weight:600;line-height:1}
+.tel3d-pantalla .ob-mlib em svg{width:14px;height:14px}
+.tel3d-pantalla .ob-fi-vis{display:flex;align-items:center;gap:10px}
+.tel3d-pantalla .ob-fi-vis>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acento)}
+.tel3d-pantalla .ob-fi-vis b{display:block;font-size:14px;font-weight:500}
+.tel3d-pantalla .ob-fi-vis small{display:block;font-size:12px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel3d-pantalla .ob-fi-mas{font-size:12px;color:var(--sec)}
+.tel3d-pantalla .ob-fi-pie{flex:none;padding:12px 16px 26px;background:var(--tarjeta);box-shadow:0 -8px 20px -10px rgba(0,0,0,.18)}
+.tel3d-pantalla .ob-fi-pie button{width:100%;height:54px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff!important;font-size:16px!important;font-weight:700;cursor:pointer;transition:transform .15s}
+.tel3d-pantalla .ob-fi-pie button:active{transform:scale(.97)}
+.tel3d-pantalla .ob-fi-pie svg{width:20px;height:20px}
+.tel3d-pantalla .ob-dlg input[type=date]{color-scheme:light}
+html[data-tema="oscuro"] .tel3d-pantalla .ob-dlg input[type=date]{color-scheme:dark}
+.tel3d-pantalla .ob-dlg-c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tel3d-pantalla .ob-dlg-c .ob-dlg-bt{align-self:stretch}
+.tel3d-pantalla .ob-dlg-ic svg{width:26px;height:26px}
+.tel3d-pantalla .ob-dlg-c h3{margin:12px 0 8px}
+.tel3d-pantalla .ob-dlg-num{font-size:18px}
+.tel3d-pantalla .ob-dlg-bt .lleno{background:var(--c);color:#fff!important}
+.tel3d-pantalla .ob-borrar{display:flex;flex-direction:column;align-items:center;padding:24px;text-align:center;background:var(--tarjeta)}
+.tel3d-pantalla .ob-borrar-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(225,29,72,.12);color:#E11D48}
+.tel3d-pantalla .ob-borrar-ic svg{width:30px;height:30px}
+.tel3d-pantalla .ob-borrar h3{margin:16px 0;font-size:20px;font-weight:700}
+.tel3d-pantalla .ob-borrar-caja{align-self:stretch;padding:16px;border-radius:18px;background:var(--suave);text-align:left}
+.tel3d-pantalla .ob-borrar-caja b{display:block;font-size:15px;font-weight:600}
+.tel3d-pantalla .ob-borrar-caja small{display:block;margin-top:6px;font-size:13px;line-height:18px;color:var(--sec)}
+.tel3d-pantalla .ob-borrar p{margin:14px 0 22px;font-size:13px;line-height:18px;color:var(--sec)}
+.tel3d-pantalla .ob-borrar button{width:100%;height:50px;border-radius:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tel3d-pantalla .ob-borrar .ob-b1{border:0;background:var(--grad);color:#fff!important}
+.tel3d-pantalla .ob-borrar .ob-b1 svg{width:18px;height:18px}
+.tel3d-pantalla .ob-borrar .ob-b2{margin-top:10px;border:1.5px solid #E11D48;background:none;color:#E11D48!important;font-weight:600}
+.tel3d-pantalla .ob-borrar .ob-b3{height:40px;margin-top:4px;border:0;background:none;color:var(--sec)!important;font-weight:500}
+.tel3d-pantalla .ob-lib-ok{margin-right:10px;height:40px;padding:0 16px;border:0;border-radius:12px;background:var(--grad);color:#fff!important;font-weight:700;cursor:pointer}
+.tel3d-pantalla .ob-lib-sub{margin:-2px 24px 10px;font-size:12px;color:var(--sec)}
+@media (max-width:900px){
+  html.pp-abierto .tel3d-pantalla .ob-pl{padding-top:calc(env(safe-area-inset-top) + 56px)}
+  html.pp-abierto .tel3d-pantalla .ob-fi-tb{padding-top:calc(env(safe-area-inset-top) + 8px)}
+  html.pp-abierto .tel3d-pantalla .ob-fi-pie{padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+}
