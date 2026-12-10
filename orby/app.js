@@ -455,8 +455,8 @@
   function vistaFicha(p) {
     var col = colorPersona(p), tel = !!p.tel, gps = p.lat != null;
     var est = { interesado: ['Interesado', '#16A34A'], pendiente: ['Pendiente', '#D97706'], regular: ['Regular', '#64748B'] }[p.estado];
-    var h = '<header class="ob-fi-tb"><button type="button" class="ob-ib" data-acc="cerrarSobre" aria-label="Volver">' + ic('atras') + '</button><span></span>'
-      + '<button type="button" class="ob-ib" data-acc="editar" data-p="' + p.id + '" aria-label="Editar">' + ic('editar') + '</button><button type="button" class="ob-ib rojo" data-acc="borrar" aria-label="Eliminar">' + ic('borrar') + '</button></header>';
+    var h = '<div class="ob-fi-tb"><button type="button" class="ob-ib" data-acc="cerrarSobre" aria-label="Volver">' + ic('atras') + '</button><span></span>'
+      + '<button type="button" class="ob-ib" data-acc="editar" data-p="' + p.id + '" aria-label="Editar">' + ic('editar') + '</button><button type="button" class="ob-ib rojo" data-acc="borrar" aria-label="Eliminar">' + ic('borrar') + '</button></div>';
     var c = '<div class="ob-fi-cab"><i style="background:' + col + '"></i><div><span class="ob-fi-av" style="background:' + col + '">' + iniciales(p.nombre) + '</span><div><b>' + esc(p.nombre) + '</b><div class="ob-fi-chips">'
       + chipDet(p.tipo === 'estudio' ? 'Curso bíblico' : 'Revisita', col, false) + (est ? chipDet(est[0], est[1], true) : '') + '</div></div></div></div>';
     c += '<div class="ob-fi-acc">' + [['llamarConf', 'call', 'Llamar', '#10B981', tel], ['whatsapp', 'chat', 'WhatsApp', '#25D366', tel], ['llegar', 'dir', 'Cómo llegar', '#3B82F6', gps], ['compartir', 'share', 'Compartir', 'var(--o-r2)', true]].map(function (a) {
@@ -489,13 +489,13 @@
     var pn = esc(p.nombre.trim().split(' ')[0]);
     dlg += '<div class="ob-capa" id="obBorrar"><div class="ob-dlg ob-borrar"><span class="ob-borrar-ic">' + ic('quitarP') + '</span><h3>¿Quieres eliminar a ' + pn + '?</h3><div class="ob-borrar-caja"><b>¿Intentaste visitar a ' + pn + ' una vez más?</b><small>A veces la persona no estaba o no tenía tiempo ese día. En lugar de borrarla, puedes reprogramar su visita.</small></div>'
       + '<p>Si la eliminas, también se borrarán su historial de visitas y su libreta. Esto no se puede deshacer.</p><button type="button" class="ob-b1" data-acc="editar" data-p="' + p.id + '">' + ic('repetir') + 'Reprogramar su visita</button><button type="button" class="ob-b2" data-acc="borrarOk" data-p="' + p.id + '">Sí, eliminar a ' + pn + '</button><button type="button" class="ob-b3" data-acc="cerrarCapa">Cancelar</button></div></div>';
-    return '<div class="ob-fi ob-pantalla">' + h + '<div class="ob-scroll tf-scroll" id="obScroll"><div class="ob-fi-in">' + c + '</div></div><footer class="ob-fi-pie"><button type="button" data-acc="marcar">' + ic('check') + 'Marcar visita completada</button></footer>' + dlg + '</div>';
+    return '<div class="ob-fi ob-pantalla">' + h + '<div class="ob-scroll tf-scroll" id="obScroll"><div class="ob-fi-in">' + c + '</div></div><div class="ob-fi-pie"><button type="button" data-acc="marcar">' + ic('check') + 'Marcar visita completada</button></div>' + dlg + '</div>';
   }
-  function tarjetaInfo(t, i, c, cont) { return '<section class="ob-ti"><div class="ob-ti-cab"><span style="--c:' + c + '">' + ic(i) + '</span><b>' + t + '</b></div>' + cont + '</section>'; }
+  function tarjetaInfo(t, i, c, cont) { return '<div class="ob-ti"><div class="ob-ti-cab"><span style="--c:' + c + '">' + ic(i) + '</span><b>' + t + '</b></div>' + cont + '</div>'; }
   function filaInfo(i, et, v, vacio) { var t = v || vacio; if (!t) return ''; return '<div class="ob-fi-fila">' + ic(i) + '<div><small>' + et + '</small><span' + (v ? '' : ' class="vac"') + '>' + esc(t) + '</span></div></div>'; }
 
   function vistaLibreta(p) {
-    return '<div class="ob-lib ob-pantalla"><header class="ob-fi-tb"><button type="button" class="ob-ib" data-acc="libretaVolver" aria-label="Volver">' + ic('atras') + '</button><b>Libreta</b><button type="button" class="ob-lib-ok" data-acc="libretaOk" data-p="' + p.id + '">Listo</button></header>'
+    return '<div class="ob-lib ob-pantalla"><div class="ob-fi-tb"><button type="button" class="ob-ib" data-acc="libretaVolver" aria-label="Volver">' + ic('atras') + '</button><b>Libreta</b><button type="button" class="ob-lib-ok" data-acc="libretaOk" data-p="' + p.id + '">Listo</button></div>'
       + '<p class="ob-lib-sub">' + may(DL[hoy.getDay()]) + ' ' + hoy.getDate() + ' de ' + ML[hoy.getMonth()] + ' · ' + esc(p.nombre) + '</p><div class="l-hoja"><textarea id="obLibTx" placeholder="Escribe aquí lo que conversaron…" maxlength="800">' + esc(p.nota) + '</textarea></div></div>';
   }
 
@@ -523,7 +523,7 @@
     return '<div class="of ' + (opt.clase || '') + '"><label class="of-caja"><span class="of-ic">' + FI[i] + '</span>' + c + '</label><label for="' + id + '">' + et + '</label>' + (opt.ayuda ? '<small class="of-ayuda"' + (opt.ayudaId ? ' id="' + opt.ayudaId + '" hidden' : '') + '>' + opt.ayuda + '</small>' : '') + '</div>';
   }
   function opF(attr, i, t, ay, c, id) { return '<button type="button" class="op" ' + attr + ' style="--c:' + c + '"><span class="op-ico">' + FI[i] + '</span><span class="op-tx"><b>' + t + '</b><small' + (id ? ' id="' + id + '"' : '') + '>' + ay + '</small></span><span class="op-ok">' + FI.CHECKC + '</span></button>'; }
-  function secF(t, i, c, cont) { return '<section class="sec"><div class="sec-cab"><span class="sec-ico" style="--c:' + c + '">' + FI[i] + '</span>' + t + '</div>' + cont + '</section>'; }
+  function secF(t, i, c, cont) { return '<div class="sec"><div class="sec-cab"><span class="sec-ico" style="--c:' + c + '">' + FI[i] + '</span>' + t + '</div>' + cont + '</div>'; }
 
   function vistaForm(p) {
     var nombreErr = campo('fNombre', 'Nombre completo *', 'PER', { ayuda: 'El nombre es obligatorio', ayudaId: 'fNombreAyuda' });
@@ -545,12 +545,12 @@
       + '<div class="ruedas" id="fRuedas" hidden><div class="ruedas-fila"><div class="rueda" id="fRH"></div><span class="ruedas-dos">:</span><div class="rueda" id="fRM"></div></div><div class="ruedas-et"><span>horas</span><span>minutos</span></div><p id="fRuedaTxt">Desliza para elegir cuánto antes</p><button type="button" class="btn-ag" id="fAgregar" disabled>Agregar</button></div>'
       + '<small class="sin" id="fSinAvisos" hidden>Sin avisos marcados: se usará el de Ajustes</small><span class="et">Repetir</span><div>' + opF('data-rep="una_vez"', 'EVENT', 'Una vez', 'Solo ese día', '#1E3A8A', 'fRep1') + opF('data-rep="semanal"', 'REP', 'Cada semana', 'Mismo día cada semana', '#10B981', 'fRep2') + '</div></div>';
     var notas = '<button type="button" class="lib vacia" id="fLib"><span id="fLibTxt">Toca para escribir la primera página</span><span class="lib-esc">' + FI.PEN + 'Escribir</span></button><small class="lib-res" id="fLibRes"></small>';
-    var form = '<div class="tf-pant tf-form activa" data-p="form"><header class="tb"><button type="button" class="ib" data-acc="cerrarSobre" aria-label="Cerrar">' + FI.X + '</button><b>' + (p.id ? 'Editar persona' : 'Nueva persona') + '</b></header><div class="tf-scroll">'
+    var form = '<div class="tf-pant tf-form activa" data-p="form"><div class="tb"><button type="button" class="ib" data-acc="cerrarSobre" aria-label="Cerrar">' + FI.X + '</button><b>' + (p.id ? 'Editar persona' : 'Nueva persona') + '</b></div><div class="tf-scroll">'
       + secF('Persona', 'PER', 'var(--acento)', persona_) + secF('Contacto', 'TEL', '#10B981', contacto) + secF('Estudio', 'BOOK', '#F59E0B', estudio) + secF('Próxima visita', 'EVENT', '#EC4899', visita) + secF('Notas', 'LIBRETA', '#F97316', notas)
-      + '</div><footer class="pie"><button type="button" class="cancelar" data-acc="cerrarSobre">Cancelar</button><button type="button" class="guardar" id="fGuardar">' + FI.CHECK + 'Guardar</button></footer></div>';
+      + '</div><div class="pie"><button type="button" class="cancelar" data-acc="cerrarSobre">Cancelar</button><button type="button" class="guardar" id="fGuardar">' + FI.CHECK + 'Guardar</button></div></div>';
     var picker = '<div class="tf-pant" data-p="picker"><div class="p-mapa" id="pMapa"></div><span class="p-sombra"></span><span class="p-pin">' + FI.PINF + '</span><div class="p-top"><button type="button" class="p-circ volver" aria-label="Cancelar">' + FI.X + '</button><span>Mueve el mapa hasta su casa</span></div>'
       + '<div class="p-pie"><button type="button" class="p-circ" id="pMiUbic" aria-label="Mi ubicación">' + FI.MYLOC + '</button><div class="p-card"><small>Dirección aproximada</small><b id="pCalle">Buscando…</b><button type="button" class="prim" id="pUsar">Usar esta ubicación</button></div></div></div>';
-    var libreta = '<div class="tf-pant" data-p="libreta"><header class="tb"><button type="button" class="ib volver" aria-label="Volver">' + FI.ATRAS + '</button><b>Notas</b><button type="button" class="l-listo" id="lListo">Listo</button></header><p class="l-sub">Página de hoy · <span id="lNombre"></span></p><div class="l-hoja"><textarea id="fLibArea" placeholder="Escribe aquí lo que conversaron…" maxlength="600"></textarea></div></div>';
+    var libreta = '<div class="tf-pant" data-p="libreta"><div class="tb"><button type="button" class="ib volver" aria-label="Volver">' + FI.ATRAS + '</button><b>Notas</b><button type="button" class="l-listo" id="lListo">Listo</button></div><p class="l-sub">Página de hoy · <span id="lNombre"></span></p><div class="l-hoja"><textarea id="fLibArea" placeholder="Escribe aquí lo que conversaron…" maxlength="600"></textarea></div></div>';
     return '<div class="ob-form" id="obForm">' + form + picker + libreta + '</div>';
   }
 
@@ -1125,7 +1125,7 @@
     var P = st.prec, ym = P.ym, esAct = esMesHoy(ym), corto = may(ML[ym.getMonth()]), meta = st.meta;
     var horas = totalMes(ym), falta = Math.max(0, meta - horas), prog = meta > 0 ? Math.min(1, horas / meta) : 0;
     var diasMes = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0).getDate(), quedan = diasMes - hoy.getDate() + 1, tm = Math.round(horas * 60);
-    var h = '<section class="oh-card oh-como">';
+    var h = '<div class="oh-card oh-como">';
     h += '<div class="oh-mes"><button type="button" class="oh-fl" data-h="mesAnt" aria-label="Mes anterior">' + ih('izq') + '</button><button type="button" class="oh-mesb" data-h="mesHoy">' + corto + ' ' + ym.getFullYear() + '</button>'
       + (esAct ? '' : '<button type="button" class="oh-fl" data-h="mesSig" aria-label="Mes siguiente">' + ih('der') + '</button>')
       + '<span></span><button type="button" class="oh-tipo" data-h="tipo">' + ih('tune') + tipoLabel(P.tipo).replace('Precursor ', '') + '</button></div>';
@@ -1138,7 +1138,7 @@
       else if (quedan <= 1) { linea = 'Hoy es el último día · te faltan ' + hmin(falta); cl = 'mal'; }
       if (linea) h += '<p class="oh-linea ' + cl + '">' + linea + '</p>';
     } else h += '<p class="oh-linea sec">Sin meta mensual</p>';
-    h += semanaH(esAct) + '</section>';
+    h += semanaH(esAct) + '</div>';
     h += registroH(esAct, ym);
     h += anualH();
     if (P.tipo === 'Publicador') h += '<button type="button" class="oh-card oh-metap" data-h="metaElegir"><span>' + ih('persona') + '</span><div><b>Mi meta personal</b><small>Horas que quieres alcanzar al mes</small></div><em>' + meta + '</em></button>'
@@ -1177,7 +1177,7 @@
   function registroH(esAct, ym) {
     var P = st.prec, fh = iso(hoy), k = ymk(ym), hh = st.horasDia[fh] || 0;
     var otros = Object.keys(st.horasDia).filter(function (f) { return f.indexOf(k) === 0 && st.horasDia[f] > 0.0001 && !(esAct && f === fh); }).sort().reverse();
-    var h = '<section class="oh-card oh-reg"><div class="oh-reg-cab"><span>' + ih('check') + '</span><b>Registro diario</b>'
+    var h = '<div class="oh-card oh-reg"><div class="oh-reg-cab"><span>' + ih('check') + '</span><b>Registro diario</b>'
       + (esAct ? '<em>' + may(DC[hoy.getDay()]) + ' ' + hoy.getDate() + ' ' + MC[hoy.getMonth()] + '</em>' : '') + '</div>';
     if (esAct) {
       h += '<div class="oh-hoy">' + ih('reloj') + '<div><small>Hoy llevas</small>' + numAnim(fh, '<b>' + hTexto(hh) + '</b>') + '</div>'
@@ -1194,7 +1194,7 @@
         + '<button type="button" class="oh-paso" data-h="sumar" data-f="' + f + '" data-v="-0.5" aria-label="Quitar 30 minutos">' + ih('menos') + '</button><button type="button" class="oh-paso" data-h="sumar" data-f="' + f + '" data-v="0.5" aria-label="Sumar 30 minutos">' + ih('mas') + '</button></div>';
     }).join('') + '</div>';
     h += calendarioH();
-    return h + '</section>';
+    return h + '</div>';
   }
 
   function calendarioH() {
@@ -1227,9 +1227,9 @@
 
   function anualH() {
     var P = st.prec, d = datosAnual(), hm0 = primerDia(hoy), lleno = d.pct >= 1, c = lleno ? 'var(--h-ok)' : 'var(--h-az)';
-    var h = '<section class="oh-card oh-anual' + (P.anualAb ? ' ab' : '') + '"><button type="button" class="oh-an-cab" data-h="anualAb"><span>' + ih('sube') + '</span><b>Objetivo anual</b>'
+    var h = '<div class="oh-card oh-anual' + (P.anualAb ? ' ab' : '') + '"><button type="button" class="oh-an-cab" data-h="anualAb"><span>' + ih('sube') + '</span><b>Objetivo anual</b>'
       + (d.metaAnual > 0 ? '<em style="color:' + c + '">' + Math.round(d.pct * 100) + '%</em>' : '') + ih('abajo') + '</button>';
-    if (!P.anualAb) return h + '</section>';
+    if (!P.anualAb) return h + '</div>';
     h += '<div class="oh-an-tot"><div><b>' + hmin(d.total) + '</b>' + (d.metaAnual > 0 ? '<small>De ' + d.metaAnual + ' h de objetivo anual</small>' : '') + '</div>'
       + (d.metaAnual > 0 ? anillo(64, d.pct, c, 6, '<em>' + (d.pct * 100).toFixed(1) + '%</em>') : '') + '</div>';
     if (d.metaAnual > 0) {
@@ -1258,7 +1258,7 @@
           + '<strong' + (v > 0 ? '' : ' class="sin"') + '>' + (v > 0 ? hmin(v) : '—') + '</strong>' + (ok ? '<span class="okc">' + ih('check') + '</span>' : '') + ih('der') + '</button>';
       }).join('');
     }
-    return h + '</div></section>';
+    return h + '</div></div>';
   }
 
   function selectorTipo() {
@@ -1688,12 +1688,12 @@
     SECS_A.forEach(function (s) {
       var l = st.asignaciones.filter(function (a) { return secDeA(a) === s[0]; }).sort(function (x, y) { return (x.fecha || '9999').localeCompare(y.fecha || '9999'); });
       if (!l.length) return;
-      h += '<section class="oa-grupo" style="--c:' + s[2] + '"><header><span>' + ic(ICO_SEC_A[s[0]]) + '</span><b>' + s[1] + '</b><em>' + l.length + '</em></header>' + l.map(function (a) {
+      h += '<div class="oa-grupo" style="--c:' + s[2] + '"><div class="oa-gh"><span>' + ic(ICO_SEC_A[s[0]]) + '</span><b>' + s[1] + '</b><em>' + l.length + '</em></div>' + l.map(function (a) {
         var d = a.fecha ? deIso(a.fecha) : null, sub = (d ? dos(d.getDate()) + ' ' + MC[d.getMonth()] : '') + (a.notas ? ' · ' + a.notas : '');
         return '<div class="oa-fila' + (a.estado === 'Completada' ? ' hecha' : '') + '" data-a="abrir" data-id="' + a.id + '"><span class="oa-fe"><b>' + (d ? d.getDate() : '—') + '</b><small>' + (d ? MC[d.getMonth()].toUpperCase() : '') + '</small></span>'
           + '<div><b>' + esc(tituloA(a)) + '</b><small>' + esc(sub) + '</small></div><em style="color:' + diasColor(a.fecha) + '">' + diasTx(a.fecha) + '</em>'
           + '<button type="button" class="oa-ib p" data-a="borrar" data-id="' + a.id + '" aria-label="Eliminar">' + ic('borrar') + '</button></div>';
-      }).join('') + '</section>';
+      }).join('') + '</div>';
     });
     if (!st.asignaciones.length) h += '<div class="oa-vacio"><span>' + ic('assign') + '</span><b>Sin asignaciones todavía</b><p>Aquí verás tus partes de la reunión, eventos y recordatorios</p></div>';
     return h + '</div></div></div>';
@@ -1706,9 +1706,9 @@
     h += '<div class="oa-sc"><div class="ob-scroll tf-scroll" id="obScroll"><div class="oa-in">';
     if (A.pest === 'congregacion') ['tesoros', 'maestros', 'cristiana', 'finsemana'].forEach(function (s) {
       var sc = secA(s), ps = PARTES_SEC[s];
-      h += '<section class="oa-grupo oa-partes" style="--c:' + sc[2] + '"><header><span>' + ic(ICO_SEC_A[s]) + '</span><b>' + sc[1] + '</b></header>'
+      h += '<div class="oa-grupo oa-partes" style="--c:' + sc[2] + '"><div class="oa-gh"><span>' + ic(ICO_SEC_A[s]) + '</span><b>' + sc[1] + '</b></div>'
         + ps.map(function (p, i) { return '<button type="button" class="oa-parte" data-a="parte" data-v="' + p + '"><em>' + (i + 1) + '</em><span>' + NOMBRE_P[p] + '</span>' + ic('der') + '</button>'; }).join('')
-        + (s === 'cristiana' ? '<button type="button" class="oa-parte otra" data-a="parte" data-v="custom_cristiana">' + ic('mas') + '<span>Agregar otra parte</span></button>' : '') + '</section>';
+        + (s === 'cristiana' ? '<button type="button" class="oa-parte otra" data-a="parte" data-v="custom_cristiana">' + ic('mas') + '<span>Agregar otra parte</span></button>' : '') + '</div>';
     });
     else h += [['evento', 'event', 'Evento', 'Mantenimiento o limpieza del Salón, asamblea, visita…'], ['recordatorio', 'bellOn', 'Recordatorio', 'Algo simple con aviso: devolver un libro, llamar a alguien…']].map(function (o) {
       return '<button type="button" class="oa-op" data-a="parte" data-v="' + o[0] + '"><span>' + ic(o[1]) + '</span><div><b>' + o[2] + '</b><small>' + o[3] + '</small></div>' + ic('der') + '</button>';
@@ -1755,7 +1755,7 @@
     h += bloqueA('Notas', '<label class="oa-libreta"><textarea data-af="libres" rows="4" placeholder="Toca para escribir tus notas…">' + esc(f.libres) + '</textarea></label>');
     h += bloqueA('Color en el calendario', '<div class="oa-colores">' + LISTA_COL.map(function (k) { return '<button type="button" class="' + (f.color === k ? 'on' : '') + '" data-a="color" data-v="' + k + '" style="--c:' + COLORES[k] + '" aria-label="' + k + '"><i>' + (f.color === k ? is('check') : '') + '</i></button>'; }).join('') + '</div>');
     if (f.intento && !valido) h += '<p class="oa-error">' + (!f.fecha ? 'Elige una fecha para guardar' : 'Escribe un título para guardar') + '</p>';
-    return h + '</div></div></div><footer class="oa-pie"><button type="button" data-a="guardar">' + is('check') + 'Guardar asignación</button></footer>';
+    return h + '</div></div></div><div class="oa-pie"><button type="button" data-a="guardar">' + is('check') + 'Guardar asignación</button></div>';
   }
 
   function vistaDetalleA(a) {
@@ -1768,7 +1768,7 @@
     filas.push(['bellOn', 'Aviso', notifTx(a.notif)]);
     h += '<div class="oa-dfilas">' + filas.map(function (r) { return '<div class="' + (r[0] ? '' : 'sin') + '">' + (r[0] ? ic(r[0]) : '') + '<small>' + esc(r[1]) + '</small><b>' + esc(r[2]) + '</b></div>'; }).join('') + '</div>';
     h += '<p class="oa-notas-t">NOTAS</p><label class="oa-libreta"><textarea id="oaNotasD" rows="4" placeholder="Toca para escribir tus notas…">' + esc(a.libres) + '</textarea></label>';
-    h += '</div></div></div><footer class="oa-dpie">' + (hecha ? '' : '<button type="button" class="ok" data-a="hecha">' + is('check') + 'Marcar como hecha</button>') + '<button type="button" class="ed' + (hecha ? ' full' : '') + '" data-a="editar">' + ic('editar') + 'Editar</button></footer>';
+    h += '</div></div></div><div class="oa-dpie">' + (hecha ? '' : '<button type="button" class="ok" data-a="hecha">' + is('check') + 'Marcar como hecha</button>') + '<button type="button" class="ed' + (hecha ? ' full' : '') + '" data-a="editar">' + ic('editar') + 'Editar</button></div>';
     return h;
   }
 
