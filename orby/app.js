@@ -290,7 +290,6 @@
     var cab = '<div class="ob-cab"><button type="button" class="ob-yo" data-acc="nombre" aria-label="Mi perfil">' + ic(st.nombre ? 'person' : 'estrellas') + '</button>'
       + '<div class="ob-hola" data-acc="nombre">' + (st.nombre ? '<span>' + saludo() + ',</span><b>' + esc(st.nombre) + '</b>' : '<span>Hola,</span><b>' + saludo() + '</b>')
       + '<small>' + may(DL[hoy.getDay()]) + ' ' + hoy.getDate() + ' de ' + ML[hoy.getMonth()] + '</small></div>'
-      + '<button type="button" class="ob-campana" data-acc="avisos" aria-label="Avisos">' + ic(st.avisosVistos ? 'bell' : 'bellOn') + (st.avisosVistos ? '' : '<i>2</i>') + '</button>'
       + '<button type="button" class="ob-mapa" data-acc="mapa" aria-label="Mapa de personas">' + svgMapaBoton() + '<b>' + st.personas.filter(function (p) { return p.gps; }).length + '</b></button></div>';
     var oscuro = document.documentElement.dataset.tema === 'oscuro';
     var colsP = [oscuro ? '#34D399' : '#059669', oscuro ? '#7FB2FF' : '#2563EB', oscuro ? '#FBBF24' : '#D97706'];
@@ -1887,7 +1886,7 @@
       + '<div class="ob-pop" id="obPopMas" style="right:12px;bottom:84px">' + opcion('asignaciones', 'assign', 'Asignaciones', '#F59E0B') + opcion('historial', 'history', 'Historial', '#8B5CF6') + opcion('ajustes', 'settings', 'Ajustes', '#64748B') + '</div>'
       + '<div class="ob-pop" id="obPopFab" style="right:18px;bottom:170px">' + opcion('nueva', 'personAdd', 'Revisita o curso', '#2563EB') + opcion('asignaciones-nueva', 'assign', 'Asignación', '#D97706') + opcion('horas', 'timer', 'Registrar horas', '#059669') + '</div>'
       + '<div class="ob-capa" id="obNombre"><div class="ob-dlg"><h3>¿Cómo te llamamos?</h3><input id="obNombreIn" placeholder="Tu nombre" maxlength="30" autocomplete="off"><div class="ob-dlg-bt"><button type="button" data-acc="cerrarCapa">Ahora no</button><button type="button" data-acc="guardarNombre">Guardar</button></div></div></div>'
-      + '<div class="ob-capa abajo" id="obAvisos"><div class="ob-sheet"><span class="ob-asa"></span><div class="ob-sheet-cab"><b>Avisos</b><button type="button" data-acc="cerrarCapa">Listo</button></div><div class="ob-sheet-l">' + listaAvisos() + '</div></div></div>';
+      ;
     if (mantener) {
       var sc = raiz.querySelector('#obScroll'); if (sc) sc.scrollTop = y;
       var cr = raiz.querySelector('#obCarr'); if (cr) cr.scrollLeft = cx;
@@ -1974,7 +1973,6 @@
     if (!k) return;
     if (k === 'nueva') { nuevaPersona(null); return; }
     if (k === 'informe') { ir('horas'); st.prec.msj = null; st.prec.dlg = { t: 'informe' }; pintar(true); try { history.replaceState(history.state, '', '#informe'); } catch (e) {} return; }
-    if (k === 'avisos') { ir('inicio'); var av = raiz.querySelector('#obAvisos'); if (av) av.classList.add('ver'); try { history.replaceState(history.state, '', '#avisos'); } catch (e) {} return; }
     if (k === 'asignaciones-nueva') { ir('asignaciones'); st.asg.v = 'nueva'; st.asg.pest = 'congregacion'; pintar(false); return; }
     if (k === 'calendario-semana') { st.cal.vista = 'semana'; st.cal.fecha = new Date(hoy); st.cal.celda = null; k = 'calendario'; }
     if (k.indexOf('personas-') === 0) { st.filtro = k.split('-')[1] === 'cursos' ? 'cursos' : 'revisitas'; k = 'personas'; }
@@ -2021,7 +2019,6 @@
     if (a === 'nombre') { var i = raiz.querySelector('#obNombreIn'); i.value = st.nombre; raiz.querySelector('#obNombre').classList.add('ver'); setTimeout(function () { i.focus(); }, 250); }
     else if (a === 'guardarNombre') { st.nombre = raiz.querySelector('#obNombreIn').value.trim(); cerrarCapas(); setTimeout(function () { pintar(true); }, 200); }
     else if (a === 'cerrarCapa') { cerrarCapas(); if (raiz.querySelector('#obAvisos') && !st.avisosVistos && b.closest('#obAvisos')) { st.avisosVistos = true; setTimeout(function () { pintar(true); }, 300); } }
-    else if (a === 'avisos') raiz.querySelector('#obAvisos').classList.add('ver');
     else if (a === 'mapa') toast('El mapa de tus personas llega pronto a la demo');
     else if (a === 'semAnt' || a === 'semSig') { st.semana.setDate(st.semana.getDate() + (a === 'semAnt' ? -7 : 7)); st.sel = new Date(st.semana); if (mismo(st.semana, inicioSemana(hoy))) st.sel = new Date(hoy); st.expandida = null; pintar(true); }
     else if (a === 'semHoy') { st.semana = inicioSemana(hoy); st.sel = new Date(hoy); pintar(true); }
@@ -2060,7 +2057,7 @@
 
   new MutationObserver(function () { pintar(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
-  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos' || k === 'calendario-semana' || k === 'informe' || k === 'avisos' || k === 'asignaciones-nueva'; }
+  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos' || k === 'calendario-semana' || k === 'informe' || k === 'asignaciones-nueva'; }
   var inicial = (location.hash || '').replace('#', '');
   if (valida(inicial)) ir(inicial); else pintar(false);
   window.addEventListener('hashchange', function () { var k = location.hash.replace('#', ''); if (valida(k)) ir(k); });
