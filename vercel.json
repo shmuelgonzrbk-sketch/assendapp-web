@@ -3,6 +3,44 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "assendapp.vercel.app"
+        }
+      ],
+      "destination": "https://orbyday.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ascendprogress.vercel.app"
+        }
+      ],
+      "destination": "https://orbyday.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "openorby.vercel.app"
+        }
+      ],
+      "destination": "https://orbyday.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/favicon.ico",
+      "permanent": true
+    },
+    {
       "source": "/nubi-ia",
       "destination": "/",
       "permanent": false

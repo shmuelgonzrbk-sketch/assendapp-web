@@ -4,6 +4,7 @@
     <loc>https://orbyday.vercel.app/</loc>
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/orby-og.png</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/icon-512.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/nubi-app.jpg</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/orby-tablet-claro.jpg</image:loc></image:image>
     <video:video>
@@ -22,16 +23,20 @@
     </video:video>
   </url>
   <url>
+    <loc>https://orbyday.vercel.app/app</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
     <loc>https://orbyday.vercel.app/persona</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/horas</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/funciones</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/orby-funciones.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/orby-saluda.png</image:loc></image:image>
   </url>
@@ -143,18 +148,18 @@
   </url>
   <url>
     <loc>https://orbyday.vercel.app/seguridad</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/privacidad</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/terminos</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/borrar-datos</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
 </urlset>
