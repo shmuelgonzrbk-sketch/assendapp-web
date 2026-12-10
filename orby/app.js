@@ -138,13 +138,16 @@
   }
 
   function svgMapaBoton() {
-    return '<svg viewBox="0 0 52 52"><rect width="52" height="52" fill="var(--mb-suelo)"/><rect x="-4" y="30" width="22" height="26" rx="8" fill="var(--mb-parque)"/><rect x="34" y="4" width="15" height="12" rx="3" fill="var(--mb-manz)"/><rect x="4" y="4" width="13" height="14" rx="3" fill="var(--mb-manz)"/>'
-      + '<path d="M-2 24C16 18 30 36 54 28" stroke="var(--mb-borde)" stroke-width="9.5" fill="none" stroke-linecap="round"/><path d="M-2 24C16 18 30 36 54 28" stroke="var(--mb-calle)" stroke-width="7.5" fill="none" stroke-linecap="round"/>'
-      + '<path d="M26 -2C25 18 28 34 24 54" stroke="var(--mb-borde)" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M26 -2C25 18 28 34 24 54" stroke="var(--mb-calle)" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
-      + '<path d="M14 44C20 38 26 32 31 24" stroke="var(--o-acento)" stroke-width="1.6" stroke-dasharray="2.5 2.5" fill="none" stroke-linecap="round"/>'
-      + '<circle class="onda" cx="32" cy="22" r="9" fill="var(--o-r1)"/><g class="pin"><path d="M32 23.5c-3.6-4-5.6-6.6-5.6-9.2a5.6 5.6 0 0111.2 0c0 2.6-2 5.2-5.6 9.2z" fill="url(#obPin)"/><circle cx="32" cy="14.3" r="2.1" fill="#fff"/></g>'
-      + '<defs><linearGradient id="obPin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--o-r1)"/><stop offset="1" stop-color="var(--o-r2)"/></linearGradient></defs></svg>';
+    var curva = 'M-2 24C16 18 30 36 54 28', recta = 'M26 -2C25 18 28 34 24 54';
+    return '<svg class="mapa-b" viewBox="0 0 52 52"><defs><linearGradient id="obPin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--o-r1)"/><stop offset="1" stop-color="var(--o-r2)"/></linearGradient></defs>'
+      + '<rect width="52" height="52" fill="var(--mb-suelo)"/><rect x="-4" y="30" width="22" height="26" rx="8" fill="var(--mb-parque)"/><rect x="34" y="4" width="15" height="12" rx="3" fill="var(--mb-manz)"/><rect x="4" y="4" width="13" height="14" rx="3" fill="var(--mb-manz)"/>'
+      + '<path d="' + curva + '" stroke="var(--mb-borde)" stroke-width="9.5" fill="none" stroke-linecap="round"/><path d="' + recta + '" stroke="var(--mb-borde)" stroke-width="7.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="' + curva + '" stroke="var(--mb-calle)" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="' + recta + '" stroke="var(--mb-calle)" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="' + curva + '" stroke="var(--o-r1)" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="2.5 2.5" fill="none"/>'
+      + '<ellipse class="onda" cx="27" cy="31" rx="3" ry="1.2" fill="var(--o-r1)" fill-opacity=".35"/><ellipse cx="27" cy="31" rx="3.5" ry="1.2" fill="#000" fill-opacity=".18"/>'
+      + '<g class="pin"><path d="M27 31C24.03 27.93 18.5 23.68 18.5 19C18.5 14.24 22.24 10.5 27 10.5C31.76 10.5 35.5 14.24 35.5 19C35.5 23.68 29.98 27.93 27 31Z" fill="url(#obPin)" stroke="#fff" stroke-width="1.6"/><circle cx="27" cy="19" r="3.57" fill="#fff"/></g></svg>';
   }
+
 
   function svgMontana(pct, oscuro) {
     var acento = oscuro ? '#6EE7B7' : '#059669', texto = oscuro ? '#FFFFFF' : '#064E3B';
@@ -287,9 +290,10 @@
   function vistaInicio() {
     var evs = eventosSemana(st.semana), esActual = mismo(st.semana, inicioSemana(hoy));
     var fin = new Date(st.semana); fin.setDate(fin.getDate() + 6);
-    var cab = '<div class="ob-cab"><button type="button" class="ob-yo" data-acc="nombre" aria-label="Mi perfil">' + ic(st.nombre ? 'person' : 'estrellas') + '</button>'
+    var cab = '<div class="ob-cab"><button type="button" class="ob-yo" data-acc="nombre" aria-label="Mi perfil">' + ic('person') + '</button>'
       + '<div class="ob-hola" data-acc="nombre">' + (st.nombre ? '<span>' + saludo() + ',</span><b>' + esc(st.nombre) + '</b>' : '<span>Hola,</span><b>' + saludo() + '</b>')
       + '<small>' + may(DL[hoy.getDay()]) + ' ' + hoy.getDate() + ' de ' + ML[hoy.getMonth()] + '</small></div>'
+      + '<button type="button" class="ob-campana" data-acc="avisosAb" aria-label="Avisos">' + ic('bell') + '</button>'
       + '<button type="button" class="ob-mapa" data-acc="mapa" aria-label="Mapa de personas">' + svgMapaBoton() + '<b>' + st.personas.filter(function (p) { return p.gps; }).length + '</b></button></div>';
     var oscuro = document.documentElement.dataset.tema === 'oscuro';
     var colsP = [oscuro ? '#34D399' : '#059669', oscuro ? '#7FB2FF' : '#2563EB', oscuro ? '#FBBF24' : '#D97706'];
@@ -1849,6 +1853,15 @@
     return true;
   }
 
+  function avisosPant() {
+    if (st.seccion !== 'inicio' || !st.avisosAb || st.sobre) return '';
+    return '<div class="ob-avp"><div class="ob-avp-cab"><button type="button" data-acc="avisosCerrar" aria-label="Volver">' + ic('atras') + '</button><b>Avisos</b></div>'
+      + '<div class="ob-avp-c"><div class="ob-avp-vacio"><span class="o"><span><svg viewBox="0 0 24 24"><path d="M2 12.5l4.5 4.5L15 8.5M9.5 16.5l.5.5L20.5 6.5"/></svg></span></span><b>Estás al día</b>'
+      + '<p>Aquí se guardan los avisos que te llegan, aunque los borres de la barra de notificaciones.</p></div>'
+      + '<a class="ob-avp-ayuda" href="mailto:support.sax@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg><div><b>¿Necesitas ayuda?</b><small>Escríbenos por correo</small></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>'
+      + '<p class="ob-avp-nota"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>Se guardan en tu teléfono los últimos 30 días</p></div></div>';
+  }
+
   var INFO = {
     personas: ['Personas', 'people', '#3B82F6', '', '', ''],
     calendario: ['Calendario', 'cal', '#EC4899', 'Tu mes completo con visitas, asignaciones y horas, en vista de mes, semana o día.', '', ''],
@@ -1886,12 +1899,13 @@
       + '<div class="ob-pop" id="obPopMas" style="right:12px;bottom:84px">' + opcion('asignaciones', 'assign', 'Asignaciones', '#F59E0B') + opcion('historial', 'history', 'Historial', '#8B5CF6') + opcion('ajustes', 'settings', 'Ajustes', '#64748B') + '</div>'
       + '<div class="ob-pop" id="obPopFab" style="right:18px;bottom:170px">' + opcion('nueva', 'personAdd', 'Revisita o curso', '#2563EB') + opcion('asignaciones-nueva', 'assign', 'Asignación', '#D97706') + opcion('horas', 'timer', 'Registrar horas', '#059669') + '</div>'
       + '<div class="ob-capa" id="obNombre"><div class="ob-dlg"><h3>¿Cómo te llamamos?</h3><input id="obNombreIn" placeholder="Tu nombre" maxlength="30" autocomplete="off"><div class="ob-dlg-bt"><button type="button" data-acc="cerrarCapa">Ahora no</button><button type="button" data-acc="guardarNombre">Guardar</button></div></div></div>'
-      ;
+      + avisosPant();
     if (mantener) {
       var sc = raiz.querySelector('#obScroll'); if (sc) sc.scrollTop = y;
       var cr = raiz.querySelector('#obCarr'); if (cr) cr.scrollLeft = cx;
     }
     if (st.sobre && st.sobre.t === 'form') montarForm(st.sobre.p);
+    var hb = raiz.querySelector('.ob-hola b'); if (hb) { hb.style.fontSize = ''; var fs = parseFloat(getComputedStyle(hb).fontSize); while (hb.scrollWidth > hb.clientWidth + 1 && fs > 17) { fs -= 1; hb.style.fontSize = fs + 'px'; } }
     if (!st.sobre && st.seccion === 'calendario') montarCal();
     if (!st.sobre && (st.seccion === 'horas' || st.seccion === 'horario')) montarH();
     else if (!st.sobre && st.seccion === 'asignaciones') montarA();
@@ -1978,7 +1992,7 @@
     if (k.indexOf('personas-') === 0) { st.filtro = k.split('-')[1] === 'cursos' ? 'cursos' : 'revisitas'; k = 'personas'; }
     else if (k === 'personas' && st.seccion !== 'personas') { st.filtro = 'todos'; st.busq = ''; st.buscando = false; }
     st.sobre = null;
-    if (k !== st.seccion) { st.prec.dlg = null; st.hor.ed = null; st.hor.pleno = false; st.hor.scrollIni = false; if (k === 'horas') st.prec.ym = primerDia(hoy); st.asg.v = 'lista'; st.asg.f = null; st.asg.dlg = null; }
+    if (k !== st.seccion) { st.avisosAb = false; st.prec.dlg = null; st.hor.ed = null; st.hor.pleno = false; st.hor.scrollIni = false; if (k === 'horas') st.prec.ym = primerDia(hoy); st.asg.v = 'lista'; st.asg.f = null; st.asg.dlg = null; }
     st.seccion = k;
     if (k === 'inicio') { st.sel = new Date(hoy); st.semana = inicioSemana(hoy); st.expandida = null; st.verMas = false; }
     try { history.replaceState(history.state, '', '#' + k); } catch (e) {}
@@ -2019,6 +2033,8 @@
     if (a === 'nombre') { var i = raiz.querySelector('#obNombreIn'); i.value = st.nombre; raiz.querySelector('#obNombre').classList.add('ver'); setTimeout(function () { i.focus(); }, 250); }
     else if (a === 'guardarNombre') { st.nombre = raiz.querySelector('#obNombreIn').value.trim(); cerrarCapas(); setTimeout(function () { pintar(true); }, 200); }
     else if (a === 'cerrarCapa') { cerrarCapas(); if (raiz.querySelector('#obAvisos') && !st.avisosVistos && b.closest('#obAvisos')) { st.avisosVistos = true; setTimeout(function () { pintar(true); }, 300); } }
+    else if (a === 'avisosAb') { st.avisosAb = true; pintar(true); }
+    else if (a === 'avisosCerrar') { st.avisosAb = false; pintar(true); }
     else if (a === 'mapa') toast('El mapa de tus personas llega pronto a la demo');
     else if (a === 'semAnt' || a === 'semSig') { st.semana.setDate(st.semana.getDate() + (a === 'semAnt' ? -7 : 7)); st.sel = new Date(st.semana); if (mismo(st.semana, inicioSemana(hoy))) st.sel = new Date(hoy); st.expandida = null; pintar(true); }
     else if (a === 'semHoy') { st.semana = inicioSemana(hoy); st.sel = new Date(hoy); pintar(true); }
