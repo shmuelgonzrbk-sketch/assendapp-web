@@ -253,7 +253,7 @@
     else {
       prox.forEach(function (x, i) {
         var f = deIso(x.fecha), dd = Math.round((f - hoy) / 864e5), cuando = dd === 0 ? 'hoy' : dd === 1 ? 'mañana' : 'en ' + dd + ' días';
-        filas += '<div class="ob-lf' + (i === 0 ? ' p' : '') + '"><div class="ob-lf-eje"><i></i><u></u></div><div class="ob-lf-tx"><b>' + esc(x.titulo || PARTES[x.seccion]) + '</b><small>' + may(DC[f.getDay()]) + ' ' + f.getDate() + ' ' + MC[f.getMonth()] + ' · ' + cuando + ' · ' + x.hora + '</small></div></div>';
+        filas += '<div class="ob-lf' + (i === 0 ? ' p' : '') + '"><div class="ob-lf-eje"><i></i><u></u></div><div class="ob-lf-tx"><b>' + esc(x.titulo || PARTES[x.seccion]) + '</b><small>' + may(DC[f.getDay()]) + ' ' + f.getDate() + ' ' + MC[f.getMonth()] + ' · ' + cuando + (x.hora ? ' · ' + x.hora : '') + '</small></div></div>';
       });
       filas += '<div class="ob-lf fin"><div class="ob-lf-eje"><i></i></div><div class="ob-lf-tx"><b>Sin más asignaciones</b></div></div>';
     }
@@ -1615,6 +1615,241 @@
     return true;
   }
 
+  var SECS_A = [['tesoros', 'Tesoros de la Biblia', '#0F766E'], ['maestros', 'Seamos Mejores Maestros', '#A0660A'], ['cristiana', 'Nuestra Vida Cristiana', '#9B2335'], ['finsemana', 'Reunión del fin de semana', '#1D4ED8'], ['personal', 'Personal', '#6366F1']];
+  var PARTES_SEC = { tesoros: ['discurso10', 'perlas', 'lectura'], maestros: ['conversacion', 'revisitas', 'discipulos', 'discurso', 'que_diria'], cristiana: ['estudio_congregacion'], finsemana: ['lector_atalaya', 'discurso_publico', 'presidente_fs', 'oracion'] };
+  var NOMBRE_P = { discurso10: 'Discurso de 10 min', perlas: 'Busquemos perlas escondidas', lectura: 'Lectura de la Biblia', conversacion: 'Empiece conversaciones', revisitas: 'Haga revisitas', discipulos: 'Haga discípulos', discurso: 'Explique sus creencias', que_diria: '¿Qué diría?', estudio_congregacion: 'Estudio bíblico de la congregación', presidente_fs: 'Presidente', discurso_publico: 'Discurso público', lector_atalaya: 'Lector de La Atalaya', oracion: 'Oración', evento: 'Evento', recordatorio: 'Recordatorio' };
+  var SEC_P = { discurso10: 'tesoros', perlas: 'tesoros', lectura: 'tesoros', conversacion: 'maestros', revisitas: 'maestros', discipulos: 'maestros', discurso: 'maestros', que_diria: 'maestros', estudio_congregacion: 'cristiana', presidente_fs: 'finsemana', discurso_publico: 'finsemana', lector_atalaya: 'finsemana', oracion: 'finsemana', evento: 'personal', recordatorio: 'personal' };
+  var SALA = ['s', 'Sala', 'Sala', ['Principal', 'Auxiliar']];
+  var CAMPOS_P = {
+    discurso10: [['t', 'Tema', 'Título o tema del discurso'], ['t3', 'Puntos', 'Puntos principales (opcional)']],
+    perlas: [['t', 'Lectura de la semana', 'Lectura de la semana', 'Ej: Isaías 1-2']],
+    lectura: [['t', 'Pasaje', 'Pasaje', 'Ej: Isaías 1:1-17'], ['t', 'Punto a trabajar', 'Punto o lección a trabajar'], SALA],
+    conversacion: [['t', 'Ayudante', 'Ayudante'], ['s', 'Escenario', 'Escenario', ['De casa en casa', 'Informal', 'Pública']], ['t', 'Punto o lección', 'Punto o lección'], SALA],
+    discipulos: [['t', 'Ayudante', 'Ayudante'], ['t', 'Publicación', 'Publicación y lección', 'Ej: Disfrute de la vida, lección 12'], SALA],
+    discurso: [['t', 'Tema', 'Tema'], SALA],
+    que_diria: [['t', 'Tema o situación', 'Tema o situación']],
+    estudio_congregacion: [['s', 'Mi papel', 'Tu papel', ['Conductor', 'Lector']], ['t', 'Publicación', 'Publicación y capítulo']],
+    evento: [['t', 'Lugar', 'Lugar', 'Ej: Salón del Reino']],
+    discurso_publico: [['t', 'Tema', 'Tema del discurso'], ['t', 'Lugar', 'Congregación', 'Ej: Huamachuco Centro']],
+    lector_atalaya: [['t', 'Publicación', 'Artículo de estudio', 'Ej: título del artículo de la semana']]
+  };
+  CAMPOS_P.revisitas = CAMPOS_P.conversacion;
+  var DUR_P = { discurso10: 10, perlas: 10, lectura: 5, conversacion: 5, revisitas: 5, discipulos: 5, discurso: 5, que_diria: 5, estudio_congregacion: 30, lector_atalaya: 60, discurso_publico: 30, presidente_fs: 105, oracion: 5, evento: 60 };
+  var ICO_SEC_A = { tesoros: 'diamante', maestros: 'escuela', cristiana: 'groups', finsemana: 'libro', personal: 'event' };
+  var MODOS_N = [['una_vez', 'Una sola vez'], ['diario', 'Cada día'], ['semanal', 'Cada semana'], ['personalizado', 'Personalizado']];
+  var AZ_A = '#1E3A8A';
+  function secA(id) { return SECS_A.filter(function (s) { return s[0] === id; })[0] || SECS_A[2]; }
+  function secDeA(a) { return SEC_P[a.seccion] || 'cristiana'; }
+  function tituloA(a) { return a.titulo || NOMBRE_P[a.seccion] || a.seccion; }
+  function difDias(f) { return Math.round((deIso(f) - hoy) / 86400000); }
+  function diasTx(f) { if (!f) return ''; var d = difDias(f); return d === 0 ? '¡Hoy!' : d === 1 ? 'Mañana' : d >= 2 && d <= 30 ? 'En ' + d + ' días' : d < 0 ? 'Venció' : dos(deIso(f).getDate()) + ' ' + MC[deIso(f).getMonth()]; }
+  function diasColor(f) { var t = diasTx(f); return t === '¡Hoy!' || t === 'Venció' ? '#9B2335' : t === 'Mañana' ? '#A0660A' : '#2E6BE6'; }
+  function fechaBonitaA(f) { var d = deIso(f); return may(DL[d.getDay()]) + ' ' + d.getDate() + ' de ' + ML[d.getMonth()]; }
+  function lineasA(a) {
+    var l = (a.det || []).filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ': ' + x[1]; });
+    if (a.libres) l = l.concat(a.libres.split('\n').filter(Boolean));
+    return l;
+  }
+  function resumenA(a) { a.notas = lineasA(a)[0] || ''; return a; }
+  function notifTx(n) {
+    if (!n || n.modo === 'una_vez') return 'Una sola vez';
+    var dias = (n.dias || []).map(function (d) { return ['', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'][d]; }).join(', ');
+    return n.modo === 'diario' ? 'Cada día a las ' + n.hora : n.modo === 'semanal' ? 'Cada semana (' + dias + ') a las ' + n.hora : 'Los ' + dias + ' a las ' + n.hora;
+  }
+
+  st.asignaciones = [
+    { id: 1, seccion: 'lectura', titulo: '', fecha: iso(dia(3)), hora: '19:00', estado: 'Pendiente', color: 'platano', dur: 5, det: [['Pasaje', 'Isaías 40:1-11'], ['Punto a trabajar', 'Lectura con exactitud'], ['Sala', 'Principal']], libres: '', notif: { modo: 'una_vez', dias: [], hora: '19:00' } },
+    { id: 2, seccion: 'oracion', titulo: '', fecha: iso(dia(6)), hora: '10:00', estado: 'Pendiente', color: 'platano', dur: 5, det: [], libres: '', notif: { modo: 'una_vez', dias: [], hora: '19:00' } },
+    { id: 3, seccion: 'revisitas', titulo: '', fecha: iso(dia(10)), hora: '19:00', estado: 'Pendiente', color: 'platano', dur: 5, det: [['Ayudante', 'Pedro'], ['Escenario', 'De casa en casa'], ['Punto o lección', 'Lección 7, punto 4'], ['Sala', 'Principal']], libres: 'Llevar el folleto que usamos en la demostración', notif: { modo: 'semanal', dias: [1], hora: '19:00' } },
+    { id: 4, seccion: 'evento', titulo: 'Limpieza del Salón', fecha: iso(dia(5)), hora: '08:00', estado: 'Pendiente', color: 'salvia', dur: 60, det: [['Lugar', 'Salón del Reino']], libres: '', notif: { modo: 'una_vez', dias: [], hora: '19:00' } },
+    { id: 5, seccion: 'recordatorio', titulo: 'Devolver el libro a Juan', fecha: iso(dia(1)), hora: null, estado: 'Pendiente', color: 'lavanda', dur: 15, det: [], libres: '', notif: { modo: 'una_vez', dias: [], hora: '19:00' } }
+  ];
+  st.asignaciones.forEach(resumenA);
+  st.asg = { v: 'lista', pest: 'congregacion', f: null, id: null, dlg: null, volver: 'lista' };
+
+  function asigPorId(id) { return st.asignaciones.filter(function (a) { return a.id === id; })[0]; }
+  function cabA(titulo, ico, color, acc) {
+    return '<div class="oa-cabf"><button type="button" class="oa-ib" data-a="' + acc + '" aria-label="Volver">' + ic('atras') + '</button><span class="oa-cic" style="--c:' + color + '">' + ic(ico) + '</span><b>' + esc(titulo) + '</b></div>';
+  }
+
+  function vistaAsig() {
+    var A = st.asg, h;
+    if (A.v === 'nueva') h = vistaNuevaA();
+    else if (A.v === 'form') h = vistaFormA();
+    else if (A.v === 'detalle' && asigPorId(A.id)) h = vistaDetalleA(asigPorId(A.id));
+    else { A.v = 'lista'; h = vistaListaA(); }
+    return '<div class="oa ob-pantalla">' + h + dialogoA() + '</div>';
+  }
+
+  function vistaListaA() {
+    var h = '<div class="oa-cab"><span class="oa-cic g" style="--c:#F59E0B">' + ic('assign') + '</span><b>Asignaciones</b><button type="button" class="oa-esc" data-a="escanear" aria-label="Escanear hoja de asignación"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg><i></i></button></div>';
+    h += '<div class="oa-sc"><div class="ob-scroll tf-scroll" id="obScroll"><div class="oa-in">';
+    h += '<button type="button" class="oa-agregar" data-a="nueva"><span>' + ic('mas') + '</span><b>Agregar asignación</b><small>Reunión, evento o recordatorio</small></button>';
+    SECS_A.forEach(function (s) {
+      var l = st.asignaciones.filter(function (a) { return secDeA(a) === s[0]; }).sort(function (x, y) { return (x.fecha || '9999').localeCompare(y.fecha || '9999'); });
+      if (!l.length) return;
+      h += '<section class="oa-grupo" style="--c:' + s[2] + '"><header><span>' + ic(ICO_SEC_A[s[0]]) + '</span><b>' + s[1] + '</b><em>' + l.length + '</em></header>' + l.map(function (a) {
+        var d = a.fecha ? deIso(a.fecha) : null, sub = (d ? dos(d.getDate()) + ' ' + MC[d.getMonth()] : '') + (a.notas ? ' · ' + a.notas : '');
+        return '<div class="oa-fila' + (a.estado === 'Completada' ? ' hecha' : '') + '" data-a="abrir" data-id="' + a.id + '"><span class="oa-fe"><b>' + (d ? d.getDate() : '—') + '</b><small>' + (d ? MC[d.getMonth()].toUpperCase() : '') + '</small></span>'
+          + '<div><b>' + esc(tituloA(a)) + '</b><small>' + esc(sub) + '</small></div><em style="color:' + diasColor(a.fecha) + '">' + diasTx(a.fecha) + '</em>'
+          + '<button type="button" class="oa-ib p" data-a="borrar" data-id="' + a.id + '" aria-label="Eliminar">' + ic('borrar') + '</button></div>';
+      }).join('') + '</section>';
+    });
+    if (!st.asignaciones.length) h += '<div class="oa-vacio"><span>' + ic('assign') + '</span><b>Sin asignaciones todavía</b><p>Aquí verás tus partes de la reunión, eventos y recordatorios</p></div>';
+    return h + '</div></div></div>';
+  }
+
+  function vistaNuevaA() {
+    var A = st.asg;
+    var h = cabA('Nueva asignación', 'assign', '#F59E0B', 'aLista');
+    h += '<div class="oa-pest">' + [['congregacion', 'Congregación'], ['personal', 'Personal']].map(function (x) { return '<button type="button" class="' + (A.pest === x[0] ? 'on' : '') + '" data-a="pest" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="oa-sc"><div class="ob-scroll tf-scroll" id="obScroll"><div class="oa-in">';
+    if (A.pest === 'congregacion') ['tesoros', 'maestros', 'cristiana', 'finsemana'].forEach(function (s) {
+      var sc = secA(s), ps = PARTES_SEC[s];
+      h += '<section class="oa-grupo oa-partes" style="--c:' + sc[2] + '"><header><span>' + ic(ICO_SEC_A[s]) + '</span><b>' + sc[1] + '</b></header>'
+        + ps.map(function (p, i) { return '<button type="button" class="oa-parte" data-a="parte" data-v="' + p + '"><em>' + (i + 1) + '</em><span>' + NOMBRE_P[p] + '</span>' + ic('der') + '</button>'; }).join('')
+        + (s === 'cristiana' ? '<button type="button" class="oa-parte otra" data-a="parte" data-v="custom_cristiana">' + ic('mas') + '<span>Agregar otra parte</span></button>' : '') + '</section>';
+    });
+    else h += [['evento', 'event', 'Evento', 'Mantenimiento o limpieza del Salón, asamblea, visita…'], ['recordatorio', 'bellOn', 'Recordatorio', 'Algo simple con aviso: devolver un libro, llamar a alguien…']].map(function (o) {
+      return '<button type="button" class="oa-op" data-a="parte" data-v="' + o[0] + '"><span>' + ic(o[1]) + '</span><div><b>' + o[2] + '</b><small>' + o[3] + '</small></div>' + ic('der') + '</button>';
+    }).join('');
+    return h + '</div></div></div>';
+  }
+
+  function formNuevo(codigo, a) {
+    var det = {}; ((a && a.det) || []).forEach(function (x) { det[x[0]] = x[1]; });
+    (CAMPOS_P[codigo] || []).forEach(function (c) { if (c[0] === 's' && !det[c[1]]) det[c[1]] = c[3][0]; });
+    return {
+      codigo: codigo, editId: a ? a.id : null, titulo: a && a.titulo && pideTit(codigo) ? a.titulo : '', fecha: a ? a.fecha : null, hora: a ? a.hora : '19:00',
+      det: det, libres: a ? a.libres || '' : '', color: a ? a.color || 'platano' : 'platano', dur: a ? a.dur : DUR_P[codigo] || 15,
+      modo: a ? a.notif.modo : 'una_vez', dias: a ? a.notif.dias.slice() : [], horaN: a ? a.notif.hora : '19:00', intento: false
+    };
+  }
+  function pideTit(c) { return c === 'custom_cristiana' || c === 'evento' || c === 'recordatorio'; }
+  function campoA(k, etiqueta, valor, ej, lineas, err) {
+    var ctl = lineas ? '<textarea rows="3" data-af="' + k + '" placeholder="' + esc(ej || '') + '">' + esc(valor) + '</textarea>' : '<input data-af="' + k + '" value="' + esc(valor) + '" placeholder="' + esc(ej || '') + '" autocomplete="off">';
+    return '<label class="oa-campo' + (err ? ' err' : '') + '"><span>' + etiqueta + '</span>' + ctl + '</label>';
+  }
+  function segA(k, ops, sel, c) { return '<div class="oa-seg">' + ops.map(function (o) { return '<button type="button" class="' + (o === sel ? 'on' : '') + '" data-a="seg" data-k="' + k + '" data-v="' + esc(o) + '" style="--c:' + (c || AZ_A) + '">' + o + '</button>'; }).join('') + '</div>'; }
+  function bloqueA(t, c) { return '<div class="oa-bloque"><p>' + t + '</p><div>' + c + '</div></div>'; }
+
+  function vistaFormA() {
+    var f = st.asg.f, cod = f.codigo, custom = cod === 'custom_cristiana', sec = custom ? 'cristiana' : SEC_P[cod], nombre = custom ? 'Otra parte' : NOMBRE_P[cod], pide = pideTit(cod);
+    var valido = f.fecha && (!pide || f.titulo.trim());
+    var h = cabA(nombre, ICO_SEC_A[sec], AZ_A, 'formVolver') + '<div class="oa-sc"><div class="ob-scroll tf-scroll" id="obScroll"><div class="oa-in oa-form">';
+    if (pide) h += bloqueA('Título', campoA('titulo', cod === 'recordatorio' ? '¿Qué debes recordar?' : 'Nombre', f.titulo, cod === 'evento' ? 'Ej: Limpieza del Salón' : cod === 'recordatorio' ? 'Ej: Devolver el libro a Juan' : 'Ej: Necesidades de la congregación', false, f.intento && !f.titulo.trim()));
+    h += bloqueA('Fecha y hora', '<button type="button" class="oa-elegir' + (!f.fecha && f.intento ? ' err' : '') + '" data-a="fecha">' + ic('event') + '<div><small>Fecha</small><b>' + (f.fecha ? fechaBonitaA(f.fecha) : 'Elegir fecha') + '</b></div>' + ic('der') + '<input type="date" id="oaFecha" value="' + (f.fecha || '') + '" tabindex="-1"></button><hr>'
+      + '<button type="button" class="oa-elegir" data-a="hora">' + ic('reloj') + '<div><small>Hora</small><b>' + (f.hora || 'Sin hora (todo el día)') + '</b></div>' + ic('der') + '</button>');
+    var cs = CAMPOS_P[cod];
+    if (cs) h += bloqueA('Detalles', cs.map(function (c) {
+      if (c[0] === 's') return '<small class="oa-et">' + c[2] + '</small>' + segA(c[1], c[3], f.det[c[1]], AZ_A);
+      return campoA('d:' + c[1], c[2], f.det[c[1]] || '', c[3], c[0] === 't3');
+    }).join(''));
+    var nt = '<div class="oa-modos">' + MODOS_N.map(function (m) { return '<button type="button" class="' + (f.modo === m[0] ? 'on' : '') + '" data-a="modo" data-v="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
+    if (f.modo === 'semanal' || f.modo === 'personalizado') nt += '<small class="oa-et">' + (f.modo === 'semanal' ? 'Día' : 'Días') + '</small><div class="oa-dias">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (l, i) { return '<button type="button" class="' + (f.dias.indexOf(i + 1) >= 0 ? 'on' : '') + '" data-a="diaN" data-v="' + (i + 1) + '">' + l + '</button>'; }).join('') + '</div>';
+    if (f.modo !== 'una_vez') {
+      var fijas = ['08:00', '13:00', '19:00', '21:00'], pers = fijas.indexOf(f.horaN) < 0;
+      nt += '<small class="oa-et">Hora</small>' + segA('horaN', fijas, f.horaN) + '<button type="button" class="oa-perso' + (pers ? ' on' : '') + '" data-a="horaN">' + ic('reloj') + (pers ? f.horaN : 'Personalizar') + '<input type="time" id="oaHoraN" value="' + f.horaN + '" tabindex="-1"></button>';
+    }
+    h += bloqueA('Notificarme', nt);
+    h += bloqueA('Notas', '<label class="oa-libreta"><textarea data-af="libres" rows="4" placeholder="Toca para escribir tus notas…">' + esc(f.libres) + '</textarea></label>');
+    h += bloqueA('Color en el calendario', '<div class="oa-colores">' + LISTA_COL.map(function (k) { return '<button type="button" class="' + (f.color === k ? 'on' : '') + '" data-a="color" data-v="' + k + '" style="--c:' + COLORES[k] + '" aria-label="' + k + '"><i>' + (f.color === k ? is('check') : '') + '</i></button>'; }).join('') + '</div>');
+    if (f.intento && !valido) h += '<p class="oa-error">' + (!f.fecha ? 'Elige una fecha para guardar' : 'Escribe un título para guardar') + '</p>';
+    return h + '</div></div></div><footer class="oa-pie"><button type="button" data-a="guardar">' + is('check') + 'Guardar asignación</button></footer>';
+  }
+
+  function vistaDetalleA(a) {
+    var sec = secDeA(a), sc = secA(sec), hecha = a.estado === 'Completada';
+    var h = '<div class="oa-dtb"><button type="button" class="oa-ib" data-a="aLista" aria-label="Volver">' + ic('atras') + '</button><span></span><button type="button" class="oa-ib" data-a="editar" aria-label="Editar">' + ic('editar') + '</button><button type="button" class="oa-ib rojo" data-a="borrar" data-id="' + a.id + '" aria-label="Eliminar">' + ic('borrar') + '</button></div>';
+    h += '<div class="oa-sc"><div class="ob-scroll tf-scroll" id="obScroll"><div class="oa-in">';
+    h += '<div class="oa-dcab" style="--c:' + sc[2] + '"><i></i><span>' + ic(a.seccion === 'recordatorio' ? 'bellOn' : ICO_SEC_A[sec]) + '</span><div><b>' + esc(tituloA(a)) + '</b><p><em>' + sc[1] + '</em><em class="' + (hecha ? 'ok' : 'pen') + '">' + (hecha ? 'Hecha' : 'Pendiente') + '</em></p></div></div>';
+    var filas = [['event', 'Fecha', a.fecha ? fechaBonitaA(a.fecha) : 'Sin fecha'], ['reloj', 'Hora', a.hora || 'Sin hora']];
+    (a.det || []).forEach(function (x) { if (x[1]) filas.push([null, x[0], x[1]]); });
+    filas.push(['bellOn', 'Aviso', notifTx(a.notif)]);
+    h += '<div class="oa-dfilas">' + filas.map(function (r) { return '<div class="' + (r[0] ? '' : 'sin') + '">' + (r[0] ? ic(r[0]) : '') + '<small>' + esc(r[1]) + '</small><b>' + esc(r[2]) + '</b></div>'; }).join('') + '</div>';
+    h += '<p class="oa-notas-t">NOTAS</p><label class="oa-libreta"><textarea id="oaNotasD" rows="4" placeholder="Toca para escribir tus notas…">' + esc(a.libres) + '</textarea></label>';
+    h += '</div></div></div><footer class="oa-dpie">' + (hecha ? '' : '<button type="button" class="ok" data-a="hecha">' + is('check') + 'Marcar como hecha</button>') + '<button type="button" class="ed' + (hecha ? ' full' : '') + '" data-a="editar">' + ic('editar') + 'Editar</button></footer>';
+    return h;
+  }
+
+  function dialogoA() {
+    var g = st.asg.dlg; if (!g) return '';
+    var inner = '';
+    if (g.t === 'borrar') { var a = asigPorId(g.id); inner = '<div class="ob-dlg oa-dlg"><h3>¿Eliminar esta asignación?</h3><p>' + esc(tituloA(a)) + '</p><div class="ob-dlg-bt"><button type="button" data-a="cerrarDlg">Cancelar</button><button type="button" class="rojo" data-a="borrarOk">Eliminar</button></div></div>'; }
+    else if (g.t === 'hora') inner = '<div class="ob-dlg oa-dlg"><h3>Hora</h3><input type="time" id="oaHora" value="' + (st.asg.f.hora || '19:00') + '"><div class="ob-dlg-bt"><button type="button" data-a="sinHora">Sin hora</button><span></span><button type="button" data-a="cerrarDlg">Cancelar</button><button type="button" data-a="horaOk">Aceptar</button></div></div>';
+    return '<div class="ob-capa ver oh-capa" data-acapa="1">' + inner + '</div>';
+  }
+
+  function guardarA() {
+    var f = st.asg.f, cod = f.codigo, pide = pideTit(cod);
+    f.intento = true;
+    if (!f.fecha || (pide && !f.titulo.trim())) { pintar(true); var s = raiz.querySelector('#obScroll'); if (s) s.scrollTop = s.scrollHeight; return; }
+    var det = (CAMPOS_P[cod] || []).map(function (c) { return [c[1], (f.det[c[1]] || '').trim()]; });
+    var dias = f.dias.length ? f.dias.slice().sort() : [(deIso(f.fecha).getDay() + 6) % 7 + 1];
+    var a = { id: f.editId || Date.now(), seccion: cod === 'custom_cristiana' ? 'estudio_congregacion' : cod, titulo: pide ? f.titulo.trim() : '', fecha: f.fecha, hora: f.hora, estado: 'Pendiente', color: f.color, dur: f.dur, det: det, libres: f.libres.trim(), notif: { modo: f.modo, dias: f.modo === 'una_vez' || f.modo === 'diario' ? [] : dias, hora: f.horaN } };
+    if (cod === 'custom_cristiana') a.titulo = f.titulo.trim();
+    resumenA(a);
+    if (f.editId) { var v = asigPorId(f.editId); a.estado = v.estado; st.asignaciones = st.asignaciones.map(function (x) { return x.id === a.id ? a : x; }); st.asg.v = 'detalle'; st.asg.id = a.id; toast('Asignación actualizada'); }
+    else { st.asignaciones.push(a); st.asg.v = 'lista'; toast('Asignación guardada'); }
+    st.asg.f = null; pintar(false);
+  }
+
+  function abrirPicker(id) { var i = raiz.querySelector(id); if (!i) return; try { i.showPicker(); } catch (x) { i.focus(); i.click(); } }
+
+  function montarA() {
+    var nav = raiz.querySelector('.ob-nav'); if (nav) nav.classList.toggle('oculta', st.asg.v !== 'lista');
+    var f = st.asg.f;
+    raiz.querySelectorAll('[data-af]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        var k = el.dataset.af;
+        if (k === 'titulo') f.titulo = el.value; else if (k === 'libres') f.libres = el.value; else f.det[k.slice(2)] = el.value;
+      });
+    });
+    var fe = raiz.querySelector('#oaFecha');
+    if (fe) fe.addEventListener('change', function () { if (!fe.value) return; f.fecha = fe.value; pintar(true); if (!f.hora && f.codigo !== 'recordatorio') { st.asg.dlg = { t: 'hora' }; pintar(true); } });
+    var hn = raiz.querySelector('#oaHoraN');
+    if (hn) hn.addEventListener('change', function () { if (hn.value) { f.horaN = hn.value; pintar(true); } });
+    var nd = raiz.querySelector('#oaNotasD');
+    if (nd) nd.addEventListener('change', function () { var a = asigPorId(st.asg.id); a.libres = nd.value.trim(); resumenA(a); toast('Notas guardadas'); });
+  }
+
+  function clicA(e) {
+    var A = st.asg;
+    if (e.target.dataset && e.target.dataset.acapa) { A.dlg = null; pintar(true); return true; }
+    var b = e.target.closest('[data-a]'); if (!b) return false;
+    var a = b.dataset.a, f = A.f, id = +b.dataset.id;
+    if (a === 'escanear') { toast('En la app escaneas la hoja de asignación y el formulario se llena solo'); return true; }
+    if (a === 'nueva') { A.v = 'nueva'; A.pest = 'congregacion'; pintar(false); return true; }
+    if (a === 'aLista') { A.v = 'lista'; A.f = null; pintar(false); return true; }
+    if (a === 'pest') { A.pest = b.dataset.v; pintar(false); return true; }
+    if (a === 'parte') { A.f = formNuevo(b.dataset.v, null); A.v = 'form'; A.volver = 'nueva'; pintar(false); return true; }
+    if (a === 'formVolver') { A.v = A.volver; A.f = null; pintar(false); return true; }
+    if (a === 'abrir') { A.v = 'detalle'; A.id = +b.dataset.id; pintar(false); return true; }
+    if (a === 'borrar') { e.stopPropagation(); A.dlg = { t: 'borrar', id: id }; }
+    else if (a === 'borrarOk') { var tb = tituloA(asigPorId(A.dlg.id)); st.asignaciones = st.asignaciones.filter(function (x) { return x.id !== A.dlg.id; }); A.dlg = null; if (A.v === 'detalle') A.v = 'lista'; toast(tb + ' eliminada'); pintar(false); return true; }
+    else if (a === 'cerrarDlg') A.dlg = null;
+    else if (a === 'editar') { var ae = asigPorId(A.id), cod = NOMBRE_P[ae.seccion] && !(ae.seccion === 'estudio_congregacion' && ae.titulo) ? ae.seccion : 'custom_cristiana'; A.f = formNuevo(cod, ae); if (cod === 'custom_cristiana') A.f.titulo = ae.titulo; A.v = 'form'; A.volver = 'detalle'; pintar(false); return true; }
+    else if (a === 'hecha') { var ah = asigPorId(A.id); ah.estado = 'Completada'; A.v = 'lista'; toast('Marcaste ' + tituloA(ah) + ' como hecha'); pintar(false); return true; }
+    else if (a === 'fecha') { abrirPicker('#oaFecha'); return true; }
+    else if (a === 'hora') A.dlg = { t: 'hora' };
+    else if (a === 'horaOk') { var v = raiz.querySelector('#oaHora').value; f.hora = v || f.hora; A.dlg = null; }
+    else if (a === 'sinHora') { f.hora = null; A.dlg = null; }
+    else if (a === 'seg') { if (b.dataset.k === 'horaN') f.horaN = b.dataset.v; else f.det[b.dataset.k] = b.dataset.v; }
+    else if (a === 'modo') {
+      f.modo = b.dataset.v;
+      var dF = f.fecha ? (deIso(f.fecha).getDay() + 6) % 7 + 1 : (hoy.getDay() + 6) % 7 + 1;
+      if (f.modo === 'semanal') f.dias = [f.dias[0] || dF];
+      if (f.modo === 'personalizado' && !f.dias.length) f.dias = [dF];
+    }
+    else if (a === 'diaN') { var d = +b.dataset.v, ix = f.dias.indexOf(d); if (f.modo === 'semanal') f.dias = [d]; else if (ix >= 0) f.dias.splice(ix, 1); else f.dias.push(d); }
+    else if (a === 'horaN') { abrirPicker('#oaHoraN'); return true; }
+    else if (a === 'color') f.color = b.dataset.v;
+    else if (a === 'guardar') { guardarA(); return true; }
+    else return false;
+    pintar(true);
+    return true;
+  }
+
   var INFO = {
     personas: ['Personas', 'people', '#3B82F6', '', '', ''],
     calendario: ['Calendario', 'cal', '#EC4899', 'Tu mes completo con visitas, asignaciones y horas, en vista de mes, semana o día.', '', ''],
@@ -1638,7 +1873,7 @@
   function cuerpo() {
     var s = st.sobre;
     if (s) { var p = s.id ? persona(s.id) : null; if (s.id && !p) { st.sobre = null; return cuerpo(); } return s.t === 'ficha' ? vistaFicha(p) : s.t === 'libreta' ? vistaLibreta(p) : vistaForm(s.p); }
-    return st.seccion === 'inicio' ? vistaInicio() : st.seccion === 'personas' ? vistaPersonas() : st.seccion === 'calendario' ? vistaCalendario() : st.seccion === 'horas' ? vistaHoras() : st.seccion === 'horario' ? vistaHorario() : vistaPronto(st.seccion);
+    return st.seccion === 'inicio' ? vistaInicio() : st.seccion === 'personas' ? vistaPersonas() : st.seccion === 'calendario' ? vistaCalendario() : st.seccion === 'horas' ? vistaHoras() : st.seccion === 'horario' ? vistaHorario() : st.seccion === 'asignaciones' ? vistaAsig() : vistaPronto(st.seccion);
   }
 
   function pintar(mantener) {
@@ -1650,7 +1885,7 @@
       + '<div class="ob-velo" id="obVelo"></div>'
       + '<div class="ob-pop" id="obPopPrec" style="right:96px;bottom:84px;--org:bottom center">' + opcion('horas', 'schedule', 'Horas', '#10B981') + opcion('horario', 'cal', 'Horario', '#0EA5E9') + '</div>'
       + '<div class="ob-pop" id="obPopMas" style="right:12px;bottom:84px">' + opcion('asignaciones', 'assign', 'Asignaciones', '#F59E0B') + opcion('historial', 'history', 'Historial', '#8B5CF6') + opcion('ajustes', 'settings', 'Ajustes', '#64748B') + '</div>'
-      + '<div class="ob-pop" id="obPopFab" style="right:18px;bottom:170px">' + opcion('nueva', 'personAdd', 'Revisita o curso', '#2563EB') + opcion('asignaciones', 'assign', 'Asignación', '#D97706') + opcion('horas', 'timer', 'Registrar horas', '#059669') + '</div>'
+      + '<div class="ob-pop" id="obPopFab" style="right:18px;bottom:170px">' + opcion('nueva', 'personAdd', 'Revisita o curso', '#2563EB') + opcion('asignaciones-nueva', 'assign', 'Asignación', '#D97706') + opcion('horas', 'timer', 'Registrar horas', '#059669') + '</div>'
       + '<div class="ob-capa" id="obNombre"><div class="ob-dlg"><h3>¿Cómo te llamamos?</h3><input id="obNombreIn" placeholder="Tu nombre" maxlength="30" autocomplete="off"><div class="ob-dlg-bt"><button type="button" data-acc="cerrarCapa">Ahora no</button><button type="button" data-acc="guardarNombre">Guardar</button></div></div></div>'
       + '<div class="ob-capa abajo" id="obAvisos"><div class="ob-sheet"><span class="ob-asa"></span><div class="ob-sheet-cab"><b>Avisos</b><button type="button" data-acc="cerrarCapa">Listo</button></div><div class="ob-sheet-l">' + listaAvisos() + '</div></div></div>';
     if (mantener) {
@@ -1660,6 +1895,7 @@
     if (st.sobre && st.sobre.t === 'form') montarForm(st.sobre.p);
     if (!st.sobre && st.seccion === 'calendario') montarCal();
     if (!st.sobre && (st.seccion === 'horas' || st.seccion === 'horario')) montarH();
+    else if (!st.sobre && st.seccion === 'asignaciones') montarA();
     else { var nv = raiz.querySelector('.ob-nav'); if (nv && st.seccion !== 'calendario') nv.classList.remove('oculta'); }
     var bq = raiz.querySelector('#obBusq');
     if (bq) bq.addEventListener('input', function () { st.busq = bq.value; var pos = bq.selectionStart; pintar(true); var n = raiz.querySelector('#obBusq'); n.focus(); n.setSelectionRange(pos, pos); });
@@ -1700,10 +1936,10 @@
 
   function listaAvisos() {
     var m = st.personas.filter(function (p) { return p.fecha === iso(dia(1)); })[0];
-    var a = st.asignaciones.slice().sort(function (x, y) { return x.fecha.localeCompare(y.fecha); })[0];
+    var a = st.asignaciones.filter(function (x) { return x.fecha >= iso(hoy) && x.estado !== 'Completada'; }).sort(function (x, y) { return x.fecha.localeCompare(y.fecha); })[0];
     var it = [];
     if (m) it.push(['#F4511E', 'people', 'Mañana visitas a ' + m.nombre, m.hora + ' · ' + (m.tipo === 'estudio' ? 'Curso bíblico' : 'Revisita'), 'Hace 2 h', true]);
-    if (a) { var f = deIso(a.fecha); it.push(['#2563EB', 'assign', 'Tienes asignación: ' + PARTES[a.seccion], may(DC[f.getDay()]) + ' ' + f.getDate() + ' ' + MC[f.getMonth()] + ' · ' + a.hora, 'Hoy, 8:00 a. m.', true]); }
+    if (a) { var f = deIso(a.fecha); it.push(['#2563EB', 'assign', 'Tienes asignación: ' + (a.titulo || PARTES[a.seccion]), may(DC[f.getDay()]) + ' ' + f.getDate() + ' ' + MC[f.getMonth()] + (a.hora ? ' · ' + a.hora : ' · Todo el día'), 'Hoy, 8:00 a. m.', true]); }
     it.push(['#16A34A', 'informe', 'No olvides enviar tu informe de ' + ML[(hoy.getMonth() + 11) % 12], 'Ya está listo: tus horas, cursos y revisitas', 'Día 1, 9:00 a. m.', false]);
     return it.map(function (x) { return '<div class="ob-aviso-it' + (x[5] && !st.avisosVistos ? ' nuevo' : '') + '"><span style="--c:' + x[0] + '">' + ic(x[1]) + '</span><div><b>' + esc(x[2]) + '</b><small>' + esc(x[3]) + '</small><em>' + x[4] + '</em></div></div>'; }).join('');
   }
@@ -1737,11 +1973,14 @@
     cerrarPops(); cerrarCapas();
     if (!k) return;
     if (k === 'nueva') { nuevaPersona(null); return; }
+    if (k === 'informe') { ir('horas'); st.prec.msj = null; st.prec.dlg = { t: 'informe' }; pintar(true); try { history.replaceState(history.state, '', '#informe'); } catch (e) {} return; }
+    if (k === 'avisos') { ir('inicio'); var av = raiz.querySelector('#obAvisos'); if (av) av.classList.add('ver'); try { history.replaceState(history.state, '', '#avisos'); } catch (e) {} return; }
+    if (k === 'asignaciones-nueva') { ir('asignaciones'); st.asg.v = 'nueva'; st.asg.pest = 'congregacion'; pintar(false); return; }
     if (k === 'calendario-semana') { st.cal.vista = 'semana'; st.cal.fecha = new Date(hoy); st.cal.celda = null; k = 'calendario'; }
     if (k.indexOf('personas-') === 0) { st.filtro = k.split('-')[1] === 'cursos' ? 'cursos' : 'revisitas'; k = 'personas'; }
     else if (k === 'personas' && st.seccion !== 'personas') { st.filtro = 'todos'; st.busq = ''; st.buscando = false; }
     st.sobre = null;
-    if (k !== st.seccion) { st.prec.dlg = null; st.hor.ed = null; st.hor.pleno = false; st.hor.scrollIni = false; if (k === 'horas') st.prec.ym = primerDia(hoy); }
+    if (k !== st.seccion) { st.prec.dlg = null; st.hor.ed = null; st.hor.pleno = false; st.hor.scrollIni = false; if (k === 'horas') st.prec.ym = primerDia(hoy); st.asg.v = 'lista'; st.asg.f = null; st.asg.dlg = null; }
     st.seccion = k;
     if (k === 'inicio') { st.sel = new Date(hoy); st.semana = inicioSemana(hoy); st.expandida = null; st.verMas = false; }
     try { history.replaceState(history.state, '', '#' + k); } catch (e) {}
@@ -1751,6 +1990,7 @@
   raiz.addEventListener('click', function (e) {
     if (movioCarr) { movioCarr = false; e.stopPropagation(); e.preventDefault(); return; }
     if (!st.sobre && (st.seccion === 'horas' || st.seccion === 'horario') && clicH(e)) return;
+    if (!st.sobre && st.seccion === 'asignaciones' && clicA(e)) return;
     if (e.target.classList.contains('ob-capa')) { cerrarCapas(); return; }
     if (e.target.id === 'obVelo') { cerrarPops(); return; }
     if (st.seccion === 'calendario' && !st.sobre) {
@@ -1820,7 +2060,7 @@
 
   new MutationObserver(function () { pintar(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
-  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos' || k === 'calendario-semana'; }
+  function valida(k) { return k === 'inicio' || INFO[k] || k === 'personas-revisitas' || k === 'personas-cursos' || k === 'calendario-semana' || k === 'informe' || k === 'avisos' || k === 'asignaciones-nueva'; }
   var inicial = (location.hash || '').replace('#', '');
   if (valida(inicial)) ir(inicial); else pintar(false);
   window.addEventListener('hashchange', function () { var k = location.hash.replace('#', ''); if (valida(k)) ir(k); });
