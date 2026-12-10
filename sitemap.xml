@@ -2,8 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://orbyday.vercel.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/orby-og.png</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/video/nubi-app.jpg</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/video/orby-tablet-claro.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://orbyday.vercel.app/video/nubi-app.jpg</video:thumbnail_loc>
+      <video:title>Orby en el teléfono</video:title>
+      <video:description>La app Orby funcionando en un teléfono Android: mapa de revisitas y cursos bíblicos.</video:description>
+      <video:content_loc>https://orbyday.vercel.app/video/nubi-app.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://orbyday.vercel.app/video/orby-tablet-claro.jpg</video:thumbnail_loc>
+      <video:title>Orby también en tu tablet</video:title>
+      <video:description>Orby en una tablet Android: tu semana, tus personas y tus horas a la vez, en horizontal y en vertical.</video:description>
+      <video:content_loc>https://orbyday.vercel.app/video/orby-tablet-claro.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/persona</loc>
@@ -20,14 +36,110 @@
     <image:image><image:loc>https://orbyday.vercel.app/img/orby-saluda.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://orbyday.vercel.app/preguntas</loc>
-    <lastmod>2026-12-07</lastmod>
-    <image:image><image:loc>https://orbyday.vercel.app/img/orby-preguntas.png</image:loc></image:image>
-    <image:image><image:loc>https://orbyday.vercel.app/img/orby-saluda.png</image:loc></image:image>
+    <loc>https://orbyday.vercel.app/novedades</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
-    <loc>https://orbyday.vercel.app/novedades</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://orbyday.vercel.app/novedades/noviembre-2026</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/pasar-a-otro-telefono-con-qr</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/octubre-2026</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/mapa-de-tu-ciudad</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/septiembre-2026</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/tus-datos-en-tu-telefono</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/novedades/calendario</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-conectar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/copia-de-seguridad</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/copia-automatica</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/restaurar-copia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/pasar-a-otro-telefono</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/usar-dos-equipos</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-conectar.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/sincronizacion</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/registrar-horas</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/personas-revisitas-cursos</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/calendario</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/territorios-y-mapa</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/avisos</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/borrar-todos-los-datos</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/ayuda/eliminar-una-persona</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://orbyday.vercel.app/preguntas</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/seguridad</loc>
