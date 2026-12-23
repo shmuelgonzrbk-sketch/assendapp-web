@@ -371,7 +371,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   var x = -100, y = -100, ox = -100, oy = -100, vivo = false;
   var activo = 'a,button,summary,label,select,[role="button"],.sa-dia,.hd-atajo,.vd-marco';
   var nativo = 'input,textarea,select,[contenteditable],.maplibregl-canvas,.maplibregl-ctrl,.movil-3d,.movil-3d canvas';
-  var oscuro = '.pie,.ia,.vd-modal,.btn.azul,.btn.play,.hd-btn,.barra';
+  var oscuro = '.ia,.vd-modal,.btn.azul,.btn.play,.hd-btn,.barra';
   function seguir() {
     var k = calma ? 1 : 0.16;
     ox += (x - ox) * k; oy += (y - oy) * k;
