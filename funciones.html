@@ -24,6 +24,7 @@
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=44">
+<link rel="stylesheet" href="/funciones.css?v=1">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
@@ -67,39 +68,108 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
     <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
   </div>
 </header>
-<main id="contenido">
-<section class="cabecera"><div class="ancho"><div><span class="pega">Funciones</span><h1>Todo lo que hace Orby.</h1><p class="lead">Una agenda pensada para el ministerio, para usarla con una mano entre una puerta y otra. Esto es lo que puedes hacer con ella.</p></div><img class="adorno" src="/img/orby-funciones.png?v=1" alt="Orby con su lista de tareas" width="480" height="480" decoding="async"></div></section>
-<section><div class="ancho"><div class="mosaico" data-empujar="10"><article class="tarjeta ancha"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg></span><h3>Personas</h3><p>Nombre, dirección, territorio, teléfono y ubicación de cada persona que visitas. Todo es opcional menos el nombre.</p></article><article class="tarjeta ancha cielo"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-casa"/></svg></span><h3>Revisitas</h3><p>Tema que conversaron, pregunta pendiente, próxima visita y una libreta con notas de cada visita.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg></span><h3>Cursos bíblicos</h3><p>Lleva la lección en la que va cada estudiante y cuántos cursos tienes en el mes.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg></span><h3>Horas</h3><p>Súmalas o réstalas en un toque, o díctalas. Corrige cualquier día y mira cuánto llevas y cuánto te falta.</p></article><article class="tarjeta azul"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-objetivo"/></svg></span><h3>Meta y precursorado</h3><p>Tu meta mensual o semanal según tu tipo de publicador, tu objetivo anual y si vas al día con tu semana.</p></article><article class="tarjeta ancha"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-escaner"/></svg></span><h3>Asignaciones</h3><p>Escanea tu hoja de asignación o agrégala a mano: partes de la reunión, eventos y recordatorios.</p></article><article class="tarjeta ancha arena"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg></span><h3>Calendario</h3><p>Vista de día, semana, mes, año y planificación, con la línea de la hora. Arrastra una visita para cambiarla de día.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Mapa</h3><p>Dónde vive cada persona, con los cursos marcados con estrella. Descarga tu zona para usarlo sin señal.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg></span><h3>Avisos</h3><p>Antes de cada visita y asignación, a la hora que elijas, con su propio sonido. La campana de Inicio los guarda todos.</p></article><article class="tarjeta cielo"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-informe"/></svg></span><h3>Tu informe</h3><p>Se arma solo con tus horas, cursos y revisitas. Lo envías por WhatsApp en un toque.</p></article><article class="tarjeta ancha"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-objetivo"/></svg></span><h3>Mi Horario</h3><p>Marca cuándo vas a salir cada semana y compáralo con lo que ya hiciste.</p></article><article class="tarjeta ancha sol"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg></span><h3>Cambiar de teléfono</h3><p>Pasa todo de tu teléfono de antes al nuevo con un QR. Directo, sin internet, sin cuentas y sin cables.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span><h3>Compartir con QR</h3><p>Muestra el QR de una revisita o un curso y el otro publicador la agrega a su Orby en un toque.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-escaner"/></svg></span><h3>Escanear un QR</h3><p>El botón de escanear en Cursos y Revisitas abre la cámara de tu teléfono y agrega a la persona.</p></article><article class="tarjeta "><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-huella"/></svg></span><h3>PIN o huella</h3><p>Protege la app al abrirla. La huella la verifica Android, la app nunca la ve.</p></article><article class="tarjeta ancha"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg></span><h3>Modo oscuro</h3><p>Para revisar tu agenda de noche sin encandilarte, con un mapa de noche fácil de leer. También eliges el color de la app.</p></article><article class="tarjeta ancha arena"><span class="icono"><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg></span><h3>Copia de seguridad</h3><p>Guarda todo en un archivo y restáuralo cuando quieras.</p></article></div></div></section>
-
-<section class="bloque" style="padding-top:0"><div class="ancho">
-  <div class="texto"><span class="pega cielo">Cambio de teléfono</span><h2 id="telefono-nuevo-pasa-todo-con-un-qr">¿Teléfono nuevo? Pasa todo con un QR.</h2>
-  <p class="lead">Tus personas, visitas, horas, asignaciones, horario y ajustes pasan directo de un teléfono a otro. Sin internet, sin cuentas y sin cables.</p>
-  <ul class="puntos"><li>En el teléfono nuevo: abre Orby, ve a Ajustes, «Pasar a otro teléfono» y toca «Recibir». Aparece un QR</li><li>En el teléfono de antes: mismo lugar, toca «Transferir» y escanea ese QR</li><li>Revisa que los dos muestren el mismo código y toca «Sí, enviar mis datos»</li><li>Se conectan entre ellos por Bluetooth y Wi-Fi directo, cifrado. Tus datos no pasan por ningún servidor</li></ul></div>
-  <div class="dibujo"><div class="tarjeta ficha" role="img" aria-label="Ejemplo de la pantalla para pasar los datos a otro teléfono">
-  <div class="arriba"><span class="avatar" style="background:var(--cielo)"><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg></span><div><h3>Pasar a otro teléfono</h3><span class="sub">Escanea el QR de tu teléfono nuevo</span></div></div>
-  <div class="dato"><svg class="ic" aria-hidden="true"><use href="#i-escaner"/></svg><div><b>Paso 1</b>El teléfono nuevo muestra un QR</div></div>
-  <div class="dato"><svg class="ic" aria-hidden="true"><use href="#i-candado"/></svg><div><b>Paso 2</b>Los dos muestran el mismo código</div></div>
-  <div class="dato"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Paso 3</b>48 personas, 312 visitas y 14 asignaciones llegaron</div></div>
-</div><span class="pega etiqueta-flotante">Sin internet</span></div>
-</div></section>
-<section class="bloque invertido" style="padding-top:0"><div class="ancho">
-  <div class="texto"><span class="pega cielo">Compartir</span><h2 id="pasa-una-persona-con-un-qr">Pasa una persona con un QR.</h2>
-  <p class="lead">Si otro hermano va a seguir una revisita o un curso, compártela en un segundo. Él la escanea y la agrega a su Orby.</p>
-  <ul class="puntos"><li>En la ficha de la persona toca «Compartir»: sale su QR, con la pantalla al máximo de brillo</li><li>El otro toca el botón de escanear en Cursos y Revisitas y le sale «Agregar a mis personas»</li><li>Si no tiene Orby, también lo puede escanear con la cámara</li><li>¿Está lejos? Envíalo por mensaje desde la misma pantalla</li></ul></div>
-  <div class="dibujo"><div class="qr-hoja" aria-label="Así se comparte una persona con un QR en Orby">
-  <div class="qr-cab"><span class="av">R</span><div><b>Rosa Elena Quispe</b><small>Revisita</small></div><span class="x" aria-hidden="true">×</span></div>
-  <a class="qr-marco" href="/" aria-label="Este QR abre el inicio de la web de Orby"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" aria-hidden="true" shape-rendering="crispEdges"><path class="qrline" stroke="#171717" d="M0 0.5h7m4 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h7m-33 1h1m5 0h1m2 0h3m2 0h3m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m3 0h2m1 0h1m4 0h2m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m-22 1h2m1 0h2m2 0h1m3 0h1m2 0h3m4 0h1m4 0h2m-30 1h1m1 0h3m2 0h1m1 0h1m2 0h4m4 0h1m1 0h1m1 0h1m1 0h5m-32 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h3m2 0h1m2 0h3m-33 1h4m1 0h1m3 0h1m2 0h2m1 0h1m2 0h5m2 0h1m1 0h2m1 0h3m-33 1h1m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m4 0h3m-29 1h4m1 0h1m1 0h4m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-32 1h2m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m6 0h1m1 0h1m-28 1h2m4 0h2m5 0h4m1 0h1m3 0h4m2 0h2m-31 1h1m1 0h5m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1m1 0h6m-30 1h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m-33 1h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h1m4 0h1m1 0h2m2 0h4m-33 1h1m1 0h4m4 0h1m1 0h1m3 0h2m1 0h2m2 0h2m1 0h1m2 0h4m-31 1h2m1 0h4m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m-32 1h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m4 0h4m1 0h1m-31 1h1m1 0h1m2 0h3m1 0h3m4 0h4m1 0h1m2 0h1m1 0h4m1 0h2m-33 1h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m-33 1h2m3 0h5m1 0h1m3 0h2m7 0h6m2 0h1m-25 1h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m3 0h2m6 0h5m1 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h2m2 0h1m1 0h7m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h3m-32 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m7 0h5m-33 1h1m5 0h1m2 0h1m1 0h4m1 0h5m1 0h1m3 0h1m3 0h3m-33 1h7m2 0h2m1 0h4m4 0h1m2 0h3m2 0h1m1 0h1"/></svg><span class="centro" aria-hidden="true">R</span></a>
-  <div class="qr-info"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Que lo escanee con Orby</b><p>En Cursos y Revisitas, botón de escanear. Si no tiene Orby, también sirve la cámara del teléfono.</p></div>
-  <div class="qr-botones"><span class="prin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>Enviar por mensaje</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>Copiar</span></div>
-  <p class="qr-pie">Los datos van dentro del QR. No se suben a ningún lado.</p>
-</div></div>
+<main id="contenido" class="fx">
+<section class="fx-hero" aria-labelledby="fx-titulo"><div class="ancho fx-hero-grid">
+  <div class="fx-hero-texto">
+    <p class="fx-pill">Funciones</p>
+    <h1 id="fx-titulo">Todo lo que hace Orby.</h1>
+    <p class="fx-lead">Una agenda pensada para el ministerio, para usarla con una mano entre una puerta y otra. Esto es lo que puedes hacer con ella.</p>
+    <a class="fx-boton" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener">Descargar gratis</a>
+  </div>
+  <div class="fx-hero-vista" aria-hidden="true"><div class="fx-halo"></div><div class="fx-app">
+    <div class="fx-lado"><img src="/icon-192.png" alt="" width="22" height="22"><i class="fx-on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fx-app-cuerpo">
+      <div class="fx-saludo"><div><small>Martes 23 de diciembre</small><b>Buenos días</b></div><span class="fp-num">3 hoy</span></div>
+      <div class="fx-app-grid">
+        <div class="fx-meta"><small>Meta del mes</small><p><b>26 h</b> / 30 h</p><div class="fx-barra"><i></i></div><small>Te faltan 4 h</small></div>
+        <div class="fx-mini"><small>Esta semana</small><div class="fx-barras"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="fx-hoyb" style="height:85%"></i><i style="height:20%"></i><i style="height:10%"></i><i style="height:10%"></i></div></div>
+      </div>
+      <small class="fx-sub">Para hoy</small>
+      <div class="fp-per"><span class="fp-av">AT</span><div><b>Ana Torres</b><small>Curso bíblico · 16:00</small></div><span class="fp-tag">Pendiente</span></div>
+      <div class="fp-per"><span class="fp-av">LR</span><div><b>Luis Ramos</b><small>Revisita · 18:30</small></div><span class="fp-tag fp-gris">Por contactar</span></div>
+    </div>
+  </div></div>
 </div></section>
 
-<section class="bloque invertido" style="padding-top:0"><div class="ancho">
-  <div class="texto"><span class="pega cielo">Mapa</span><h2 id="agrega-a-alguien-desde-la-calle">Agrega a alguien desde la calle.</h2>
-  <p class="lead">Toca un punto del mapa y Orby te muestra la dirección. Desde ahí abres el formulario con la ubicación ya puesta.</p>
-  <ul class="puntos"><li>Arrastra el pin y la dirección se actualiza</li><li>Las personas cercanas se agrupan para que el mapa no se llene</li><li>Abre la ruta en tu app de mapas favorita</li></ul></div>
-  <div class="dibujo"><div class="tarjeta mapa-dibujo" id="mapaDemo"><svg viewBox="0 0 520 400" role="img" aria-label="Ilustración del mapa de Orby con los pines de varias personas, un grupo de tres y un pin para agregar a alguien nuevo">
+<section class="fx-lista" aria-labelledby="fx-lista-titulo"><div class="ancho">
+  <h2 id="fx-lista-titulo" class="fx-centro">Tus visitas, tus horas y tus asignaciones, <br>en un mismo lugar.</h2>
+
+  <article class="fx-fila">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
+      <div class="fp-cab"><b>Cursos y Revisitas</b><span class="fp-num">12</span></div>
+      <div class="fp-chips"><span class="fp-on">Todos 12</span><span>Revisitas 8</span><span>Cursos 4</span><span>Hoy 3</span></div>
+      <div class="fp-per"><span class="fp-av">AT</span><div><b>Ana Torres</b><small>Curso bíblico · Lección 12</small></div><span class="fp-tag fp-verde">Completada</span></div>
+      <div class="fp-per"><span class="fp-av">LR</span><div><b>Luis Ramos</b><small>Revisita · Jr. Las Flores 240</small></div><span class="fp-tag">Pendiente</span></div>
+      <div class="fp-per"><span class="fp-av">CD</span><div><b>Carmen Díaz</b><small>Revisita · Última visita hace 5 días</small></div><span class="fp-tag fp-gris">Por contactar</span></div>
+      <div class="fp-per"><span class="fp-av">JM</span><div><b>Jorge Mendoza</b><small>Curso bíblico · Lección 4</small></div><span class="fp-tag">Pendiente</span></div>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg>Personas</p>
+      <h3>Cada persona, con su historia.</h3>
+      <ul class="fx-items">
+        <li><b>Personas</b>Nombre, dirección, territorio, teléfono y ubicación de cada persona que visitas. Todo es opcional menos el nombre.</li>
+        <li><b>Revisitas</b>Tema que conversaron, pregunta pendiente, próxima visita y una libreta con notas de cada visita.</li>
+        <li><b>Cursos bíblicos</b>Lleva la lección en la que va cada estudiante y cuántos cursos tienes en el mes.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="fx-fila fx-inv">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
+      <div class="fp-cab"><b>Diciembre</b><span class="fp-num">Regular</span></div>
+      <div class="fx-meta fx-meta-g"><p><b>26 h</b> / 30 h</p><div class="fx-barra"><i></i></div><small>Te faltan 4 h · vas al día con tu semana</small></div>
+      <div class="fx-mas"><span>− 1 h</span><b>2 h 30 min</b><span>+ 1 h</span></div>
+      <div class="fp-ev"><i></i><div><b>Informe del mes</b><small>Horas, cursos y revisitas listos para enviar</small></div></div>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg>Horas</p>
+      <h3>Tus horas y tu meta, sin sacar cuentas.</h3>
+      <ul class="fx-items">
+        <li><b>Horas</b>Súmalas o réstalas en un toque, o díctalas. Corrige cualquier día y mira cuánto llevas y cuánto te falta.</li>
+        <li><b>Meta y precursorado</b>Tu meta mensual o semanal según tu tipo de publicador, tu objetivo anual y si vas al día con tu semana.</li>
+        <li><b>Tu informe</b>Se arma solo con tus horas, cursos y revisitas. Lo envías por WhatsApp en un toque.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="fx-fila">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
+      <div class="fp-cab"><b>Diciembre 2026</b><span class="fp-chips fx-vistas"><span>Día</span><span class="fp-on">Semana</span><span>Mes</span></span></div>
+      <div class="fp-semana"><span><small>L</small>21</span><span><small>M</small>22</span><span class="fp-hoy"><small>M</small>23</span><span><small>J</small>24</span><span><small>V</small>25</span><span><small>S</small>26</span><span><small>D</small>27</span></div>
+      <div class="fp-ev"><i></i><div><b>Predicación</b><small>9:00 – 11:00 · En tu horario</small></div></div>
+      <div class="fp-ev fp-ev2"><i></i><div><b>Curso bíblico</b><small>Ana Torres · 16:00</small></div></div>
+      <div class="fp-ev fp-ev3"><i></i><div><b>Revisita</b><small>Luis Ramos · 18:30</small></div></div>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Calendario</p>
+      <h3>Tu semana, siempre a la vista.</h3>
+      <ul class="fx-items">
+        <li><b>Calendario</b>Vista de día, semana, mes, año y planificación, con la línea de la hora. Arrastra una visita para cambiarla de día.</li>
+        <li><b>Mi Horario</b>Marca cuándo vas a salir cada semana y compáralo con lo que ya hiciste.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="fx-fila fx-inv">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
+      <div class="fp-aviso"><img src="/icon-192.png" alt="" width="16" height="16"><div><b>Mañana tienes asignación</b><small>Lectura de la Biblia · 7:00 p. m.</small></div></div>
+      <div class="fp-cab"><b>Próximas asignaciones</b><span class="fp-num">3</span></div>
+      <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>24</span><div><b>Lectura de la Biblia</b><small>7:00 p. m.</small></div><span class="fp-tag">Mañana</span></div>
+      <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>7</span><div><b>Empiece conversaciones</b><small>Ayudante: Rosa · 7:00 p. m.</small></div><span class="fp-tag fp-gris">En 15 días</span></div>
+      <div class="fp-asig"><span class="fp-fecha"><small>Dom</small>17</span><div><b>Discurso</b><small>10:00 a. m.</small></div><span class="fp-tag fp-gris">En 25 días</span></div>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Asignaciones</p>
+      <h3>Prepárate para cada asignación.</h3>
+      <ul class="fx-items">
+        <li><b>Asignaciones</b>Escanea tu hoja de asignación o agrégala a mano: partes de la reunión, eventos y recordatorios.</li>
+        <li><b>Avisos</b>Antes de cada visita y asignación, a la hora que elijas, con su propio sonido. La campana de Inicio los guarda todos.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="fx-fila">
+    <div class="fx-vista fx-vista-mapa"><div class="tarjeta mapa-dibujo" id="mapaDemo"><svg viewBox="0 0 520 400" role="img" aria-label="Ilustración del mapa de Orby con los pines de varias personas, un grupo de tres y un pin para agregar a alguien nuevo">
 <rect width="520" height="400" fill="#E9E5DD"/>
 <path d="M330 250h190v150H300z" fill="#D9E3FF" stroke="#171717" stroke-width="3"/>
 <g fill="none" stroke="#171717" stroke-width="2" opacity=".55"><path d="M360 300q20-14 40 0t40 0 40 0"/><path d="M350 340q20-14 40 0t40 0 40 0"/></g>
@@ -118,12 +188,59 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <g transform="translate(-85,-112)"><rect width="170" height="40" rx="12" fill="#171717"/><text x="85" y="25" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13.5" fill="#fff">Agregar persona aquí</text><path d="M77 39l8 9 8-9z" fill="#171717"/></g></g>
 <g transform="translate(270,290)"><circle r="16" fill="#1C3D8F" opacity=".2"/><circle r="8" fill="#1C3D8F" stroke="#fff" stroke-width="3.5"/></g>
 </svg></div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</p>
+      <h3 id="agrega-a-alguien-desde-la-calle">Agrega a alguien desde la calle.</h3>
+      <p class="fx-p">Dónde vive cada persona, con los cursos marcados con estrella. Toca un punto del mapa y Orby te muestra la dirección; desde ahí abres el formulario con la ubicación ya puesta.</p>
+      <ul class="fx-puntos"><li>Arrastra el pin y la dirección se actualiza</li><li>Las personas cercanas se agrupan para que el mapa no se llene</li><li>Descarga tu zona para usarlo sin señal</li><li>Abre la ruta en tu app de mapas favorita</li></ul>
+    </div>
+  </article>
+
+  <article class="fx-fila fx-inv">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
+      <div class="fp-cab"><b>Pasar a otro teléfono</b><span class="fp-num">QR</span></div>
+      <div class="fx-paso"><span>1</span><div><b>El teléfono nuevo muestra un QR</b><small>Ajustes · Pasar a otro teléfono · Recibir</small></div></div>
+      <div class="fx-paso"><span>2</span><div><b>Los dos muestran el mismo código</b><small>Revisa y toca «Sí, enviar mis datos»</small></div></div>
+      <div class="fx-paso fx-paso-ok"><span>3</span><div><b>Tus datos llegaron</b><small>Personas, visitas, horas y asignaciones</small></div></div>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg>Cambio de teléfono</p>
+      <h3 id="telefono-nuevo-pasa-todo-con-un-qr">¿Teléfono nuevo? Pasa todo con un QR.</h3>
+      <p class="fx-p">Tus personas, visitas, horas, asignaciones, horario y ajustes pasan directo de un teléfono a otro. Sin internet, sin cuentas y sin cables.</p>
+      <ul class="fx-puntos"><li>En el teléfono nuevo: abre Orby, ve a Ajustes, «Pasar a otro teléfono» y toca «Recibir». Aparece un QR</li><li>En el teléfono de antes: mismo lugar, toca «Transferir» y escanea ese QR</li><li>Revisa que los dos muestren el mismo código y toca «Sí, enviar mis datos»</li><li>Se conectan entre ellos por Bluetooth y Wi-Fi directo, cifrado. Tus datos no pasan por ningún servidor</li></ul>
+    </div>
+  </article>
+
+  <article class="fx-fila">
+    <div class="fx-vista" aria-hidden="true"><div class="fp-pant fx-qr">
+      <div class="fp-per"><span class="fp-av">R</span><div><b>Rosa Elena Quispe</b><small>Revisita</small></div></div>
+      <div class="fx-qr-marco"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" aria-hidden="true" shape-rendering="crispEdges"><path class="qrline" stroke="#171717" d="M0 0.5h7m4 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h7m-33 1h1m5 0h1m2 0h3m2 0h3m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m3 0h2m1 0h1m4 0h2m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m-22 1h2m1 0h2m2 0h1m3 0h1m2 0h3m4 0h1m4 0h2m-30 1h1m1 0h3m2 0h1m1 0h1m2 0h4m4 0h1m1 0h1m1 0h1m1 0h5m-32 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h3m2 0h1m2 0h3m-33 1h4m1 0h1m3 0h1m2 0h2m1 0h1m2 0h5m2 0h1m1 0h2m1 0h3m-33 1h1m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m4 0h3m-29 1h4m1 0h1m1 0h4m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-32 1h2m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m6 0h1m1 0h1m-28 1h2m4 0h2m5 0h4m1 0h1m3 0h4m2 0h2m-31 1h1m1 0h5m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1m1 0h6m-30 1h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m-33 1h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h1m4 0h1m1 0h2m2 0h4m-33 1h1m1 0h4m4 0h1m1 0h1m3 0h2m1 0h2m2 0h2m1 0h1m2 0h4m-31 1h2m1 0h4m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m-32 1h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m4 0h4m1 0h1m-31 1h1m1 0h1m2 0h3m1 0h3m4 0h4m1 0h1m2 0h1m1 0h4m1 0h2m-33 1h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m-33 1h2m3 0h5m1 0h1m3 0h2m7 0h6m2 0h1m-25 1h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m3 0h2m6 0h5m1 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h2m2 0h1m1 0h7m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h3m-32 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m7 0h5m-33 1h1m5 0h1m2 0h1m1 0h4m1 0h5m1 0h1m3 0h1m3 0h3m-33 1h7m2 0h2m1 0h4m4 0h1m2 0h3m2 0h1m1 0h1"/></svg></div>
+      <small class="fx-qr-pie">Los datos van dentro del QR. No se suben a ningún lado.</small>
+    </div></div>
+    <div class="fx-texto">
+      <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Compartir</p>
+      <h3 id="pasa-una-persona-con-un-qr">Pasa una persona con un QR.</h3>
+      <p class="fx-p">Si otro hermano va a seguir una revisita o un curso, compártela en un segundo. Él la escanea y la agrega a su Orby.</p>
+      <ul class="fx-puntos"><li>En la ficha de la persona toca «Compartir»: sale su QR, con la pantalla al máximo de brillo</li><li>El otro toca el botón de escanear en Cursos y Revisitas y le sale «Agregar a mis personas»</li><li>Si no tiene Orby, también lo puede escanear con la cámara</li><li>¿Está lejos? Envíalo por mensaje desde la misma pantalla</li></ul>
+    </div>
+  </article>
 </div></section>
-<section class="final"><div class="ancho"><div class="panel">
-  <div><h2 id="una-forma-mas-sencilla-de-organizarte">Una forma más sencilla de organizarte.</h2><p class="lead">Gratis, sin anuncios y sin internet. Descárgala y lleva tu ministerio organizado a todas partes.</p>
-  <div class="acciones"><a class="insignia-play" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener"><img src="/img/google-play.png" alt="Disponible en Google Play" width="646" height="250" loading="lazy" decoding="async"></a></div></div>
-  <img class="orby-final" src="/img/orby-saluda.png?v=1" alt="Orby saludando" width="480" height="480" loading="lazy" decoding="async">
-</div></div></section>
+
+<section class="fx-otras" aria-labelledby="fx-otras-titulo"><div class="ancho">
+  <h2 id="fx-otras-titulo" class="fx-centro">También en Orby</h2>
+  <ul class="fx-grid">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-escaner"/></svg><b>Escanear un QR</b><p>El botón de escanear en Cursos y Revisitas abre la cámara de tu teléfono y agrega a la persona.</p></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-huella"/></svg><b>PIN o huella</b><p>Protege la app al abrirla. La huella la verifica Android, la app nunca la ve.</p></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg><b>Modo oscuro</b><p>Para revisar tu agenda de noche sin encandilarte, con un mapa de noche fácil de leer. También eliges el color de la app.</p></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg><b>Copia de seguridad</b><p>Guarda todo en un archivo y restáuralo cuando quieras.</p></li>
+  </ul>
+</div></section>
+
+<section class="fx-final" aria-labelledby="una-forma-mas-sencilla-de-organizarte"><div class="ancho">
+  <h2 id="una-forma-mas-sencilla-de-organizarte">Una forma más sencilla de organizarte.</h2>
+  <p class="fx-lead">Gratis, sin anuncios y sin internet. Descárgala y lleva tu ministerio organizado a todas partes.</p>
+  <a class="insignia-play" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener"><img src="/img/google-play.png" alt="Disponible en Google Play" width="646" height="250" loading="lazy" decoding="async"></a>
+</div></section>
 </main>
 <footer class="pie">
   <div class="ancho">
