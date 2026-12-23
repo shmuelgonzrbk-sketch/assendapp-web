@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/ayuda-boton.css?v=1">
 <link rel="stylesheet" href="/persona.css?v=11">
 <link rel="stylesheet" href="/tablet3d.css?v=2">
-<link rel="stylesheet" href="/inicio.css?v=1">
+<link rel="stylesheet" href="/inicio.css?v=2">
 <style id="t3-fondo-css">
 .t3{position:relative;isolation:isolate}
 .t3,.t3:focus,.t3:focus-visible,.t3:active{outline:none!important;border-color:transparent!important;box-shadow:none!important;background-color:transparent!important}
@@ -185,11 +185,73 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <section class="intro-mod"><div class="ancho">
   <div><span class="pega">Funciones</span><h2 id="todo-lo-que-necesitas-en-un-solo-lugar">Diseñado para organizar cada aspecto de tu ministerio.</h2>
   <p class="lead">Registra tus revisitas y cursos bíblicos, consulta tus notas y programa tus próximas actividades. Mantén tus horas organizadas y lleva un seguimiento claro de tu actividad mensual.</p></div>
-  <ul class="pegatinas" aria-label="Lo que puedes organizar">
-    <li class="peg-link"><a href="/app#personas"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg>Personas</a></li><li class="peg-link"><a href="/app#personas-revisitas"><svg class="ic" aria-hidden="true"><use href="#i-casa"/></svg>Revisitas</a></li><li class="peg-link"><a href="/app#personas-cursos"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Cursos bíblicos</a></li><li class="peg-link"><a href="/app#horas"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg>Horas</a></li><li><a href="/app#asignaciones"><svg class="ic" aria-hidden="true"><use href="#i-escaner"/></svg>Asignaciones</a></li>
-    <li><a href="/app#calendario"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Calendario</a></li><li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</li><li><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Avisos</li><li><a href="/app#informe"><svg class="ic" aria-hidden="true"><use href="#i-informe"/></svg>Informe</a></li><li><a href="/app#horario"><svg class="ic" aria-hidden="true"><use href="#i-objetivo"/></svg>Mi Horario</a></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg>Cambiar de teléfono</li><li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Compartir con QR</li><li><svg class="ic" aria-hidden="true"><use href="#i-sinred"/></svg>Sin internet</li><li><svg class="ic" aria-hidden="true"><use href="#i-huella"/></svg>PIN o huella</li><li class="peg-link peg-tema" role="button" tabindex="0" aria-label="Cambiar entre modo claro y oscuro"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg>Modo oscuro</li><li><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg>Copia de seguridad</li>
-  </ul>
+  <div class="fn-grid">
+    <article class="fn-card">
+      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
+        <div class="fn-app-cab"><b>Revisitas</b><span class="fn-cuenta">12</span></div>
+        <div class="fn-fila"><span class="fn-av">A</span><span class="fn-txt"><b>Ana Lucía Vargas</b><small>Jr. Bolívar 812</small></span><span class="fn-chip fn-chip-verde">Interesada</span></div>
+        <div class="fn-fila"><span class="fn-av">R</span><span class="fn-txt"><b>Rosa Mendoza</b><small>Próxima visita: jueves</small></span><span class="fn-chip">Por contactar</span></div>
+        <div class="fn-fila"><span class="fn-av">P</span><span class="fn-txt"><b>Pedro Castillo</b><small>Última visita: ayer</small></span><span class="fn-chip">Revisita</span></div>
+      </div></div>
+      <div class="fn-cuerpo"><h3><a href="/app#personas-revisitas">Personas y revisitas</a></h3><p>Guarda cada contacto con sus notas, su historial y la fecha de la próxima visita.</p></div>
+    </article>
+    <article class="fn-card">
+      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
+        <div class="fn-app-cab"><span class="fn-av">A</span><span class="fn-txt"><b>Ana Lucía Vargas</b><small>Curso bíblico · Sábado 11:00</small></span></div>
+        <div class="fn-dato"><small>Progreso</small><b>Lección 27</b></div>
+        <div class="fn-barra"><i style="width:68%"></i></div>
+        <div class="fn-dato"><small>Tema</small><b>La esperanza de la resurrección</b></div>
+        <div class="fn-pie"><span class="fn-chip fn-chip-verde">Completada</span><span class="fn-chip">Próxima: sábado</span></div>
+      </div></div>
+      <div class="fn-cuerpo"><h3><a href="/app#personas-cursos">Cursos bíblicos</a></h3><p>Sigue el avance de cada estudiante, lección por lección, y anota lo que conversaron.</p></div>
+    </article>
+    <article class="fn-card">
+      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
+        <div class="fn-app-cab"><b>Este mes</b><span class="fn-chip">Regular</span></div>
+        <p class="fn-cifra"><b>32</b><span>h</span><small>de 50 h</small></p>
+        <div class="fn-barra"><i style="width:64%"></i></div>
+        <div class="fn-barras"><i style="height:40%"></i><i style="height:72%"></i><i style="height:30%"></i><i style="height:88%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:20%"></i></div>
+        <div class="fn-dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      </div></div>
+      <div class="fn-cuerpo"><h3><a href="/app#horas">Horas</a></h3><p>Suma el tiempo de cada día y mira cuánto te falta para tu meta del mes.</p></div>
+    </article>
+    <article class="fn-card">
+      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
+        <div class="fn-aviso"><span class="fn-aviso-ico"></span><span class="fn-txt"><b>Mañana tienes asignación</b><small>Lectura de la Biblia · 7:00 p. m.</small></span></div>
+        <div class="fn-app-cab"><b>Próximas asignaciones</b><span class="fn-cuenta">3</span></div>
+        <div class="fn-fila"><span class="fn-fecha"><small>Jue</small>12</span><span class="fn-txt"><b>Lectura de la Biblia</b><small>7:00 p. m.</small></span></div>
+        <div class="fn-fila"><span class="fn-fecha"><small>Jue</small>26</span><span class="fn-txt"><b>Empiece conversaciones</b><small>Ayudante: Pedro</small></span></div>
+      </div></div>
+      <div class="fn-cuerpo"><h3><a href="/app#asignaciones">Asignaciones</a></h3><p>Anota tus partes de la reunión y recibe un aviso antes de cada una.</p></div>
+    </article>
+    <article class="fn-card">
+      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
+        <div class="fn-app-cab"><b>Semana</b><span class="fn-chip">Hoy</span></div>
+        <div class="fn-semana"><span><small>L</small>15</span><span><small>M</small>16</span><span class="fn-hoy"><small>M</small>17</span><span><small>J</small>18</span><span><small>V</small>19</span><span><small>S</small>20</span><span><small>D</small>21</span></div>
+        <div class="fn-ev"><i class="fn-c1"></i><span class="fn-txt"><b>Curso con Ana</b><small>11:00 a. m.</small></span></div>
+        <div class="fn-ev"><i class="fn-c2"></i><span class="fn-txt"><b>Predicación</b><small>4:00 a 6:00 p. m.</small></span></div>
+        <div class="fn-ev"><i class="fn-c3"></i><span class="fn-txt"><b>Revisita con Rosa</b><small>6:30 p. m.</small></span></div>
+      </div></div>
+      <div class="fn-cuerpo"><h3><a href="/app#calendario">Calendario y Mi horario</a></h3><p>Ve tus visitas, cursos y salidas de la semana en un solo lugar, cada uno con su color.</p></div>
+    </article>
+    <article class="fn-card">
+      <div class="fn-vista fn-vista-mapa" aria-hidden="true"><svg class="fn-mapa" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="m-fondo" width="400" height="300"/><path class="m-zona" d="M250 190h150v110H230z"/><path class="m-parque" d="M30 30h110v70H30z"/><path class="m-calle" d="M-10 130H410M160-10v320M-10 250c110-14 150-44 170-60s90-34 250-26M290-10l-40 140"/><path class="m-ruta" d="M70 130c50 0 60-40 90-48s70 10 90 48"/><g class="m-pin" transform="translate(70 128)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">A</text></g><g class="m-pin" transform="translate(250 128)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">R</text></g><g class="m-pin m-pin-claro" transform="translate(160 84)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">P</text></g><g class="m-yo" transform="translate(205 215)"><circle r="14"/><circle r="6"/></g></svg></div>
+      <div class="fn-cuerpo"><h3>Mapa</h3><p>Ubica a tus contactos y organiza tus recorridos por zonas, incluso sin internet.</p></div>
+    </article>
+  </div>
+  <div class="fn-mas">
+    <h3 class="fn-mas-tit">También en Orby</h3>
+    <ul class="fn-lista" aria-label="Más funciones de Orby">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Avisos</li>
+      <li><a href="/app#informe"><svg class="ic" aria-hidden="true"><use href="#i-informe"/></svg>Informe del mes</a></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg>Cambiar de teléfono</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Compartir con QR</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-sinred"/></svg>Sin internet</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-huella"/></svg>PIN o huella</li>
+      <li class="peg-tema" role="button" tabindex="0" aria-label="Cambiar entre modo claro y oscuro"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg>Modo oscuro</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg>Copia de seguridad</li>
+    </ul>
+  </div>
 </div></section>
 
 <div class="secciones-ocultas" hidden style="display:none">
