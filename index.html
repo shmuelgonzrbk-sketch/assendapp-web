@@ -24,11 +24,11 @@
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=42">
+<link rel="stylesheet" href="/styles.css?v=43">
 <link rel="stylesheet" href="/ayuda-boton.css?v=1">
 <link rel="stylesheet" href="/persona.css?v=11">
 <link rel="stylesheet" href="/tablet3d.css?v=2">
-<link rel="stylesheet" href="/inicio.css?v=23">
+<link rel="stylesheet" href="/inicio.css?v=24">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
@@ -154,14 +154,47 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <section class="cf" aria-labelledby="cf-titulo">
   <div class="ancho">
     <div class="cf-cab">
-      <p class="fl-chip">Orby en números</p>
-      <h2 id="cf-titulo">Todo lo que necesitas, <br>nada que sobre.</h2>
+      <p class="fl-chip">Funciones principales</p>
+      <h2 id="cf-titulo">Lo que más usarás, <br>bien resuelto.</h2>
+      <p class="cf-sub">Planifica tu semana, prepárate para tus asignaciones y da seguimiento a cada persona que visitas.</p>
     </div>
-    <ul class="cf-cifras">
-      <li><b>S/ 0</b><h3>Gratis</h3><p>Descárgala desde Google Play sin costo.</p></li>
-      <li><b>0</b><h3>Anuncios</h3><p>Nada interrumpe mientras registras una visita o revisas tu semana.</p></li>
-      <li><b>0</b><h3>Cuentas</h3><p>No necesitas registrarte ni dar tu correo para empezar.</p></li>
-      <li><b>10</b><h3>Funciones</h3><p>Revisitas, cursos, horas, calendario, mapa y más, en una sola app.</p></li>
+    <ul class="fp">
+      <li class="fp-card">
+        <div class="fp-vista" aria-hidden="true"><div class="fp-pant">
+          <div class="fp-cab"><b>Diciembre 2026</b><span class="fp-flechas"><i></i><i></i></span></div>
+          <div class="fp-semana"><span><small>L</small>21</span><span><small>M</small>22</span><span class="fp-hoy"><small>M</small>23</span><span><small>J</small>24</span><span><small>V</small>25</span><span><small>S</small>26</span><span><small>D</small>27</span></div>
+          <div class="fp-ev"><i></i><div><b>Predicación</b><small>9:00 – 11:00</small></div></div>
+          <div class="fp-ev fp-ev2"><i></i><div><b>Curso bíblico</b><small>Ana Torres · 16:00</small></div></div>
+          <div class="fp-ev fp-ev3"><i></i><div><b>Revisita</b><small>Luis Ramos · 18:30</small></div></div>
+        </div></div>
+        <p class="fp-etq">Calendario</p>
+        <h3>Tu semana de un vistazo</h3>
+        <p>Consulta tus actividades de cada día y registra lo que hiciste desde el mismo calendario.</p>
+      </li>
+      <li class="fp-card">
+        <div class="fp-vista" aria-hidden="true"><div class="fp-pant">
+          <div class="fp-aviso"><img src="/icon-192.png" alt="" width="16" height="16"><div><b>Mañana tienes asignación</b><small>Lectura de la Biblia · 7:00 p. m.</small></div></div>
+          <div class="fp-cab"><b>Próximas asignaciones</b><span class="fp-num">3</span></div>
+          <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>24</span><div><b>Lectura de la Biblia</b><small>7:00 p. m.</small></div><span class="fp-tag">Mañana</span></div>
+          <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>7</span><div><b>Empiece conversaciones</b><small>Ayudante: Rosa · 7:00 p. m.</small></div><span class="fp-tag fp-gris">En 15 días</span></div>
+          <div class="fp-asig"><span class="fp-fecha"><small>Dom</small>17</span><div><b>Discurso</b><small>10:00 a. m.</small></div><span class="fp-tag fp-gris">En 25 días</span></div>
+        </div></div>
+        <p class="fp-etq">Asignaciones</p>
+        <h3>Prepárate a tiempo</h3>
+        <p>Anota cada asignación con su fecha y recibe un aviso antes de que llegue.</p>
+      </li>
+      <li class="fp-card">
+        <div class="fp-vista" aria-hidden="true"><div class="fp-pant">
+          <div class="fp-cab"><b>Cursos y Revisitas</b><span class="fp-num">12</span></div>
+          <div class="fp-chips"><span class="fp-on">Todos 12</span><span>Revisitas 8</span><span>Cursos 4</span></div>
+          <div class="fp-per"><span class="fp-av">AT</span><div><b>Ana Torres</b><small>Curso bíblico</small></div><span class="fp-tag fp-verde">Completada</span></div>
+          <div class="fp-per"><span class="fp-av">LR</span><div><b>Luis Ramos</b><small>Revisita</small></div><span class="fp-tag">Pendiente</span></div>
+          <div class="fp-per"><span class="fp-av">CD</span><div><b>Carmen Díaz</b><small>Revisita</small></div><span class="fp-tag fp-gris">Por contactar</span></div>
+        </div></div>
+        <p class="fp-etq">Revisitas</p>
+        <h3>Gestión de revisitas</h3>
+        <p>Guarda cada visita, su estado y la próxima fecha, y ve rápido a quién te toca visitar.</p>
+      </li>
     </ul>
   </div>
   <div class="cf-final">
@@ -196,198 +229,6 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   <div class="vd-falta" hidden><img src="/img/orby-como-funciona.png" alt="" width="160" height="160"><b>El video completo llega muy pronto</b><span>Mientras tanto, mira todo lo que hace Orby.</span><a class="btn" href="/funciones">Ver funciones</a></div>
 </dialog>
 
-<section class="ben" id="funciones" aria-labelledby="todo-lo-que-necesitas-en-un-solo-lugar"><div class="ancho">
-  <div class="cab">
-    <p class="ceja">Funciones</p>
-    <h2 id="todo-lo-que-necesitas-en-un-solo-lugar">Todo tu ministerio, en una sola app.</h2>
-    <p class="lead">Cuatro herramientas que trabajan juntas para que dediques menos tiempo a organizarte.</p>
-  </div>
-  <div class="fn-grid">
-    <article class="fn-card">
-      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
-        <div class="fn-app-cab"><b>Revisitas</b><span class="fn-cuenta">12</span></div>
-        <div class="fn-fila"><span class="fn-av">A</span><span class="fn-txt"><b>Ana Lucía Vargas</b><small>Curso bíblico · Lección 27</small></span><span class="fn-chip fn-chip-verde">Estudio</span></div>
-        <div class="fn-fila"><span class="fn-av">R</span><span class="fn-txt"><b>Rosa Mendoza</b><small>Próxima visita: jueves</small></span><span class="fn-chip">Por contactar</span></div>
-        <div class="fn-fila"><span class="fn-av">P</span><span class="fn-txt"><b>Pedro Castillo</b><small>Última visita: ayer</small></span><span class="fn-chip">Revisita</span></div>
-      </div></div>
-      <div class="fn-cuerpo"><h3><a href="/app#personas">Personas</a></h3><p>Mantén tus revisitas y cursos bíblicos organizados.</p></div>
-    </article>
-    <article class="fn-card">
-      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
-        <div class="fn-app-cab"><b>Diciembre</b><span class="fn-chip">Hoy</span></div>
-        <div class="fn-semana"><span><small>L</small>14</span><span><small>M</small>15</span><span class="fn-hoy"><small>M</small>16</span><span><small>J</small>17</span><span><small>V</small>18</span><span><small>S</small>19</span><span><small>D</small>20</span></div>
-        <div class="fn-ev"><i class="fn-c1"></i><span class="fn-txt"><b>Curso con Ana Lucía</b><small>11:00 a. m.</small></span></div>
-        <div class="fn-ev"><i class="fn-c2"></i><span class="fn-txt"><b>Predicación</b><small>4:00 a 6:00 p. m.</small></span></div>
-        <div class="fn-ev"><i class="fn-c3"></i><span class="fn-txt"><b>Revisita con Rosa</b><small>6:30 p. m.</small></span></div>
-      </div></div>
-      <div class="fn-cuerpo"><h3><a href="/app#calendario">Agenda</a></h3><p>Organiza tus actividades, tu horario y tus asignaciones.</p></div>
-    </article>
-    <article class="fn-card">
-      <div class="fn-vista" aria-hidden="true"><div class="fn-app">
-        <div class="fn-app-cab"><b>Este mes</b><span class="fn-chip">Regular</span></div>
-        <p class="fn-cifra"><b>32</b><span>h</span><small>de 50 h</small></p>
-        <div class="fn-barra"><i style="width:64%"></i></div>
-        <div class="fn-barras"><i style="height:40%"></i><i style="height:72%"></i><i style="height:30%"></i><i style="height:88%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:20%"></i></div>
-        <div class="fn-dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-      </div></div>
-      <div class="fn-cuerpo"><h3><a href="/app#horas">Horas</a></h3><p>Registra tu actividad y consulta tus objetivos.</p></div>
-    </article>
-    <article class="fn-card">
-      <div class="fn-vista fn-vista-mapa" aria-hidden="true"><svg class="fn-mapa" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect class="m-fondo" width="400" height="300"/><path class="m-zona" d="M250 190h150v110H230z"/><path class="m-parque" d="M30 30h110v70H30z"/><path class="m-calle" d="M-10 130H410M160-10v320M-10 250c110-14 150-44 170-60s90-34 250-26M290-10l-40 140"/><path class="m-ruta" d="M70 130c50 0 60-40 90-48s70 10 90 48"/><g class="m-pin" transform="translate(70 128)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">A</text></g><g class="m-pin" transform="translate(250 128)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">R</text></g><g class="m-pin m-pin-claro" transform="translate(160 84)"><path d="M0 0c-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/><text y="-21">P</text></g><g class="m-yo" transform="translate(205 215)"><circle r="14"/><circle r="6"/></g></svg></div>
-      <div class="fn-cuerpo"><h3 id="tus-revisitas-mejor-organizadas">Mapa</h3><p>Consulta dónde viven tus contactos y organiza tus visitas.</p></div>
-    </article>
-  </div>
-</div></section>
-
-<section class="priv" id="privacidad" aria-labelledby="tu-informacion-merece-respeto"><div class="ancho priv-grid">
-  <div class="priv-texto">
-    <p class="ceja">Privacidad</p>
-    <h2 id="tu-informacion-merece-respeto">Tu información es tuya.</h2>
-    <p class="lead">Orby está hecho para que tus datos se queden en tu teléfono: sin cuentas, sin servidores que los guarden y con el control siempre en tus manos.</p>
-    <div class="priv-acciones"><a class="in-btn in-btn-prin" href="/privacidad">Leer la política de privacidad</a><a class="in-btn in-btn-sec" href="/seguridad">Cómo protegemos tus datos</a></div>
-  </div>
-  <ul class="priv-hechos">
-    <li><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg><b>Sin registros</b><span>No necesitas crear una cuenta ni dar datos personales para usar la aplicación.</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-candado"/></svg><b>Todo en tu teléfono</b><span>Tus contactos, notas, horas e informes se guardan en tu dispositivo.</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-ojo"/></svg><b>Sin anuncios</b><span>Usa la aplicación sin publicidad ni seguimiento de tu actividad.</span></li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-basura"/></svg><b>Tú decides</b><span>Puedes exportar una copia de tus datos o borrarlos cuando quieras.</span></li>
-  </ul>
-</div></section>
-
-<section class="det" aria-label="Funciones en detalle"><div class="ancho">
-  <div class="det-fila">
-    <div class="det-texto">
-      <p class="ceja">Personas</p>
-      <h2 id="cada-persona-con-su-historia">Cada conversación tiene su historia.</h2>
-      <p class="lead">Registra tus revisitas, añade notas y consulta el progreso de tus cursos bíblicos.</p>
-      <ul class="det-puntos"><li>Llama, escribe por WhatsApp o ve cómo llegar con un toque.</li><li>Recibe un recordatorio antes de cada visita.</li><li>Comparte un contacto con otro publicador mediante un código QR.</li></ul>
-      <a class="det-enlace" href="/app#personas">Más sobre personas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="det-visual"><div class="dibujo"><div class="ficha-app" id="fichaApp">
-  <button class="fa-cab" type="button" aria-expanded="true" aria-controls="faCuerpo">
-    <span class="fa-avatar">A</span>
-    <span class="fa-nombre"><b>Ana Lucía Vargas</b><small>Curso bíblico · 11:00</small></span>
-    <span class="fa-chip">Regular</span>
-    <svg class="fa-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-  </button>
-  <div class="fa-cuerpo" id="faCuerpo"><div>
-    <dl class="fa-datos">
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Tema</dt><dd>La esperanza de la resurrección</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h11M11 7h5M11 11h5"/></svg>Publicación</dt><dd>Video: ¿Por qué estudiar la Biblia?</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Progreso</dt><dd>Lección 27</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dirección</dt><dd>Jr. Bolívar 812, Huamachuco</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Última nota</dt><dd>Le gustó mucho el tema. Quedamos en leer juntos el siguiente párrafo.</dd></div>
-    </dl>
-    <p class="fa-aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 9.5-4.9M18 11v5l2 2H8M10 21h4M3 3l18 18"/></svg>Sin aviso</p>
-    <div class="fa-botones">
-      <span class="fa-b verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="currentColor" stroke="none"/></svg>Llamar</span>
-      <span class="fa-b azulito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor" stroke="none"/><path d="M9 14v-2a2 2 0 0 1 2-2h4M13 8l2 2-2 2" stroke="#fff"/></svg>Cómo llegar</span>
-      <span class="fa-b lila"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor" stroke="none"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z" fill="currentColor" stroke="none"/></svg>Ver ficha</span>
-    </div>
-  </div></div>
-</div></div></div>
-  </div>
-  <div class="det-fila det-inv">
-    <div class="det-texto">
-      <p class="ceja">Calendario</p>
-      <h2 id="una-vision-mas-clara-de-tu-semana">Tu semana, siempre bajo control.</h2>
-      <p class="lead">Consulta tus actividades y organiza tus próximos días desde un mismo calendario.</p>
-      <ul class="det-puntos"><li>Cada tipo de actividad tiene su color.</li><li>Mi horario repite tus salidas cada semana.</li><li>Míralo por día, semana, mes o año.</li></ul>
-      <a class="det-enlace" href="/app#calendario">Más sobre el calendario<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="det-visual"><div class="dibujo"><div class="cal-demo" id="calDemo" aria-label="Ejemplo interactivo del calendario de Orby"></div><div class="semana-app" id="semanaApp">
-  <div class="sa-cab"><b>Semana</b><span class="sa-ver">Ver todo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></div>
-  <div class="sa-rango"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="saRango">Esta semana</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="sa-hoy">Hoy</span></div>
-  <div class="sa-dias" id="saDias" role="tablist" aria-label="Días de esta semana"></div>
-  <div class="sa-tit"><b id="saTitulo">Actividades de hoy</b><span id="saCuenta">0</span></div>
-  <div class="sa-lista" id="saLista" role="tabpanel" aria-live="polite"></div>
-</div></div></div>
-  </div>
-  <div class="det-fila">
-    <div class="det-texto">
-      <p class="ceja">Horas</p>
-      <h2 id="tus-horas-sin-sacar-cuentas">Lleva un seguimiento de tu actividad.</h2>
-      <p class="lead">Registra tus horas, consulta tus objetivos y prepara tu informe del mes.</p>
-      <ul class="det-puntos"><li>Meta mensual o semanal según tu tipo de publicador.</li><li>Informe listo para compartir por WhatsApp.</li><li>Compara tu horario con las horas que hiciste.</li></ul>
-      <a class="det-enlace" href="/app#horas">Más sobre las horas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="det-visual"><div class="dibujo"><div class="horas-demo" id="horasDemo">
-  <div class="hd-card">
-    <div class="hd-cab"><span class="hd-mes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="hdMes">Este mes</span></span><span class="hd-pill">Regular</span></div>
-    <p class="hd-cifra"><b id="hdTotal">0</b><span>h</span><small>de 50 h</small></p>
-    <div class="hd-barra"><i id="hdBarra"></i></div>
-    <p class="hd-falta" id="hdFalta">Te faltan 50 h</p>
-    <div class="hd-semana" id="hdSemana" aria-live="polite">
-      <svg class="aro" viewBox="0 0 44 44" aria-hidden="true"><circle class="f" cx="22" cy="22" r="17"/><circle class="l" id="hdAro" cx="22" cy="22" r="17" pathLength="1"/></svg>
-      <div><b id="hdSemTit">Tu semana</b><small id="hdSemSub">Llevas 0 h esta semana</small></div>
-    </div>
-  </div>
-  <div class="hd-card">
-    <div class="hd-reg-cab"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Registro diario</b><span class="hd-fecha" id="hdFecha">Hoy</span></div>
-    <div class="hd-hoy">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div class="t"><small>Hoy llevas</small><b id="hdHoy" aria-live="polite">0 min</b></div>
-      <button class="hd-btn" id="hdMenos" type="button" aria-label="Quitar 30 minutos"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
-      <button class="hd-btn solido" id="hdMas" type="button" aria-label="Sumar 30 minutos"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
-    </div>
-    <div class="hd-atajos"><button class="hd-atajo" type="button" data-sumar="1">+1 h</button><button class="hd-atajo" type="button" data-sumar="2">+2 h</button><button class="hd-atajo" type="button" data-sumar="3">+3 h</button></div>
-    <p class="hd-nota">Pruébalo: se guarda solo en este navegador.</p>
-  </div>
-</div></div></div>
-  </div>
-  <div class="det-fila det-inv">
-    <div class="det-texto">
-      <p class="ceja">Asignaciones</p>
-      <h2 id="tu-hoja-de-asignacion-en-una-foto">Prepárate a tiempo para cada asignación.</h2>
-      <p class="lead">Anota tus partes de la reunión y recibe un aviso antes de cada una.</p>
-      <ul class="det-puntos"><li>Guarda la parte, el ayudante, la fecha y la hora.</li><li>Te avisa un día antes y una hora antes.</li><li>Agrega eventos y recordatorios a mano.</li></ul>
-      <a class="det-enlace" href="/app#asignaciones">Más sobre las asignaciones<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="det-visual"><div class="dibujo"><div class="asig-demo" role="img" aria-label="Orby muestra tus próximas asignaciones y te avisa un día antes">
-   <div class="asig-noti"><div class="asig-noti-cab"><img src="/icon-192.png" alt="" width="18" height="18"><b>Orby</b><span>· 9:00</span></div><b>Mañana tienes asignación</b><p>Lectura de la Biblia · 7:00 p. m.</p></div>
-   <div class="asig-card">
-    <div class="asig-cab"><b>Próximas asignaciones</b><span>3</span></div>
-    <ul>
-     <li class="pronto"><span class="asig-fecha"><small>Jue</small>12</span><div><b>Lectura de la Biblia</b><small>Nov · 7:00 p. m.</small></div><span class="asig-tag">Mañana</span></li>
-     <li><span class="asig-fecha"><small>Jue</small>26</span><div><b>Empiece conversaciones</b><small>Ayudante: Pedro · 7:00 p. m.</small></div><span class="asig-tag gris">En 15 días</span></li>
-     <li><span class="asig-fecha"><small>Dom</small>6</span><div><b>Discurso</b><small>Dic · 10:00 a. m.</small></div><span class="asig-tag gris">En 25 días</span></li>
-    </ul>
-    <div class="asig-rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>Te avisa 1 día antes y 1 hora antes</div>
-   </div>
-  </div></div></div>
-  </div>
-  <div class="fn-mas">
-    <h3 class="fn-mas-tit">También en Orby</h3>
-    <ul class="fn-lista" aria-label="Más funciones de Orby">
-      <li id="recordatorios-que-llegan-a-tiempo"><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Avisos</li>
-      <li><a href="/app#informe"><svg class="ic" aria-hidden="true"><use href="#i-informe"/></svg>Informe del mes</a></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg>Cambiar de teléfono</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Compartir con QR</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-sinred"/></svg>Sin internet</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-huella"/></svg>PIN o huella</li>
-      <li class="peg-tema" role="button" tabindex="0" aria-label="Cambiar entre modo claro y oscuro"><svg class="ic" aria-hidden="true"><use href="#i-luna"/></svg>Modo oscuro</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-descarga"/></svg>Copia de seguridad</li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="preguntas fq"><div class="ancho fq-grid">
-  <div class="fq-intro">
-    <span class="pega">Preguntas</span>
-    <h2 id="preguntas-frecuentes">Lo que más nos preguntan</h2>
-    <p class="lead">Respuestas cortas a las dudas de quienes empiezan con Orby.</p>
-    <a class="fq-todas" href="/preguntas">Ver todas las preguntas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
-  <div class="fq-lista"><details id="que-es-orby" open><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg></span><span class="fq-q">¿Qué es Orby?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>Orby es una aplicación gratuita para Android diseñada para facilitar la organización de las actividades del ministerio. Permite gestionar revisitas y cursos bíblicos, registrar las horas de predicación, establecer metas mensuales, organizar asignaciones y preparar informes de actividad. <br>Orby también se conoce como OrbyDay, nombre utilizado en este sitio web. En Google Play está disponible como Orby: Tu agenda del ministerio.</p></div></details><details id="necesito-internet-para-usar-orby"><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-sinred"/></svg></span><span class="fq-q">¿Puedo utilizar Orby sin conexión a internet?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>Sí. La mayoría de las funciones de Orby están disponibles sin conexión a internet. Tus datos se almacenan localmente en el dispositivo, por lo que puedes consultar y gestionar tus actividades sin necesidad de una conexión.<br>La conexión a internet solo es necesaria para cargar los mapas. Puedes descargar previamente los mapas de tu zona para utilizarlos sin conexión. Las vistas de satélite y relieve requieren conexión a internet.</p></div></details><details id="por-que-a-veces-no-carga-satelite"><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="fq-q">¿Por qué las vistas de satélite y relieve pueden dejar de estar disponibles?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>Orby utiliza MapTiler para proporcionar las vistas de satélite y relieve. Este servicio dispone de un plan gratuito con un límite mensual de uso compartido entre todos los usuarios de la aplicación.<br>Debido a este límite, es posible que dichas vistas no estén disponibles temporalmente cuando se agote la cuota mensual. También pueden producirse interrupciones por problemas de conexión o disponibilidad del servicio.<br>Cuando esto ocurre, el mapa estándar continúa funcionando con normalidad. Tus contactos, notas y demás información permanecen disponibles.</p></div></details><details id="tengo-que-crear-una-cuenta"><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg></span><span class="fq-q">¿Necesito crear una cuenta?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>No. Orby no requiere registro, dirección de correo electrónico ni contraseña. Al iniciar la aplicación por primera vez, puedes configurar cómo deseas que aparezca tu nombre y comenzar a utilizarla.</p></div></details><details id="que-pasa-si-cambio-de-telefono"><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg></span><span class="fq-q">¿Cómo puedo transferir mis datos a otro teléfono?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>Orby permite transferir tu información directamente entre dispositivos mediante un código QR, sin necesidad de utilizar una cuenta o un servicio de almacenamiento en la nube.<br>Para hacerlo, accede a <b>Ajustes &gt; Pasar a otro teléfono</b> y sigue las instrucciones que aparecen en pantalla.<br>Ten en cuenta que tus datos se almacenan en el dispositivo. Si pierdes el teléfono o deja de funcionar, necesitarás una copia de seguridad para recuperar tu información.<br>Para mantener tus datos protegidos, puedes realizar copias de seguridad manualmente o activar la <b>copia de seguridad automática semanal</b>, que genera una copia de tu información una vez por semana.<br>Te recomendamos mantener esta opción activada y conservar tus copias de seguridad en un lugar seguro.</p></div></details><details id="cuanto-cuesta"><summary><span class="fq-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="fq-q">¿Tiene algún costo?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>No. Orby es completamente gratuita. No incluye anuncios ni compras dentro de la aplicación.</p></div></details><details id="contactar-con-orby"><summary><span class="fq-ico"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg></span><span class="fq-q">¿Cómo puedo contactar con el equipo de Orby?</span><span class="fq-mas" aria-hidden="true"></span></summary><div class="fq-r"><p>Si tienes alguna consulta, sugerencia o necesitas ayuda con Orby, puedes comunicarte con nuestro equipo por correo electrónico.</p><p><a href="mailto:support.sax@gmail.com">support.sax@gmail.com</a></p></div></details></div>
-  <div class="fq-ayuda"><b>¿No encuentras tu respuesta?</b><span>Escríbenos y te respondemos personalmente.</span><a href="/preguntas#contacto">Ir a contacto</a></div>
-</div></section>
-
-<section class="cierre" id="descargar" aria-labelledby="cierre-titulo"><div class="ancho"><div class="cierre-panel">
-  <h2 id="cierre-titulo">Empieza a organizarte mejor.</h2>
-  <p class="lead">Todo lo que necesitas para tu ministerio, en una aplicación gratuita.</p>
-  <a class="gp-insignia gp-grande" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener" aria-label="Disponible en Google Play"><svg class="gp-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8C4 1.5 4.6 1.5 5.2 1.8L16.6 8.4 13.4 11.9z" fill="#34A853"/><path d="M16.6 8.4l3.6 2.1c1.1.6 1.1 2.2 0 2.8l-3.6 2.1-3.2-3.5z" fill="#FBBC04"/><path d="M3.6 22.1l9.8-10.2 3.2 3.5L5.2 22c-.6.4-1.2.4-1.6.1z" fill="#EA4335"/><path d="M3.6 1.8l9.8 10.1-9.8 10.2c-.4-.3-.6-.8-.6-1.4V3.2c0-.6.2-1.1.6-1.4z" fill="#4285F4"/></svg><span class="gp-txt"><small>Disponible en</small><b>Google Play</b></span></a>
-  <p class="cierre-datos">Gratis · Sin anuncios · Para Android</p>
-</div></div></section>
 </main>
 
 <footer class="pie">
@@ -413,36 +254,8 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <script src="/movimiento.js?v=2" defer></script>
 <script type="module" src="/telefono3d.js?v=6"></script>
 <script type="module" src="/tablet3d.js?v=3"></script>
-<script type="module" src="/mapa-demo.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/pegatinas.js" defer></script>
-<script src="/horas-demo.js" defer></script>
-<script src="/cal-demo.js?v=1" defer></script>
 <script src="/tema-menu.js?v=3" defer></script>
 <script id="abrir-ancla">(function(){function ir(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest("details")||(e.tagName=="DETAILS"?e:null);if(d)d.open=true;setTimeout(function(){e.scrollIntoView({block:"start"})},60);}addEventListener("hashchange",ir);ir();})();</script>
-<script id="fq-anim">
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.fq-lista details').forEach(d => {
-    const sum = d.querySelector('summary'), r = d.querySelector('.fq-r');
-    let anim = null;
-    sum.addEventListener('click', e => {
-      e.preventDefault();
-      if (anim) anim.cancel();
-      if (d.open) {
-        d.classList.add('cerrando');
-        anim = r.animate([{ height: r.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' });
-        anim.onfinish = () => { d.open = false; d.classList.remove('cerrando'); anim = null; };
-      } else {
-        d.open = true;
-        const h = r.offsetHeight;
-        anim = r.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
-        anim.onfinish = () => { anim = null; };
-      }
-    });
-  });
-})();
-</script>
-<script src="/peg-tema.js?v=1" defer></script>
 </body>
 </html>
