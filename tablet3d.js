@@ -116,9 +116,11 @@ function iniciar(raiz) {
   function texturaVideo(v) {
     const t = new THREE.VideoTexture(v);
     if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding;
-    t.minFilter = THREE.LinearFilter;
+    const mip = renderer.capabilities.isWebGL2;
+    t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
     t.magFilter = THREE.LinearFilter;
-    t.generateMipmaps = false;
+    t.generateMipmaps = mip;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
   }
 
@@ -126,7 +128,7 @@ function iniciar(raiz) {
     try {
       renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { mostrarRespaldo(); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, 1.5), 2.5));
     if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -256,7 +258,7 @@ function iniciar(raiz) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const ancho = 3.45, alto = 2.62;
+    const ancho = 3.1, alto = 2.4;
     const distV = (alto / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const distH = (ancho / 2) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
     const d = Math.max(distV, distH);
