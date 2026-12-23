@@ -27,7 +27,8 @@
 <link rel="stylesheet" href="/styles.css?v=41">
 <link rel="stylesheet" href="/ayuda-boton.css?v=1">
 <link rel="stylesheet" href="/persona.css?v=11">
-<link rel="stylesheet" href="/inicio.css?v=15">
+<link rel="stylesheet" href="/tablet3d.css?v=2">
+<link rel="stylesheet" href="/inicio.css?v=16">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
@@ -99,32 +100,50 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
       <p class="fl-chip">Tablet y celular</p>
       <h2 id="fl-titulo">Tu ministerio organizado, <br>en la tablet y en el celular.</h2>
     </div>
-    <div class="fl-grid">
-      <article class="fl-card fl-tablet">
-        <div class="fl-pantalla fl-pantalla-tablet">
-          <video data-tema="claro" data-src="/video/orby-tablet-claro.mp4" poster="/video/orby-tablet-claro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-          <video data-tema="oscuro" data-src="/video/orby-tablet-oscuro.mp4" poster="/video/orby-tablet-oscuro.jpg" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+    <div class="fl-filas">
+      <article class="fl-fila">
+        <div class="fl-modelo">
+          <div class="t3" tabindex="0" aria-label="Tablet 3D con Orby funcionando. Arrástrala o usa las flechas del teclado para girarla.">
+            <canvas class="t3-lienzo"></canvas>
+            <div class="t3-respaldo">
+              <video data-tema-video="claro" data-src="/video/orby-tablet-claro.mp4" poster="/video/orby-tablet-claro.jpg" muted loop playsinline preload="none"></video>
+              <video data-tema-video="oscuro" data-src="/video/orby-tablet-oscuro.mp4" poster="/video/orby-tablet-oscuro.jpg" muted loop playsinline preload="none"></video>
+            </div>
+          </div>
+          <p class="t3-etq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Arrástrala para girarla · Doble clic para volver</p>
         </div>
-        <div class="fl-texto">
-          <h3>Más espacio en la tablet</h3>
+        <div class="fl-desc">
+          <p class="fl-etq">En la tablet</p>
+          <h3>Más espacio para organizarte</h3>
           <p>Revisa tu semana, consulta tus personas y lleva el control de tus horas en una pantalla adaptada a tu tablet.</p>
+          <ul class="fl-lista"><li>Semana, personas y horas a la vista</li><li>Se adapta en horizontal y en vertical</li><li>Funciona sin internet</li></ul>
         </div>
       </article>
-      <article class="fl-card fl-movil">
-        <div class="fl-texto">
+      <article class="fl-fila">
+        <div class="fl-modelo">
+          <div class="movil" role="img" aria-label="La app Orby funcionando en un teléfono">
+            <div class="movil-cuerpo">
+              <span class="boton b1"></span><span class="boton b2"></span>
+              <div class="movil-pantalla">
+                <video autoplay muted loop playsinline preload="metadata" poster="/video/orby-app.jpg?v=1795584257" aria-hidden="true">
+                  <source src="/video/orby-app.mp4?v=1795584257" type="video/mp4">
+                </video>
+                <span class="camara"></span>
+                <span class="brillo"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fl-desc">
+          <p class="fl-etq">En el celular</p>
           <h3>Siempre en tu bolsillo</h3>
           <p>Anota cada visita, suma tus horas y recibe avisos desde el celular, aunque no tengas internet.</p>
-        </div>
-        <div class="fl-telefono">
-          <div class="fl-pantalla fl-pantalla-movil">
-            <video data-tema="claro" data-src="/video/orby-app.mp4" poster="/video/orby-app.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <video data-tema="oscuro" data-src="/video/orby-app-noche.mp4" poster="/video/orby-app-noche.jpg" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
-          </div>
+          <ul class="fl-lista"><li>Revisitas y cursos bíblicos</li><li>Horas con tu meta del mes</li><li>Avisos antes de cada visita</li></ul>
         </div>
       </article>
     </div>
   </div>
-<script id="fl-videos">(function(){var pila=document.querySelector('.hv-pila'),hv=document.querySelector('.hv');if(pila&&hv){var f=function(){hv.style.setProperty('--hv-tope',Math.min(0,innerHeight-hv.offsetHeight)+'px')};f();addEventListener('resize',f);addEventListener('load',f);pila.classList.add('hv-pegado')}var vs=document.querySelectorAll('.fl video');if(!vs.length)return;var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,visto=false;function t(){var o=document.documentElement.dataset.tema==='oscuro'?'oscuro':'claro';vs.forEach(function(v){var si=v.dataset.tema===o;v.hidden=!si;if(si&&visto){if(!v.getAttribute('src')){v.src=v.dataset.src}if(!quieto)v.play().catch(function(){})}else v.pause()})}if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visto=e.isIntersecting;t()})},{rootMargin:'200px'}).observe(document.querySelector('.fl'))}else{visto=true}t();new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['data-tema']})})();</script>
+<script id="fl-pila">(function(){var pila=document.querySelector('.hv-pila'),hv=document.querySelector('.hv');if(!pila||!hv)return;var f=function(){hv.style.setProperty('--hv-tope',Math.min(0,innerHeight-hv.offsetHeight)+'px')};f();addEventListener('resize',f);addEventListener('load',f);pila.classList.add('hv-pegado')})();</script>
 </section>
 </div>
 
@@ -366,6 +385,8 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <script src="/sitio.js?v=9" defer></script>
 <script src="/video-demo.js?v=1" defer></script>
 <script src="/movimiento.js?v=2" defer></script>
+<script type="module" src="/telefono3d.js?v=6"></script>
+<script type="module" src="/tablet3d.js?v=2"></script>
 <script type="module" src="/mapa-demo.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/pegatinas.js" defer></script>
