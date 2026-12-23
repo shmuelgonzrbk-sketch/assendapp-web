@@ -332,3 +332,11 @@ html[data-tema="oscuro"] .gp-insignia:hover{background:#111}
 @media (max-width:700px){
 .hero h1{font-size:clamp(2.6rem,11.2vw,4.4rem);line-height:1}
 }
+.hero-texto{container-type:inline-size}
+.hero h1{font-family:"Montserrat Black",var(--titulo);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.96;text-wrap:nowrap;font-size:clamp(2.5rem,calc((100vw - 2rem)/7.5),6.5rem);font-size:clamp(2.5rem,13.3cqi,6.5rem)}
+.hero h1 > span{display:block}
+.hero h1 .h1-acento{background:linear-gradient(180deg,#4C86FF 0%,#1F4FE0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+html[data-tema="oscuro"] .hero h1 .h1-acento{background-image:linear-gradient(180deg,#8FB4FF 0%,#4C86FF 100%)}
+.hero .ceja{margin-bottom:18px}
+.hero .lead{margin-top:24px}
+@media (max-width:700px){.hero h1{line-height:.98}}
