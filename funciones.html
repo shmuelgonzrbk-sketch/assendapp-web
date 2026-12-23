@@ -24,7 +24,8 @@
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=44">
-<link rel="stylesheet" href="/funciones.css?v=1">
+<link rel="stylesheet" href="/tablet3d.css?v=2">
+<link rel="stylesheet" href="/funciones.css?v=2">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
@@ -76,19 +77,16 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
     <p class="fx-lead">Una agenda pensada para el ministerio, para usarla con una mano entre una puerta y otra. Esto es lo que puedes hacer con ella.</p>
     <a class="fx-boton" href="https://play.google.com/store/apps/details?id=com.assendapp.app" target="_blank" rel="noopener">Descargar gratis</a>
   </div>
-  <div class="fx-hero-vista" aria-hidden="true"><div class="fx-halo"></div><div class="fx-app">
-    <div class="fx-lado"><img src="/icon-192.png" alt="" width="22" height="22"><i class="fx-on"></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="fx-app-cuerpo">
-      <div class="fx-saludo"><div><small>Martes 23 de diciembre</small><b>Buenos días</b></div><span class="fp-num">3 hoy</span></div>
-      <div class="fx-app-grid">
-        <div class="fx-meta"><small>Meta del mes</small><p><b>26 h</b> / 30 h</p><div class="fx-barra"><i></i></div><small>Te faltan 4 h</small></div>
-        <div class="fx-mini"><small>Esta semana</small><div class="fx-barras"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="fx-hoyb" style="height:85%"></i><i style="height:20%"></i><i style="height:10%"></i><i style="height:10%"></i></div></div>
+  <div class="fx-hero-vista">
+    <div class="t3" tabindex="0" aria-label="Tablet 3D con Orby funcionando. Arrástrala o usa las flechas del teclado para girarla.">
+      <canvas class="t3-lienzo"></canvas>
+      <div class="t3-respaldo">
+        <video data-tema-video="claro" data-src="/video/orby-tablet-claro.mp4" poster="/video/orby-tablet-claro.jpg" muted loop playsinline preload="none"></video>
+        <video data-tema-video="oscuro" data-src="/video/orby-tablet-oscuro.mp4" poster="/video/orby-tablet-oscuro.jpg" muted loop playsinline preload="none"></video>
       </div>
-      <small class="fx-sub">Para hoy</small>
-      <div class="fp-per"><span class="fp-av">AT</span><div><b>Ana Torres</b><small>Curso bíblico · 16:00</small></div><span class="fp-tag">Pendiente</span></div>
-      <div class="fp-per"><span class="fp-av">LR</span><div><b>Luis Ramos</b><small>Revisita · 18:30</small></div><span class="fp-tag fp-gris">Por contactar</span></div>
     </div>
-  </div></div>
+    <p class="t3-etq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Arrástrala para girarla · Doble clic para volver</p>
+  </div>
 </div></section>
 
 <section class="fx-lista" aria-labelledby="fx-lista-titulo"><div class="ancho">
@@ -262,6 +260,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 <script src="/sitio.js?v=9" defer></script>
 <script src="/pegatinas.js" defer></script>
 <script type="module" src="/mapa-demo.js"></script>
+<script type="module" src="/tablet3d.js?v=3"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script id="abrir-ancla">(function(){function ir(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest("details")||(e.tagName=="DETAILS"?e:null);if(d)d.open=true;setTimeout(function(){e.scrollIntoView({block:"start"})},60);}addEventListener("hashchange",ir);ir();})();</script>
 </body>
