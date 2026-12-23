@@ -440,3 +440,33 @@ html[data-tema="oscuro"]{--fl-fondo:linear-gradient(180deg,#0B1020 0,#0B1020 14%
 .fl-fila:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 .fl-fila:last-child .fl-modelo{order:2}
 @media (max-width:860px){.fl-fila:first-child,.fl-fila:last-child{grid-template-columns:minmax(0,1fr)}.fl-fila:last-child .fl-modelo{order:0}.fl-fila:first-child .t3{width:108%;margin:0 -4%}}
+:root{--fl-marco:rgba(255,255,255,.72);--fl-linea:rgba(36,87,214,.16);--fl-brillo:#5B8CFF;--fl-acento:#2457D6;--fl-halo:rgba(56,108,246,.28)}
+html[data-tema="oscuro"]{--fl-marco:rgba(10,16,34,.72);--fl-linea:rgba(150,180,255,.14);--fl-brillo:#8FB0FF;--fl-acento:#6E98FF;--fl-halo:rgba(80,125,255,.42)}
+.fl-filas{gap:clamp(96px,9vw,160px);margin-top:clamp(72px,8vw,128px)}
+.fl-fila,.fl-fila:first-child,.fl-fila:last-child{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.fl-fila:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.fl-modelo{position:relative;isolation:isolate;padding:clamp(20px,2.4vw,32px) clamp(16px,2vw,28px);border:1px solid var(--fl-linea);border-radius:18px;background:var(--fl-marco);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fl-modelo::before{content:"";position:absolute;z-index:1;top:-1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--fl-brillo),transparent);pointer-events:none}
+.fl-modelo::after{content:"";position:absolute;z-index:-1;left:50%;top:-110px;width:60%;height:220px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--fl-halo),transparent);pointer-events:none}
+.fl-rejilla{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.fl-rejilla::before{content:"";position:absolute;top:0;left:-48px;right:-48px;height:1px;background:linear-gradient(90deg,transparent,var(--fl-linea) 12%,var(--fl-linea) 88%,transparent)}
+.fl-rejilla::after{content:"";position:absolute;top:-96px;left:50%;width:1px;height:96px;background:linear-gradient(180deg,transparent,var(--fl-linea))}
+.fl-fila:first-child .t3{width:100%;margin:0}
+.fl .movil{margin:16px auto 44px}
+.fl-desc{text-align:left}
+.fl-chip2{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:6px 12px;border:1px solid var(--fl-linea);border-radius:8px;color:var(--fl-texto);font-family:var(--texto);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.fl-chip2 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fl-desc h3{font-size:clamp(2rem,1.3rem + 2vw,3.2rem);font-weight:500;letter-spacing:-.04em;line-height:1.06;max-width:13ch}
+.fl-desc h3 span{color:var(--fl-acento)}
+.fl-desc > p:not(.fl-chip2){margin:20px 0 0;max-width:40ch;font-size:1.04rem;line-height:1.65}
+@media (max-width:860px){.fl-fila,.fl-fila:first-child,.fl-fila:last-child{grid-template-columns:minmax(0,1fr);gap:36px}.fl-desc{text-align:center}.fl-desc h3{margin-inline:auto}.fl-desc > p:not(.fl-chip2){margin-inline:auto}.fl-rejilla::before{left:-16px;right:-16px}}
+.hv-escena{padding-bottom:clamp(32px,3vw,56px)}
+.hv-apps{position:relative;overflow:hidden;padding:clamp(8px,1vw,16px) 0 clamp(80px,7vw,128px);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hv-apps-pista{display:flex;width:max-content;animation:hv-apps 46s linear infinite}
+.hv-apps:hover .hv-apps-pista{animation-play-state:paused}
+.hv-apps-lista{display:flex;flex:none;gap:clamp(36px,4vw,64px);margin:0;padding:0 clamp(18px,2vw,32px);list-style:none}
+.hv-apps-lista li{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;color:var(--hv-suave);opacity:.75;font-family:var(--titulo);font-weight:600;font-size:clamp(1rem,.9rem + .4vw,1.3rem);letter-spacing:-.02em}
+.hv-apps-lista svg{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes hv-apps{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hv-apps-pista{animation:none}}
+@media (max-width:700px){.hv-escena{padding-bottom:24px}.hv-apps{padding-bottom:64px}}
