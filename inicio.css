@@ -495,3 +495,9 @@ html[data-tema="oscuro"]{--hv-app-fondo:rgba(110,150,255,.07);--hv-app-borde:rgb
 .hv-escena{padding-bottom:clamp(28px,3vw,48px)}
 .fl{padding-top:clamp(56px,3rem + 3vw,104px)}
 @media (max-width:700px){.hv-apps{width:calc(100% - 24px);margin-bottom:28px;border-radius:14px}.hv-escena{padding-bottom:20px}}
+.hv-pila{margin-top:-69px}
+.hv{padding-top:calc(69px + clamp(56px,3rem + 4vw,120px))}
+@media (max-width:700px){.hv{padding-top:113px}}
+.hv-apps{width:100%;margin:0;border-radius:0;border-left:0;border-right:0}
+.fl{margin:0;border-radius:0;box-shadow:none}
+@media (max-width:700px){.hv-apps{width:100%;margin:0;border-radius:0}.fl{margin:0}}
