@@ -246,3 +246,53 @@ main .lead{margin-top:14px;font-size:1rem}
 @media (max-width:380px){
 .fn-lista{grid-template-columns:minmax(0,1fr)}
 }
+
+.in-btn{min-height:52px;padding:14px 28px;border-radius:26px;font-size:1rem;letter-spacing:.005em}
+.in-btn-prin{box-shadow:none}
+.in-btn-prin:hover{box-shadow:0 1px 2px rgba(23,43,91,.2),0 6px 16px -6px rgba(36,87,214,.55)}
+.in-btn-prin:active{background:#1A42A6}
+.in-btn-grande{min-height:56px;padding:16px 32px;border-radius:28px;font-size:1.05rem}
+.cierre .in-btn-grande{margin-top:28px}
+.cierre-datos{margin-top:14px}
+.fn-card{container-type:inline-size}
+@container (max-width:380px){.fn-fila .fn-chip{display:none}}
+.t3-etq{display:block;max-width:34ch;margin:4px auto 0;text-align:center;line-height:1.5}
+.t3-etq svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+@media (max-width:900px) and (min-width:701px){
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}
+.hero-visual{max-width:none;padding:8px 0 32px}
+.hero .movil{width:min(230px,80%)}
+.hero h1{font-size:clamp(2.4rem,1.2rem + 3.6vw,3rem)}
+}
+@media (max-width:1080px) and (min-width:601px){
+.priv-hechos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+.hero-grid{grid-template-columns:minmax(0,1fr)}
+.hero-visual{padding:4px 0 24px}
+.hero .movil{width:min(220px,58%)}
+}
+@media (max-width:600px){
+:root{--in-espacio:64px}
+.hero{padding-top:28px}
+.hero .lead{margin-top:16px}
+.hero-acciones{margin-top:26px;gap:10px}
+.hero-datos{margin-top:18px;gap:6px 16px;font-size:.88rem}
+.cab .lead{max-width:none}
+.fn-grid{margin-top:28px}
+.fn-vista{height:220px;padding:22px 18px 0}
+.fn-vista-mapa{padding:0}
+.fn-cifra b{font-size:34px}
+.fn-barras{height:40px}
+.det .ancho{gap:56px}
+.det-puntos{margin-top:22px;gap:10px}
+.det-enlace{margin-top:22px}
+.det-visual{padding:20px 12px}
+.det-fila{gap:28px}
+.priv-grid{gap:32px}
+.priv-acciones{margin-top:26px}
+.fn-mas{padding-top:28px}
+.cierre-panel{padding:44px 20px}
+.cierre .in-btn-grande{align-self:stretch}
+.in-btn{min-height:50px}
+}
