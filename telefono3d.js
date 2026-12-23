@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
-import { crearChat } from './chat-nubi.js';
-import { crearVoz } from './voz-nubi.js';
+import { crearChat } from './chat-orby-3d.js';
+import { crearVoz } from './voz-orby-3d.js';
 
 document.querySelectorAll('.movil').forEach((caja) => iniciar(caja).catch((e) => { caja.classList.add('sin-3d'); console.warn('Teléfono 3D no disponible:', e); }));
 
@@ -125,7 +125,7 @@ async function iniciar(caja) {
       const vt = new THREE.VideoTexture(video); vt.colorSpace = THREE.SRGBColorSpace;
       texDia = vt; pantallaMat.map = vt; pantallaMat.color.set(0xffffff); pantallaMat.needsUpdate = true;
       chat = null;
-      Object.assign(videoN, { src: fuente.replace('nubi-app.mp4', 'nubi-app-noche.mp4'), muted: true, loop: true, playsInline: true, preload: 'auto' });
+      Object.assign(videoN, { src: fuente.replace('orby-app.mp4', 'orby-app-noche.mp4'), muted: true, loop: true, playsInline: true, preload: 'auto' });
       videoN.setAttribute('playsinline', '');
       videoN.addEventListener('loadeddata', () => {
         texNoche = new THREE.VideoTexture(videoN); texNoche.colorSpace = THREE.SRGBColorSpace;

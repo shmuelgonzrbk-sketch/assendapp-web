@@ -123,7 +123,7 @@
     marcar($$(s, '.panel'), 'scale', 0);
     var i = marcar($$(s, 'h2'), 'mask', 1);
     i = marcar($$(s, '.lead, .acciones'), 'up', i);
-    marcar($$(s, '.nubi-final'), 'scale', i);
+    marcar($$(s, '.orby-final'), 'scale', i);
   });
   seccion('.pie', function (s) { marcar([s.querySelector('.ancho') || s], 'fade', 0); });
 

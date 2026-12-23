@@ -202,7 +202,7 @@
   }
 
   const fila = (html) => { const d = document.createElement('div'); d.innerHTML = html; const n = d.firstElementChild; cuerpo.appendChild(n); cuerpo.scrollTop = cuerpo.scrollHeight; return n; };
-  const AV = '<svg class="dc-av" viewBox="0 0 120 120" aria-hidden="true"><use href="#nubi"/></svg>';
+  const AV = '<svg class="dc-av" viewBox="0 0 120 120" aria-hidden="true"><use href="#orby"/></svg>';
   function responder(lista) {
     lista.forEach((x) => {
       fila('<div class="dc-fila">' + AV + '<div class="dc-msg el">' + esc(punto(x.txt)) + '</div></div>');

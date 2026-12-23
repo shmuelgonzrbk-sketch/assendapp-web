@@ -4,15 +4,15 @@ const FUENTE = '"Manrope", "Roboto", system-ui, sans-serif';
 const GUION = [
   ['pausa', 0.8],
   ['yo', 'Hola'],
-  ['nubi', '¡Hola! ¿En qué te ayudo hoy?'],
+  ['orby', '¡Hola! ¿En qué te ayudo hoy?'],
   ['chips', ['Ayúdame con mi horario', 'Agrega una revisita', '¿Cuántas horas me faltan?', '¿Qué tengo hoy?']],
   ['pausa', 1.6],
   ['yo', 'Cambia la visita de Rosa al sábado a las 5'],
-  ['nubi', 'Listo, la pasé al sábado 15 a las 5:00 p. m. También moví su aviso.'],
+  ['orby', 'Listo, la pasé al sábado 15 a las 5:00 p. m. También moví su aviso.'],
   ['deshacer', 'Visita movida'],
   ['pausa', 1.6],
   ['yo', 'Pásame el contacto de Pedro'],
-  ['nubi', 'Aquí tienes a Pedro Ramírez:'],
+  ['orby', 'Aquí tienes a Pedro Ramírez:'],
   ['botones', ['Llamar', 'WhatsApp', 'Cómo llegar']],
   ['pausa', 4],
 ];
@@ -38,7 +38,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
       continue;
     }
     eventos.push({ tipo, v, texto: typeof v === 'string' ? v : null, ini: t });
-    t += tipo === 'nubi' ? 0.45 : 0.6;
+    t += tipo === 'orby' ? 0.45 : 0.6;
   }
   const DURACION = t;
 
@@ -62,7 +62,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
     ctx.font = `${peso} ${px * S}px ${FUENTE}`; ctx.fillStyle = color; ctx.textAlign = alin; ctx.textBaseline = 'alphabetic';
     ctx.fillText(txt, x * S, y * S);
   }
-  function nubiMini(x, y, s) {
+  function orbyMini(x, y, s) {
     const k = s / 120;
     ctx.save(); ctx.translate(x * S, y * S); ctx.scale(k * S, k * S);
     ctx.lineWidth = 6; ctx.strokeStyle = '#171717';
@@ -82,7 +82,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
     if (ev._b) return ev._b;
     let b;
     if (ev.tipo === 'yo') { const l = partir(ev.texto, 214, 14, 500); b = { h: l.length * 20 + 20, l }; }
-    else if (ev.tipo === 'nubi') { const l = partir(ev.texto, 226, 14, 500); b = { h: l.length * 20 + 22, l }; }
+    else if (ev.tipo === 'orby') { const l = partir(ev.texto, 226, 14, 500); b = { h: l.length * 20 + 22, l }; }
     else if (ev.tipo === 'chips') b = { h: ev.v.length * 38 - 6 };
     else if (ev.tipo === 'botones') b = { h: 34 };
     else if (ev.tipo === 'deshacer') b = { h: 38 };
@@ -121,12 +121,12 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
       const b = bloque(ev), a = Math.min(1, (tl - ev.ini) / 0.3), dy = (1 - a) * 10;
       ctx.globalAlpha = a * (1 - apagado);
       const yy = y + dy;
-      const siguienteEsNubi = visibles[i + 1] && ['nubi', 'chips', 'botones', 'deshacer', 'pensando'].includes(visibles[i + 1].tipo);
+      const siguienteEsOrby = visibles[i + 1] && ['orby', 'chips', 'botones', 'deshacer', 'pensando'].includes(visibles[i + 1].tipo);
       if (ev.tipo === 'yo') {
         const w = Math.max(...b.l.map((l) => medir(l, 14, 500))) + 28;
         rr((346 - w) * S, yy * S, w * S, b.h * S, 18 * S); ctx.fillStyle = AZUL; ctx.fill();
         b.l.forEach((l, k) => texto(l, 346 - w + 14, yy + 25 + k * 20, 14, 500, '#fff'));
-      } else if (ev.tipo === 'nubi' || ev.tipo === 'pensando') {
+      } else if (ev.tipo === 'orby' || ev.tipo === 'pensando') {
         const w = ev.tipo === 'pensando' ? 64 : Math.max(...b.l.map((l) => medir(l, 14, 500))) + 28;
         rr(50 * S, yy * S, w * S, b.h * S, 16 * S); ctx.fillStyle = '#fff'; ctx.fill();
         ctx.lineWidth = 1.2 * S; ctx.strokeStyle = '#E2E5EF'; ctx.stroke();
@@ -137,7 +137,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
             ctx.fillStyle = `rgba(36,67,166,${0.3 + f * 0.6})`; ctx.fill();
           }
         } else b.l.forEach((l, k) => texto(l, 64, yy + 26 + k * 20, 14, 500, TINTA));
-        if (!siguienteEsNubi) nubiMini(14, yy + b.h - 30, 30);
+        if (!siguienteEsOrby) orbyMini(14, yy + b.h - 30, 30);
       } else if (ev.tipo === 'chips') {
         ev.v.forEach((c, k) => {
           const ck = Math.min(1, Math.max(0, (tl - ev.ini - k * 0.12) / 0.3));
@@ -147,7 +147,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
           ctx.lineWidth = 1.2 * S; ctx.strokeStyle = '#B9C1E0'; ctx.stroke();
           texto(c, 63, cy + 21, 12.5, 600, '#2E3B73');
         });
-        if (!siguienteEsNubi) nubiMini(14, yy + b.h - 30, 30);
+        if (!siguienteEsOrby) orbyMini(14, yy + b.h - 30, 30);
       } else if (ev.tipo === 'deshacer') {
         const w = 196;
         rr(50 * S, yy * S, w * S, 36 * S, 12 * S); ctx.fillStyle = TINTA; ctx.fill();
@@ -165,7 +165,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
           texto(c, x + 13, yy + 21, 12.5, 700, k === 2 ? '#2F66E8' : '#1E8A4C');
           x += w + 6;
         });
-        if (!siguienteEsNubi) nubiMini(14, yy + b.h - 30, 30);
+        if (!siguienteEsOrby) orbyMini(14, yy + b.h - 30, 30);
       }
       y += b.h + 10;
     });
@@ -179,7 +179,7 @@ export function crearChat({ ancho = 720, alto = 1600 } = {}) {
 
     ctx.lineWidth = 2.2 * S; ctx.strokeStyle = TINTA; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(14 * S, 55 * S); ctx.lineTo(19 * S, 60 * S); ctx.lineTo(24 * S, 55 * S); ctx.stroke();
-    nubiMini(32, 40, 38);
+    orbyMini(32, 40, 38);
     texto('Orby', 78, 56, 17, 800, TINTA);
     ctx.beginPath(); ctx.arc(81 * S, 69 * S, 2.6 * S, 0, Math.PI * 2); ctx.fillStyle = '#9aa0b0'; ctx.fill();
     texto('Modo básico', 88, 73, 11.5, 600, GRIS);

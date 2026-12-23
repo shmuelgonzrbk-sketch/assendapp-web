@@ -8,7 +8,7 @@ if (caja) {
   }, { rootMargin: '3000px' }).observe(caja);
 }
 
-const ESTILO = window.NUBI_ESTILO_MAPA || 'https://tiles.openfreemap.org/styles/liberty';
+const ESTILO = window.ORBY_ESTILO_MAPA || 'https://tiles.openfreemap.org/styles/liberty';
 const RESPALDO = [-79.0288, -8.1116];
 const menosMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -43,7 +43,7 @@ const PIN = (color, letra, estrella) => `
   <text x="20" y="25" text-anchor="middle" font-family="Manrope,Roboto,sans-serif" font-weight="800" font-size="15" fill="#fff">${letra}</text>
   ${estrella ? '<g transform="translate(31,7)"><circle r="7" fill="#F2C94C" stroke="#fff" stroke-width="2"/><path d="M0-3.8l1.1 2.3 2.5.4-1.8 1.7.4 2.5L0 1.9-2.2 3.1l.4-2.5L-3.6-1.1l2.5-.4z" fill="#7a5a00"/></g>' : ''}</svg>`;
 
-const NUBI = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="22" width="96" height="88" rx="22" fill="#fff"/><path d="M12 46v-2a22 22 0 0 1 22-22h52a22 22 0 0 1 22 22v2z" fill="#1C3D8F"/><path d="M12 46h96" stroke="#171717" stroke-width="6"/><rect x="12" y="22" width="96" height="88" rx="22" fill="none" stroke="#171717" stroke-width="6"/><rect x="33" y="8" width="13" height="27" rx="6.5" fill="#fff" stroke="#171717" stroke-width="6"/><rect x="74" y="8" width="13" height="27" rx="6.5" fill="#fff" stroke="#171717" stroke-width="6"/><ellipse cx="44" cy="66" rx="6.5" ry="8" fill="#171717"/><ellipse cx="76" cy="66" rx="6.5" ry="8" fill="#171717"/><path d="M50 78q10 10 20 0" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/></svg>`;
+const ORBY = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="22" width="96" height="88" rx="22" fill="#fff"/><path d="M12 46v-2a22 22 0 0 1 22-22h52a22 22 0 0 1 22 22v2z" fill="#1C3D8F"/><path d="M12 46h96" stroke="#171717" stroke-width="6"/><rect x="12" y="22" width="96" height="88" rx="22" fill="none" stroke="#171717" stroke-width="6"/><rect x="33" y="8" width="13" height="27" rx="6.5" fill="#fff" stroke="#171717" stroke-width="6"/><rect x="74" y="8" width="13" height="27" rx="6.5" fill="#fff" stroke="#171717" stroke-width="6"/><ellipse cx="44" cy="66" rx="6.5" ry="8" fill="#171717"/><ellipse cx="76" cy="66" rx="6.5" ry="8" fill="#171717"/><path d="M50 78q10 10 20 0" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round"/></svg>`;
 
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -125,7 +125,7 @@ function iniciar() {
 
   function ponerYo(lngLat) {
     if (marcadorYo) { marcadorYo.setLngLat(lngLat); return; }
-    const e = el('div', 'md-nubi', `<span class="halo"></span>${NUBI}`);
+    const e = el('div', 'md-orby', `<span class="halo"></span>${ORBY}`);
     e.setAttribute('aria-label', 'Tu ubicación');
     marcadorYo = new ml.Marker({ element: e, anchor: 'center' }).setLngLat(lngLat).addTo(map);
     e.setAttribute('aria-label', 'Tu ubicación');

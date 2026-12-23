@@ -81,8 +81,8 @@
   function siguiente() {
     if (i >= pasos.length) return;
     var p = pasos[i++];
-    var deNubi = !p.classList.contains('yo');
-    if (deNubi && !p.classList.contains('botones-chat')) {
+    var deOrby = !p.classList.contains('yo');
+    if (deOrby && !p.classList.contains('botones-chat')) {
       var puntos = document.createElement('div');
       puntos.className = 'escribiendo';
       puntos.setAttribute('aria-hidden', 'true');
@@ -215,7 +215,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 })();
 
 (function () {
-  var raiz = document.getElementById('demoNubi');
+  var raiz = document.getElementById('demoOrby');
   if (!raiz) return;
   var cuerpo = document.getElementById('demoCuerpo'), entrada = document.getElementById('demoEntrada');
   var chips = document.getElementById('demoChips'), barra = raiz.querySelector('.dc-escribir');
@@ -252,7 +252,7 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   var turno = 0, tiempos = [];
   function esperar(ms) { return new Promise(function (ok) { tiempos.push(setTimeout(ok, menosMov ? 0 : ms)); }); }
   function nodo(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html != null) e.innerHTML = html; return e; }
-  function avatar() { return '<svg class="dc-av" viewBox="0 0 120 120" aria-hidden="true"><use href="#nubi"/></svg>'; }
+  function avatar() { return '<svg class="dc-av" viewBox="0 0 120 120" aria-hidden="true"><use href="#orby"/></svg>'; }
 
   function mostrar(i) {
     var mio = ++turno, ej = EJ[i];
@@ -487,8 +487,8 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   if (!v) return;
   var base = v.currentSrc || (v.querySelector('source') || v).src || '';
   if (!base) return;
-  var dia = base.replace('nubi-app-noche.mp4', 'nubi-app.mp4'), noche = dia.replace('nubi-app.mp4', 'nubi-app-noche.mp4');
-  var pDia = v.poster, pNoche = pDia ? pDia.replace('nubi-app.jpg', 'nubi-app-noche.jpg') : '';
+  var dia = base.replace('orby-app-noche.mp4', 'orby-app.mp4'), noche = dia.replace('orby-app.mp4', 'orby-app-noche.mp4');
+  var pDia = v.poster, pNoche = pDia ? pDia.replace('orby-app.jpg', 'orby-app-noche.jpg') : '';
   var ok = true, prueba = document.createElement('video');
   prueba.preload = 'metadata'; prueba.muted = true;
   prueba.addEventListener('error', function () { ok = false; });

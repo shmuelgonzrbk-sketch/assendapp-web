@@ -5,13 +5,13 @@
     <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/orby-og.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/icon-512.png</image:loc></image:image>
-    <image:image><image:loc>https://orbyday.vercel.app/video/nubi-app.jpg</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/video/orby-app.jpg</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/orby-tablet-claro.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://orbyday.vercel.app/video/nubi-app.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://orbyday.vercel.app/video/orby-app.jpg</video:thumbnail_loc>
       <video:title>Orby en el teléfono</video:title>
       <video:description>La app Orby funcionando en un teléfono Android: mapa de revisitas y cursos bíblicos.</video:description>
-      <video:content_loc>https://orbyday.vercel.app/video/nubi-app.mp4</video:content_loc>
+      <video:content_loc>https://orbyday.vercel.app/video/orby-app.mp4</video:content_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>

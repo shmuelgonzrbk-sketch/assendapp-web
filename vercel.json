@@ -46,6 +46,41 @@
       "permanent": false
     },
     {
+      "source": "/video/nubi-app.mp4",
+      "destination": "/video/orby-app.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/video/nubi-app.jpg",
+      "destination": "/video/orby-app.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/video/nubi-app-noche.mp4",
+      "destination": "/video/orby-app-noche.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/video/nubi-app-noche.jpg",
+      "destination": "/video/orby-app-noche.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/nubi-192.png",
+      "destination": "/orby-192.png",
+      "permanent": true
+    },
+    {
+      "source": "/nubi-512.png",
+      "destination": "/orby-512.png",
+      "permanent": true
+    },
+    {
+      "source": "/nubi-cara.png",
+      "destination": "/orby-cara.png",
+      "permanent": true
+    },
+    {
       "source": "/orby-ia",
       "destination": "/",
       "permanent": false
