@@ -486,3 +486,12 @@ html[data-tema="oscuro"]{--hv-app-fondo:rgba(110,150,255,.07);--hv-app-borde:rgb
 @media (max-width:700px){.fl .movil{width:min(230px,62%);margin:12px auto 36px}}
 .hv-pegado .hv{position:relative;top:auto}
 .fl{margin-top:0}
+.hv{padding-bottom:0}
+.hv-apps{width:min(1100px,100% - 40px);margin:0 auto clamp(32px,3.5vw,56px);padding:0;border:1px solid var(--hv-app-borde);border-radius:18px;background:var(--hv-app-fondo);-webkit-mask:none;mask:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hv-apps-ventana{overflow:hidden;padding:clamp(14px,1.4vw,20px) 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hv-apps-lista{gap:0;padding:0}
+.hv-apps-lista li{padding:0 clamp(18px,1.8vw,28px);border:0;border-radius:0;background:none}
+.hv-apps-lista li::after{content:"";width:4px;height:4px;margin-left:clamp(18px,1.8vw,28px);border-radius:50%;background:var(--hv-app-borde);flex:none;position:relative;right:calc(-1 * clamp(18px,1.8vw,28px))}
+.hv-escena{padding-bottom:clamp(28px,3vw,48px)}
+.fl{padding-top:clamp(56px,3rem + 3vw,104px)}
+@media (max-width:700px){.hv-apps{width:calc(100% - 24px);margin-bottom:28px;border-radius:14px}.hv-escena{padding-bottom:20px}}
