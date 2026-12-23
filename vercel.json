@@ -3,36 +3,36 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?!\\.well-known/).*)",
       "has": [
         {
           "type": "host",
           "value": "assendapp.vercel.app"
         }
       ],
-      "destination": "https://orbyday.vercel.app/:path*",
+      "destination": "https://orbyday.vercel.app/:path",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!\\.well-known/).*)",
       "has": [
         {
           "type": "host",
           "value": "ascendprogress.vercel.app"
         }
       ],
-      "destination": "https://orbyday.vercel.app/:path*",
+      "destination": "https://orbyday.vercel.app/:path",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path((?!\\.well-known/).*)",
       "has": [
         {
           "type": "host",
           "value": "openorby.vercel.app"
         }
       ],
-      "destination": "https://orbyday.vercel.app/:path*",
+      "destination": "https://orbyday.vercel.app/:path",
       "permanent": true
     },
     {
