@@ -174,14 +174,6 @@ html[data-tema="oscuro"] .fn-mapa .m-pin-claro text{fill:#A9C0FF}
 html[data-tema="oscuro"] .fn-mapa .m-ruta{stroke:#6E92F5}
 html[data-tema="oscuro"] .fn-mapa .m-yo circle:last-child{stroke:#0B1020}
 
-.t3-grid{gap:0}
-.t3-texto{max-width:720px}
-.t3-texto .lead{margin-inline:auto;max-width:52ch}
-.t3-seccion .pega{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--in-tono-texto);font-family:var(--texto);font-weight:700;font-size:.875rem;letter-spacing:.01em;line-height:1.4;margin-bottom:14px}
-.t3{width:min(100%,1040px);margin-top:clamp(16px,3vw,40px)}
-.t3-anillo,.t3-aura{display:none}
-.t3-etq{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:.875rem;font-weight:600;color:var(--gris);opacity:1}
-.t3-etq svg{margin:0;vertical-align:0}
 
 .fq{background:var(--in-sup);border-block:1px solid var(--in-sup-borde)}
 .fq-intro .pega{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--in-tono-texto);font-family:var(--texto);font-weight:700;font-size:.875rem;letter-spacing:.01em;line-height:1.4;margin-bottom:14px}
@@ -256,8 +248,6 @@ main .lead{margin-top:14px;font-size:1rem}
 .cierre-datos{margin-top:14px}
 .fn-card{container-type:inline-size}
 @container (max-width:380px){.fn-fila .fn-chip{display:none}}
-.t3-etq{display:block;max-width:34ch;margin:4px auto 0;text-align:center;line-height:1.5}
-.t3-etq svg{display:inline-block;vertical-align:-3px;margin-right:6px}
 @media (max-width:900px) and (min-width:701px){
 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px}
 .hero-visual{max-width:none;padding:8px 0 32px}
