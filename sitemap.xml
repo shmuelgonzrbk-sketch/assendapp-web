@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://orbyday.vercel.app/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/orby-og.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/icon-512.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/orby-app.jpg</image:loc></image:image>
@@ -24,21 +24,33 @@
   </url>
   <url>
     <loc>https://orbyday.vercel.app/app</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/persona</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/horas</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/funciones</loc>
-    <lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://orbyday.vercel.app/img/orby-funciones.png</image:loc></image:image>
-    <image:image><image:loc>https://orbyday.vercel.app/img/orby-saluda.png</image:loc></image:image>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/asignaciones-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/asignaciones-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/calendario-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/calendario-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/compartir-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/compartir-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/horas-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/horas-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/mapa-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/mapa-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/personas-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/personas-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/telefono-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/funciones/telefono-oscuro.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades</loc>
@@ -50,36 +62,36 @@
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/noviembre-2026</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/pasar-a-otro-telefono-con-qr</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/octubre-2026</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/mapa-de-tu-ciudad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/septiembre-2026</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/tus-datos-en-tu-telefono</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/novedades/calendario</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
@@ -87,83 +99,83 @@
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/copia-de-seguridad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/copia-automatica</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/restaurar-copia</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-copia.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/pasar-a-otro-telefono</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-pasar-telefono.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/usar-dos-equipos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-conectar.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/sincronizacion</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/registrar-horas</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/personas-revisitas-cursos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/calendario</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/territorios-y-mapa</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/avisos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/borrar-todos-los-datos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/img/ayuda-ajustes-datos.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/ayuda/eliminar-una-persona</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/preguntas</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/seguridad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/privacidad</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/terminos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://orbyday.vercel.app/borrar-datos</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
