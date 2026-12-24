@@ -2323,3 +2323,4 @@ html[data-tema="oscuro"] .barra .menu-nav .menu-sub a:hover,html[data-tema="oscu
 .barra .menu-sub a[href="/preguntas"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 5h16v11H9.5L4 20z'/%3E%3C/svg%3E")}
 .barra .menu-sub a[href="/preguntas#contacto"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 6h17v12h-17zM4 7l8 6 8-6'/%3E%3C/svg%3E")}
 }
+@media (max-width:1080px){html[data-tema="oscuro"] .barra .menu-nav > a[aria-current="page"]{background:rgba(90,130,255,.14);color:#D6E2FF}}
