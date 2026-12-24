@@ -379,3 +379,28 @@ html[data-tema="oscuro"]{--cf-luz2:rgba(92,128,240,.62);--cf-luz1:rgba(40,80,210
 html body > .pie,html[data-tema="oscuro"] body > .pie{border-top-color:transparent;background:var(--fl-fondo)}
 @media (max-width:1080px){.hv-apps-ventana{padding:14px 0}.hv-apps-lista li{padding:0 20px;font-size:15px;gap:8px}.hv-apps-lista svg{width:18px;height:18px}.hv-apps-lista li::after{margin-left:20px;right:-20px}}
 @media (max-width:700px){.hv-apps-ventana{padding:10px 0}.hv-apps-lista li{padding:0 14px;font-size:13.5px;gap:7px;letter-spacing:-.01em}.hv-apps-lista svg{width:16px;height:16px;stroke-width:1.8}.hv-apps-lista li::after{width:3px;height:3px;margin-left:14px;right:-14px}}
+@media (max-width:1080px){.fl{padding-top:48px;padding-bottom:56px}.fl-filas{margin-top:56px;gap:52px}.fl-desc h3{font-size:clamp(1.6rem,1.2rem + 1.6vw,2rem)}.cf{padding-top:40px}}
+@media (max-width:700px){
+.fl{padding-top:36px;padding-bottom:36px}
+.fl h2,.cf-cab h2{font-size:26px;line-height:1.12;letter-spacing:-.03em}
+.fl-chip{margin-bottom:14px;padding:5px 14px;font-size:13px}
+.fl-filas{margin-top:36px;gap:40px}
+.fl-fila,.fl-fila:first-child,.fl-fila:last-child{gap:18px}
+.fl-desc > p.fl-chip2{margin-top:6px;margin-bottom:14px;padding:5px 10px;font-size:11.5px}
+.fl-chip2 svg{width:13px;height:13px}
+.fl-desc h3{font-size:23px;line-height:1.12}
+.fl-desc > p:not(.fl-chip2){margin-top:12px;font-size:15px;line-height:1.6}
+.fl .t3-etq{font-size:12.5px}
+.cf{padding-top:24px}
+.cf-cab .fl-chip{margin-bottom:14px}
+.cf-sub{margin-top:12px;font-size:15px;line-height:1.6}
+.fp{margin-top:28px;gap:14px}
+.fp-card{padding:12px 12px 20px;border-radius:18px}
+.fp-vista{height:196px}
+.fp-etq{margin-top:14px !important;padding:3px 9px;font-size:11.5px}
+.fp-card h3{margin-top:10px;font-size:18px}
+.fp-card > p:not(.fp-etq){margin-top:6px;font-size:14.5px;line-height:1.55}
+.cf-final{margin-top:20px;padding-top:64px;padding-bottom:96px}
+.cf-final p:not(.fl-chip){margin-top:14px;font-size:15px;line-height:1.6}
+.cf-final .fl-chip{margin-bottom:14px}
+}
