@@ -25,18 +25,13 @@
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=45">
 <link rel="stylesheet" href="/tablet3d.css?v=2">
-<link rel="stylesheet" href="/funciones.css?v=2">
+<link rel="stylesheet" href="/funciones.css?v=3">
 <script src="/gota.js?v=2"></script>
 <script>
 (function(){var h=document.documentElement;try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))h.classList.add('con-webgl');}catch(e){}
 setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(function(m){m.classList.add('sin-3d')});},15000);})();
 </script>
 <link rel="modulepreload" href="/vendor/three.module.min.js">
-<link rel="prefetch" href="/vendor/maplibre-gl.js" as="script">
-<link rel="prefetch" href="/vendor/maplibre-gl.css" as="style">
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="prefetch" href="/vendor/maplibre-gl.js" as="script">
-<link rel="prefetch" href="/vendor/maplibre-gl.css" as="style">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Orby, la agenda gratis para tu ministerio">
@@ -93,14 +88,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   <h2 id="fx-lista-titulo" class="fx-centro">Tus visitas, tus horas y tus asignaciones, <br>en un mismo lugar.</h2>
 
   <article class="fx-fila">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
-      <div class="fp-cab"><b>Cursos y Revisitas</b><span class="fp-num">12</span></div>
-      <div class="fp-chips"><span class="fp-on">Todos 12</span><span>Revisitas 8</span><span>Cursos 4</span><span>Hoy 3</span></div>
-      <div class="fp-per"><span class="fp-av">AT</span><div><b>Ana Torres</b><small>Curso bíblico · Lección 12</small></div><span class="fp-tag fp-verde">Completada</span></div>
-      <div class="fp-per"><span class="fp-av">LR</span><div><b>Luis Ramos</b><small>Revisita · Jr. Las Flores 240</small></div><span class="fp-tag">Pendiente</span></div>
-      <div class="fp-per"><span class="fp-av">CD</span><div><b>Carmen Díaz</b><small>Revisita · Última visita hace 5 días</small></div><span class="fp-tag fp-gris">Por contactar</span></div>
-      <div class="fp-per"><span class="fp-av">JM</span><div><b>Jorge Mendoza</b><small>Curso bíblico · Lección 4</small></div><span class="fp-tag">Pendiente</span></div>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/personas-claro.webp" alt="Pantalla de Cursos y Revisitas en Orby" width="315" height="512" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/personas-oscuro.webp" alt="Pantalla de Cursos y Revisitas en Orby" width="315" height="512" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg>Personas</p>
       <h3>Cada persona, con su historia.</h3>
@@ -113,12 +101,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   </article>
 
   <article class="fx-fila fx-inv">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
-      <div class="fp-cab"><b>Diciembre</b><span class="fp-num">Regular</span></div>
-      <div class="fx-meta fx-meta-g"><p><b>26 h</b> / 30 h</p><div class="fx-barra"><i></i></div><small>Te faltan 4 h · vas al día con tu semana</small></div>
-      <div class="fx-mas"><span>− 1 h</span><b>2 h 30 min</b><span>+ 1 h</span></div>
-      <div class="fp-ev"><i></i><div><b>Informe del mes</b><small>Horas, cursos y revisitas listos para enviar</small></div></div>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/horas-claro.webp" alt="Pantalla de Horas en Orby" width="326" height="620" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/horas-oscuro.webp" alt="Pantalla de Horas en Orby" width="326" height="620" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-reloj"/></svg>Horas</p>
       <h3>Tus horas y tu meta, sin sacar cuentas.</h3>
@@ -131,31 +114,18 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   </article>
 
   <article class="fx-fila">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
-      <div class="fp-cab"><b>Diciembre 2026</b><span class="fp-chips fx-vistas"><span>Día</span><span class="fp-on">Semana</span><span>Mes</span></span></div>
-      <div class="fp-semana"><span><small>L</small>21</span><span><small>M</small>22</span><span class="fp-hoy"><small>M</small>23</span><span><small>J</small>24</span><span><small>V</small>25</span><span><small>S</small>26</span><span><small>D</small>27</span></div>
-      <div class="fp-ev"><i></i><div><b>Predicación</b><small>9:00 – 11:00 · En tu horario</small></div></div>
-      <div class="fp-ev fp-ev2"><i></i><div><b>Curso bíblico</b><small>Ana Torres · 16:00</small></div></div>
-      <div class="fp-ev fp-ev3"><i></i><div><b>Revisita</b><small>Luis Ramos · 18:30</small></div></div>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/calendario-claro.webp" alt="Pantalla del Calendario en Orby" width="343" height="649" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/calendario-oscuro.webp" alt="Pantalla del Calendario en Orby" width="343" height="649" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Calendario</p>
       <h3>Tu semana, siempre a la vista.</h3>
       <ul class="fx-items">
         <li><b>Calendario</b>Vista de día, semana, mes, año y planificación, con la línea de la hora. Arrastra una visita para cambiarla de día.</li>
-        <li><b>Mi Horario</b>Marca cuándo vas a salir cada semana y compáralo con lo que ya hiciste.</li>
       </ul>
     </div>
   </article>
 
   <article class="fx-fila fx-inv">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
-      <div class="fp-aviso"><img src="/icon-192.png" alt="" width="16" height="16"><div><b>Mañana tienes asignación</b><small>Lectura de la Biblia · 7:00 p. m.</small></div></div>
-      <div class="fp-cab"><b>Próximas asignaciones</b><span class="fp-num">3</span></div>
-      <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>24</span><div><b>Lectura de la Biblia</b><small>7:00 p. m.</small></div><span class="fp-tag">Mañana</span></div>
-      <div class="fp-asig"><span class="fp-fecha"><small>Jue</small>7</span><div><b>Empiece conversaciones</b><small>Ayudante: Rosa · 7:00 p. m.</small></div><span class="fp-tag fp-gris">En 15 días</span></div>
-      <div class="fp-asig"><span class="fp-fecha"><small>Dom</small>17</span><div><b>Discurso</b><small>10:00 a. m.</small></div><span class="fp-tag fp-gris">En 25 días</span></div>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/asignaciones-claro.webp" alt="Pantalla de Asignaciones en Orby" width="336" height="422" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/asignaciones-oscuro.webp" alt="Pantalla de Asignaciones en Orby" width="336" height="422" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Asignaciones</p>
       <h3>Prepárate para cada asignación.</h3>
@@ -167,25 +137,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   </article>
 
   <article class="fx-fila">
-    <div class="fx-vista fx-vista-mapa"><div class="tarjeta mapa-dibujo" id="mapaDemo"><svg viewBox="0 0 520 400" role="img" aria-label="Ilustración del mapa de Orby con los pines de varias personas, un grupo de tres y un pin para agregar a alguien nuevo">
-<rect width="520" height="400" fill="#E9E5DD"/>
-<path d="M330 250h190v150H300z" fill="#D9E3FF" stroke="#171717" stroke-width="3"/>
-<g fill="none" stroke="#171717" stroke-width="2" opacity=".55"><path d="M360 300q20-14 40 0t40 0 40 0"/><path d="M350 340q20-14 40 0t40 0 40 0"/></g>
-<rect x="40" y="40" width="120" height="90" rx="12" fill="#fff" stroke="#171717" stroke-width="3"/>
-<g stroke="#171717" stroke-width="3" fill="#cfe7d6"><circle cx="72" cy="78" r="14"/><circle cx="102" cy="96" r="12"/><circle cx="128" cy="70" r="10"/></g>
-<path d="M-20 175H540" fill="none" stroke="#171717" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 175H540" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M215 -20V420" fill="none" stroke="#171717" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M215 -20V420" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-20 320C120 300 180 260 215 240S330 200 540 210" fill="none" stroke="#171717" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 320C120 300 180 260 215 240S330 200 540 210" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M380 -20L320 175" fill="none" stroke="#171717" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M380 -20L320 175" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 175 C150 175 170 120 215 110 S300 120 320 175" fill="none" stroke="#1C3D8F" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-<g transform="translate(90,172)"><ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#171717" opacity=".25"/><path d="M0 0C-4-10-18-18-18-33a18 18 0 1 1 36 0C18-18 4-10 0 0z" fill="#1C3D8F" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/><text x="0" y="-27" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#fff">R</text></g>
-<g transform="translate(320,172)"><ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#171717" opacity=".25"/><path d="M0 0C-4-10-18-18-18-33a18 18 0 1 1 36 0C18-18 4-10 0 0z" fill="#1C3D8F" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/><text x="0" y="-27" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#fff">P</text><g transform="translate(13,-50)"><circle r="10" fill="#F2C94C" stroke="#171717" stroke-width="3"/><path d="M0-5.5l1.7 3.4 3.8.6-2.7 2.6.6 3.7L0 3 -3.4 4.8l.6-3.7-2.7-2.6 3.8-.6z" fill="#171717"/></g></g>
-<g transform="translate(215,108)"><ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#171717" opacity=".25"/><path d="M0 0C-4-10-18-18-18-33a18 18 0 1 1 36 0C18-18 4-10 0 0z" fill="#fff" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/><text x="0" y="-27" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#171717">M</text></g>
-<g transform="translate(110,300)"><circle r="28" fill="#1C3D8F" stroke="#171717" stroke-width="3.5"/><circle r="20" fill="#fff" stroke="#171717" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" fill="#171717">3</text></g>
-<g transform="translate(405,124)"><g transform="translate(0,0)"><ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#171717" opacity=".25"/><path d="M0 0C-4-10-18-18-18-33a18 18 0 1 1 36 0C18-18 4-10 0 0z" fill="#F2C94C" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/><text x="0" y="-27" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#171717">+</text></g>
-<g transform="translate(-85,-112)"><rect width="170" height="40" rx="12" fill="#171717"/><text x="85" y="25" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13.5" fill="#fff">Agregar persona aquí</text><path d="M77 39l8 9 8-9z" fill="#171717"/></g></g>
-<g transform="translate(270,290)"><circle r="16" fill="#1C3D8F" opacity=".2"/><circle r="8" fill="#1C3D8F" stroke="#fff" stroke-width="3.5"/></g>
-</svg></div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/mapa-claro.webp" alt="Pantalla del Mapa en Orby" width="338" height="699" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/mapa-oscuro.webp" alt="Pantalla del Mapa en Orby" width="338" height="699" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</p>
       <h3 id="agrega-a-alguien-desde-la-calle">Agrega a alguien desde la calle.</h3>
@@ -195,12 +147,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   </article>
 
   <article class="fx-fila fx-inv">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant">
-      <div class="fp-cab"><b>Pasar a otro teléfono</b><span class="fp-num">QR</span></div>
-      <div class="fx-paso"><span>1</span><div><b>El teléfono nuevo muestra un QR</b><small>Ajustes · Pasar a otro teléfono · Recibir</small></div></div>
-      <div class="fx-paso"><span>2</span><div><b>Los dos muestran el mismo código</b><small>Revisa y toca «Sí, enviar mis datos»</small></div></div>
-      <div class="fx-paso fx-paso-ok"><span>3</span><div><b>Tus datos llegaron</b><small>Personas, visitas, horas y asignaciones</small></div></div>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/telefono-claro.webp" alt="Pantalla para pasar los datos a otro teléfono en Orby" width="337" height="280" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/telefono-oscuro.webp" alt="Pantalla para pasar los datos a otro teléfono en Orby" width="337" height="280" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-telefonos"/></svg>Cambio de teléfono</p>
       <h3 id="telefono-nuevo-pasa-todo-con-un-qr">¿Teléfono nuevo? Pasa todo con un QR.</h3>
@@ -210,11 +157,7 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
   </article>
 
   <article class="fx-fila">
-    <div class="fx-vista" aria-hidden="true"><div class="fp-pant fx-qr">
-      <div class="fp-per"><span class="fp-av">R</span><div><b>Rosa Elena Quispe</b><small>Revisita</small></div></div>
-      <div class="fx-qr-marco"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" aria-hidden="true" shape-rendering="crispEdges"><path class="qrline" stroke="#171717" d="M0 0.5h7m4 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h7m-33 1h1m5 0h1m2 0h3m2 0h3m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m3 0h2m1 0h1m4 0h2m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m-22 1h2m1 0h2m2 0h1m3 0h1m2 0h3m4 0h1m4 0h2m-30 1h1m1 0h3m2 0h1m1 0h1m2 0h4m4 0h1m1 0h1m1 0h1m1 0h5m-32 1h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m2 0h4m1 0h3m2 0h1m2 0h3m-33 1h4m1 0h1m3 0h1m2 0h2m1 0h1m2 0h5m2 0h1m1 0h2m1 0h3m-33 1h1m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m4 0h3m-29 1h4m1 0h1m1 0h4m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-32 1h2m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m6 0h1m1 0h1m-28 1h2m4 0h2m5 0h4m1 0h1m3 0h4m2 0h2m-31 1h1m1 0h5m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1m1 0h6m-30 1h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h4m2 0h1m-33 1h3m1 0h1m1 0h2m1 0h2m4 0h1m2 0h1m4 0h1m1 0h2m2 0h4m-33 1h1m1 0h4m4 0h1m1 0h1m3 0h2m1 0h2m2 0h2m1 0h1m2 0h4m-31 1h2m1 0h4m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h1m-32 1h1m1 0h2m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m4 0h4m1 0h1m-31 1h1m1 0h1m2 0h3m1 0h3m4 0h4m1 0h1m2 0h1m1 0h4m1 0h2m-33 1h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m5 0h1m1 0h1m1 0h1m-33 1h2m3 0h5m1 0h1m3 0h2m7 0h6m2 0h1m-25 1h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m-32 1h7m1 0h1m3 0h2m6 0h5m1 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h2m2 0h1m1 0h7m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h3m-32 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m7 0h5m-33 1h1m5 0h1m2 0h1m1 0h4m1 0h5m1 0h1m3 0h1m3 0h3m-33 1h7m2 0h2m1 0h4m4 0h1m2 0h3m2 0h1m1 0h1"/></svg></div>
-      <small class="fx-qr-pie">Los datos van dentro del QR. No se suben a ningún lado.</small>
-    </div></div>
+    <div class="fx-vista fx-vista-cap"><div class="fx-tel"><img class="fx-cap-claro" src="/img/funciones/compartir-claro.webp" alt="Pantalla para compartir una persona con un QR en Orby" width="280" height="440" loading="lazy" decoding="async"><img class="fx-cap-oscuro" src="/img/funciones/compartir-oscuro.webp" alt="Pantalla para compartir una persona con un QR en Orby" width="280" height="440" loading="lazy" decoding="async"></div></div>
     <div class="fx-texto">
       <p class="fx-chip"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>Compartir</p>
       <h3 id="pasa-una-persona-con-un-qr">Pasa una persona con un QR.</h3>
@@ -259,7 +202,6 @@ setTimeout(function(){document.querySelectorAll('.movil:not(.con-3d)').forEach(f
 </footer>
 <script src="/sitio.js?v=9" defer></script>
 <script src="/pegatinas.js" defer></script>
-<script type="module" src="/mapa-demo.js"></script>
 <script type="module" src="/tablet3d.js?v=4"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script id="abrir-ancla">(function(){function ir(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest("details")||(e.tagName=="DETAILS"?e:null);if(d)d.open=true;setTimeout(function(){e.scrollIntoView({block:"start"})},60);}addEventListener("hashchange",ir);ir();})();</script>

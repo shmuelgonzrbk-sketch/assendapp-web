@@ -125,3 +125,7 @@ html body > .pie,html[data-tema="oscuro"] body > .pie{border-top-color:transpare
 .fx .t3-etq{display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--fx-texto);font-size:.85rem;font-weight:600}
 .fx .t3-etq svg{margin:0;vertical-align:0}
 @media (max-width:960px){.fx-hero-grid{grid-template-columns:minmax(0,1fr)}.fx .t3{width:100%;margin:0}}
+.fx-vista.fx-vista-cap{display:grid;place-items:center;height:auto;padding:clamp(24px,3vw,40px) 16px;-webkit-mask-image:none;mask-image:none}
+.fx-tel{width:min(270px,72vw);padding:7px;border:1px solid var(--fx-linea);border-radius:38px;background:#0A0D16;box-shadow:0 30px 60px -30px rgba(10,30,90,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
+.fx-tel img{display:block;width:100%;height:auto;border-radius:31px}
+html[data-tema="oscuro"] .fx-tel .fx-cap-claro,html:not([data-tema="oscuro"]) .fx-tel .fx-cap-oscuro{display:none}
