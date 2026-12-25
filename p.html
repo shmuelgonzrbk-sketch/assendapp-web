@@ -48,6 +48,8 @@ main{flex:1}
 @keyframes giro{to{transform:rotate(360deg)}}
 .cp-qr{display:flex;gap:20px;align-items:center;margin-top:32px;max-width:460px}
 #qrDibujo{flex:none;padding:8px;border:1px solid var(--c-filo);border-radius:20px;background:#fff}
+#qrDibujo.marca-qr{animation:marcaqr 1.6s ease}
+@keyframes marcaqr{0%,100%{box-shadow:0 0 0 0 rgba(36,87,214,0)}30%,70%{box-shadow:0 0 0 6px rgba(36,87,214,.45)}}
 .cp-qr svg{width:152px;height:152px;display:block}
 .cp-qr p{font-size:.93rem;color:var(--c-suave)}
 .cp-qr b{display:block;margin-bottom:4px;color:var(--c-texto);font-size:1.02rem}
@@ -259,9 +261,20 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.assendapp.app";
   }
 
   if (!esAndroid && !c.error) {
-    abrir.hidden = true;
-    if (esMovil) nota.textContent = 'Orby es solo para Android. Abre este enlace en un celular Android para agregar el contacto.';
-    play.classList.add('azul'); play.textContent = 'Ver Orby en Google Play';
+    play.textContent = 'Descargar en Google Play';
+    if (esMovil) {
+      abrir.hidden = true; play.classList.add('azul');
+      nota.textContent = 'Orby es solo para Android. Abre este enlace en un celular Android para agregar el contacto.';
+    } else {
+      abrir.addEventListener('click', function () {
+        if ($('qr').hidden) { nota.textContent = 'Abre este mismo enlace en tu celular Android para agregar el contacto en Orby.'; return; }
+        nota.textContent = 'Escanea el código con tu celular Android y ahí toca «Abrir en Orby».';
+        $('qr').scrollIntoView({ block: 'nearest', behavior: menosMov ? 'auto' : 'smooth' });
+        $('qrDibujo').classList.remove('marca-qr');
+        void $('qrDibujo').offsetWidth;
+        $('qrDibujo').classList.add('marca-qr');
+      });
+    }
     if (!esMovil) {
       var s = document.createElement('script'); s.src = '/vendor/qrcode.js';
       s.onload = function () {
