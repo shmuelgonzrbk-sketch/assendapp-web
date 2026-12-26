@@ -2,11 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://orbyday.vercel.app/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://orbyday.vercel.app/orby-og.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/icon-512.png</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/orby-app.jpg</image:loc></image:image>
     <image:image><image:loc>https://orbyday.vercel.app/video/orby-tablet-claro.jpg</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/inicio/calendario-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/inicio/horario-claro.webp</image:loc></image:image>
+    <image:image><image:loc>https://orbyday.vercel.app/img/inicio/asignaciones-claro.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://orbyday.vercel.app/video/orby-app.jpg</video:thumbnail_loc>
       <video:title>Orby en el teléfono</video:title>
