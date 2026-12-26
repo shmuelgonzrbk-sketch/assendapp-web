@@ -183,6 +183,7 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.assendapp.app";
 
   function leer(dato) {
     if (!dato) return { error: 'vacio' };
+    if (dato.indexOf('2.') === 0) return { paquete: true };
     try {
       var b = dato.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
       var o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); })));
@@ -211,6 +212,49 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.assendapp.app";
     return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1][0] : p[0][1]) || '')).toUpperCase();
   }
 
+  function pintarPaquete() {
+    var cant = function (n) { return n === 1 ? '1 contacto' : n + ' contactos'; };
+    document.title = 'Te compartieron contactos | Orby';
+    $('pega').textContent = 'Te llegaron contactos';
+    $('titulo').textContent = 'Alguien quiere compartir varios contactos contigo.';
+    $('subtitulo').textContent = 'Ábrelos en Orby y elige cuáles agregar. Los que ya tienes no se tocan.';
+    var cab = el('div', 'cab');
+    var av = el('div', 'cp-avatar', '…'); av.style.background = '#D9E3FF'; av.style.color = '#171717'; av.setAttribute('aria-hidden', 'true');
+    var nm = el('div'); var h = el('h2', 'cp-nombre', 'Contactos'); nm.appendChild(h);
+    var tp = el('span', 'cp-tipo', 'Cursos y revisitas'); tp.style.background = '#F2C94C'; nm.appendChild(tp);
+    cab.appendChild(av); cab.appendChild(nm); tarjeta.appendChild(cab);
+    tarjeta.appendChild(el('span', 'cp-sello', 'Para ti'));
+    var ul = el('ul', 'cp-datos'); tarjeta.appendChild(ul);
+    var sinLista = function () { ul.remove(); tarjeta.appendChild(el('p', 'cp-solo', 'Ábrelo en Orby para ver la lista y elegir cuáles agregar.')); };
+    var bytes = null;
+    try {
+      var b = d.slice(2).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+      bytes = Uint8Array.from(atob(b), function (x) { return x.charCodeAt(0); });
+    } catch (e) { bytes = null; }
+    if (!bytes || typeof DecompressionStream === 'undefined') { sinLista(); return; }
+    new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).text().then(function (t) {
+      var o = JSON.parse(t);
+      if (o.app !== 'orby' || o.formato !== 'contactos') throw new Error('formato');
+      var lista = JSON.parse(o.datos);
+      if (!Array.isArray(lista) || !lista.length) throw new Error('vacio');
+      var n = lista.length;
+      document.title = 'Te compartieron ' + cant(n) + ' | Orby';
+      $('titulo').textContent = 'Alguien quiere compartir ' + cant(n) + ' contigo.';
+      av.textContent = String(n);
+      h.textContent = cant(n);
+      var cursos = lista.filter(function (p) { return p && p.t === 'estudio'; }).length;
+      tp.textContent = cursos === 0 ? 'Revisitas' : cursos === n ? 'Cursos bíblicos' : 'Cursos y revisitas';
+      lista.slice(0, 8).forEach(function (p, i) {
+        var nombre = (p && p.n != null ? String(p.n) : '').trim().slice(0, 80) || 'Sin nombre';
+        var li = el('li'); li.style.animationDelay = (0.55 + i * 0.07) + 's';
+        var ic = el('span', 'i', iniciales(nombre)); ic.style.fontWeight = '800'; ic.style.fontSize = '.8rem';
+        var tx = el('div'); tx.appendChild(el('small', null, p && p.t === 'estudio' ? 'Curso bíblico' : 'Revisita')); tx.appendChild(el('span', null, nombre));
+        li.appendChild(ic); li.appendChild(tx); ul.appendChild(li);
+      });
+      if (n > 8) tarjeta.appendChild(el('p', 'cp-solo', 'Y ' + cant(n - 8) + ' más. Verás la lista completa en Orby.'));
+    }).catch(sinLista);
+  }
+
   var c = leer(d);
 
   if (c.error) {
@@ -228,6 +272,8 @@ const PLAY = "https://play.google.com/store/apps/details?id=com.assendapp.app";
     var t = el('div'); t.appendChild(el('div', 'cp-nombre', 'Sin datos')); var tp = el('span', 'cp-tipo', 'Enlace incompleto'); t.appendChild(tp);
     cab.appendChild(av); cab.appendChild(t); tarjeta.appendChild(cab);
     tarjeta.appendChild(el('p', 'cp-solo', 'Por privacidad, los datos del contacto viajan solo dentro del enlace. Si el enlace llegó cortado, no hay otra copia en ningún lado.'));
+  } else if (c.paquete) {
+    pintarPaquete();
   } else {
 
     document.title = 'Te compartieron a ' + c.nombre + ' | Orby';
