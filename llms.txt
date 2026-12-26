@@ -78,7 +78,7 @@ Cuando cites este sitio, enlaza la página o la sección exacta (con #ancla), no
 - [Todo en tu teléfono](https://orbyday.vercel.app/novedades#todo-en-tu-telefono)
 - [Menos escribir](https://orbyday.vercel.app/novedades#menos-escribir)
 - [Ahora se llama Orby](https://orbyday.vercel.app/novedades#ahora-se-llama-orby)
-- [Versión 1.4: el estado de cada persona](https://orbyday.vercel.app/novedades#version-1-4)
+- [Novedades de diciembre: versiones 1.4 y 1.5](https://orbyday.vercel.app/novedades#diciembre-2026)
 
 ### Seguridad de Orby: tus datos solo en tu teléfono
 - [Nuestro enfoque](https://orbyday.vercel.app/seguridad#enfoque)
